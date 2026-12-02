@@ -16,14 +16,15 @@ export type PixelSpriteKind =
   | 'pixel-snowflake'
   | 'pixel-moon'
   | 'pixel-pouch'
-  | 'pixel-chest';
+  | 'pixel-chest'
+  | 'pixel-camera';
 
 export interface LetterObjectProp {
   id: string;
   kind: PixelSpriteKind;
   label: string;
   reactionText: string;
-  targetSection?: 'coupon' | 'song' | 'quote';
+  targetSection?: 'coupon' | 'song' | 'quote' | 'photo';
 }
 
 interface PixelSpriteProps {
@@ -287,6 +288,27 @@ export const PixelSprite: React.FC<PixelSpriteProps> = ({
             <rect x="7" y="7" width="2" height="1" fill="#FFFFFF" />
           </>
         );
+
+      case 'pixel-camera':
+        return (
+          <>
+            <rect x="5" y="2" width="6" height="1" fill={INK} />
+            <rect x="4" y="3" width="1" height="1" fill={INK} />
+            <rect x="11" y="3" width="1" height="1" fill={INK} />
+            <rect x="2" y="4" width="12" height="1" fill={INK} />
+            <rect x="1" y="5" width="1" height="8" fill={INK} />
+            <rect x="14" y="5" width="1" height="8" fill={INK} />
+            <rect x="2" y="13" width="12" height="1" fill={INK} />
+            <rect x="5" y="3" width="6" height="1" fill="#E5DCFA" />
+            <rect x="2" y="5" width="12" height="8" fill="#F9D8E6" />
+            <rect x="2" y="5" width="12" height="2" fill="#FFFDF9" />
+            <rect x="11" y="5" width="2" height="2" fill="#FDF2C8" />
+            <rect x="6" y="7" width="4" height="4" fill={INK} />
+            <rect x="7" y="8" width="2" height="2" fill="#E5DCFA" />
+            <rect x="7" y="8" width="1" height="1" fill="#FFFFFF" />
+            <rect x="3" y="10" width="2" height="1" fill={accentColor} />
+          </>
+        );
     }
   };
 
@@ -364,6 +386,16 @@ export function getDayLetterObjects(day: AdventDay): LetterObjectProp[] {
     label: primary.label,
     reactionText: primary.reactionText,
   });
+
+  if (day.letter.photos && day.letter.photos.length > 0) {
+    objects.push({
+      id: `day-${day.day}-photo`,
+      kind: 'pixel-camera',
+      label: 'Foto nuestra',
+      reactionText: 'Un recuerdo nuestro guardado dentro de esta carta.',
+      targetSection: 'photo',
+    });
+  }
 
   if (day.letter.coupon) {
     objects.push({

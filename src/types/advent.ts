@@ -34,6 +34,12 @@ export interface SongDedication {
   url?: string;
 }
 
+export interface LetterPhoto {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
 export interface AdventDay {
   day: number; // 1 a 24
   dateLabel: string; // Ej: "1 de Diciembre"
@@ -50,6 +56,7 @@ export interface AdventDay {
     signature: string;
     coupon?: RomanticCoupon;
     song?: SongDedication;
+    photos?: LetterPhoto[];
   };
 }
 

@@ -10,6 +10,7 @@ import {
 } from '../../games/pixelSprites';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import type { AdventDay, SvgSceneType } from '../../types/advent';
+import { LetterPhotoCard } from './LetterPhotoCard';
 import { RomanticCoupon } from './RomanticCoupon';
 
 interface LetterPaperProps {
@@ -273,6 +274,7 @@ export const LetterPaper: React.FC<LetterPaperProps> = ({
   const paperRef = useRef<HTMLDivElement | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
   const quoteRef = useRef<HTMLQuoteElement | null>(null);
+  const photoRef = useRef<HTMLDivElement | null>(null);
   const songRef = useRef<HTMLDivElement | null>(null);
   const couponRef = useRef<HTMLDivElement | null>(null);
 
@@ -298,6 +300,7 @@ export const LetterPaper: React.FC<LetterPaperProps> = ({
     return () => {
       if (paper) anime.remove(paper);
       if (quoteRef.current) anime.remove(quoteRef.current);
+      if (photoRef.current) anime.remove(photoRef.current);
       if (songRef.current) anime.remove(songRef.current);
       if (couponRef.current) anime.remove(couponRef.current);
       cleanupScene();
@@ -308,6 +311,7 @@ export const LetterPaper: React.FC<LetterPaperProps> = ({
     setSelectedProp(prop);
     const sectionMap = {
       quote: quoteRef.current,
+      photo: photoRef.current,
       song: songRef.current,
       coupon: couponRef.current,
     } as const;
@@ -415,6 +419,13 @@ export const LetterPaper: React.FC<LetterPaperProps> = ({
           </blockquote>
         )}
       </div>
+
+      {/* Recuerdo fotográfico estilo Polaroid */}
+      {day.letter.photos && day.letter.photos.length > 0 && (
+        <div ref={photoRef}>
+          <LetterPhotoCard photos={day.letter.photos} theme={day.theme} />
+        </div>
+      )}
 
       {/* Canción dedicada opcional */}
       {day.letter.song && (

@@ -1,8 +1,10 @@
 // ============================================================================
-// EDITA AQUÍ: CONFIGURACIÓN GENERAL Y CARTAS DE LOS 24 DÍAS
+// EDITA AQUÍ: CONFIGURACIÓN GENERAL, FOTOS Y CARTAS DE LOS 24 DÍAS
 // ----------------------------------------------------------------------------
 // Este es el único archivo que necesitas modificar para personalizar nombres,
 // año, cartas, vales románticos, canciones dedicadas y pistas de minijuegos.
+// Para cambiar o añadir fotos: coloca los archivos en `public/photos/` y
+// actualiza el arreglo `photos` de cada carta (ej. `/photos/day-01.jpg`).
 // ============================================================================
 
 import type { AdventDay, CalendarConfig } from '../types/advent';
@@ -40,6 +42,13 @@ export const ADVENT_DAYS: AdventDay[] = [
       highlightQuote: 'Me encanta cada detalle que me das: tu sonrisa, tu mirada, tu voz y tu forma tan tuya de querer.',
       postscript: 'P.D. Hoy toca empezar diciembre con abrazo largo y cero prisas.',
       signature: 'Te amo muchísimo,',
+      photos: [
+        {
+          src: '/photos/day-01.jpg',
+          alt: 'Recuerdo nuestro del día 1',
+          caption: 'Empezando diciembre con uno de nuestros recuerdos favoritos.',
+        },
+      ],
     },
   },
   {
@@ -63,6 +72,13 @@ export const ADVENT_DAYS: AdventDay[] = [
       ],
       postscript: 'P.D. Cuando digamos "vamos por algo rico", ya sabes que el helado gana siempre.',
       signature: 'Tu cómplice de antojos,',
+      photos: [
+        {
+          src: '/photos/day-02.jpg',
+          alt: 'Recuerdo nuestro del día 2',
+          caption: 'Contigo cualquier salida dulce sabe el doble de bien.',
+        },
+      ],
       coupon: {
         code: 'HELADO-DIC-02',
         title: 'Vale por helado o chocolate dulce',
@@ -91,6 +107,13 @@ export const ADVENT_DAYS: AdventDay[] = [
       ],
       highlightQuote: 'Me basta escuchar tu emoción contándome de un video nuevo para que esa canción también me caiga bien.',
       signature: 'Escuchándote siempre,',
+      photos: [
+        {
+          src: '/photos/day-03.jpg',
+          alt: 'Recuerdo nuestro del día 3',
+          caption: 'De esos momentos en los que me encanta verte sonreír así.',
+        },
+      ],
       song: {
         title: 'SWIM',
         artist: 'BTS',
@@ -119,6 +142,13 @@ export const ADVENT_DAYS: AdventDay[] = [
       ],
       postscript: 'P.D. Así juntos somos Spider-Man.',
       signature: 'Reservando dos entradas,',
+      photos: [
+        {
+          src: '/photos/day-04.jpg',
+          alt: 'Recuerdo nuestro del día 4',
+          caption: 'Mi compañera favorita para cualquier plan o función.',
+        },
+      ],
       coupon: {
         code: 'CINE-DIC-04',
         title: 'Vale por salida al cine juntos',
@@ -153,6 +183,13 @@ export const ADVENT_DAYS: AdventDay[] = [
       ],
       highlightQuote: 'Hasta nuestros errores escribiendo rápido se convierten en chistes internos que solo nosotros entendemos.',
       signature: 'El del jugo de cambur,',
+      photos: [
+        {
+          src: '/photos/day-05.jpg',
+          alt: 'Recuerdo nuestro del día 5',
+          caption: 'Un instante nuestro de esos que siempre sacan risa.',
+        },
+      ],
     },
   },
   {
@@ -174,6 +211,13 @@ export const ADVENT_DAYS: AdventDay[] = [
         'Pero mi parte favorita de todas esas horas mandándonos videos es cuando aparece una canción linda y me escribes sin dudar: "esta canción va para nuestra boda".',
       ],
       signature: 'Cuidando nuestra racha,',
+      photos: [
+        {
+          src: '/photos/day-06.jpg',
+          alt: 'Recuerdo nuestro del día 6',
+          caption: 'La mejor dupla dentro y fuera de la pantalla.',
+        },
+      ],
       song: {
         title: 'La canción de nuestra boda',
         artist: 'Guardada en nuestros TikToks favoritos',
@@ -201,6 +245,13 @@ export const ADVENT_DAYS: AdventDay[] = [
       ],
       postscript: 'P.D. Descansa bonito siempre, amor mío.',
       signature: 'Cuidándote de cerca,',
+      photos: [
+        {
+          src: '/photos/day-07.jpg',
+          alt: 'Recuerdo nuestro del día 7',
+          caption: 'Cerca siempre, aunque estemos a mil mensajes de distancia.',
+        },
+      ],
     },
   },
   {
@@ -223,6 +274,13 @@ export const ADVENT_DAYS: AdventDay[] = [
       ],
       highlightQuote: 'Cualquier salida sencilla contigo se vuelve mi plan favorito de la semana.',
       signature: 'Con hambre de salir contigo,',
+      photos: [
+        {
+          src: '/photos/day-08.jpg',
+          alt: 'Recuerdo nuestro del día 8',
+          caption: 'De nuestras salidas que quiero repetir mil veces más.',
+        },
+      ],
       coupon: {
         code: 'CENA-DIC-08',
         title: 'Vale por sushi o hamburguesas',
@@ -250,6 +308,13 @@ export const ADVENT_DAYS: AdventDay[] = [
         'También guardo presente tu gusto por el azul pastel y el morado suave: colores tranquilos, bonitos y llenos de calma, exactamente como te sientes para mí.',
       ],
       signature: 'Admirando tu mundo,',
+      photos: [
+        {
+          src: '/photos/day-09.jpg',
+          alt: 'Recuerdo nuestro del día 9',
+          caption: 'Como las estrellas que iluminan cada historia tuya.',
+        },
+      ],
       song: {
         title: 'Dionysus',
         artist: 'BTS',
@@ -278,6 +343,13 @@ export const ADVENT_DAYS: AdventDay[] = [
       ],
       postscript: 'P.D. Tus dibujos te quedan hermosos, y punto.',
       signature: 'Tu fan número uno,',
+      photos: [
+        {
+          src: '/photos/day-10.jpg',
+          alt: 'Recuerdo nuestro del día 10',
+          caption: 'Una foto que parece pintada con cariño.',
+        },
+      ],
     },
   },
   {
@@ -306,6 +378,13 @@ export const ADVENT_DAYS: AdventDay[] = [
       ],
       highlightQuote: 'Hasta en nuestras manías opuestas terminamos encontrando la forma de compartir el mismo sillón.',
       signature: 'Prometiendo ver tu próxima serie,',
+      photos: [
+        {
+          src: '/photos/day-11.jpg',
+          alt: 'Recuerdo nuestro del día 11',
+          caption: 'Hasta en lo diferente hacemos el mejor equipo.',
+        },
+      ],
     },
   },
   {
@@ -327,6 +406,13 @@ export const ADVENT_DAYS: AdventDay[] = [
         'Y para acompañarlas, nada de café: un jugo natural bien frío o una bebida dulce, y yo feliz viéndote disfrutar mientras te preparo otra ronda.',
       ],
       signature: 'Con el budare listo,',
+      photos: [
+        {
+          src: '/photos/day-12.jpg',
+          alt: 'Recuerdo nuestro del día 12',
+          caption: 'Momentos caseros que valen oro contigo.',
+        },
+      ],
       coupon: {
         code: 'AREPA-DIC-12',
         title: 'Vale por arepas hechas con amor',
@@ -355,6 +441,13 @@ export const ADVENT_DAYS: AdventDay[] = [
       ],
       postscript: 'P.D. Nunca acortes tus audios, a mí me encantan así de largos.',
       signature: 'Mandando otro sticker,',
+      photos: [
+        {
+          src: '/photos/day-13.jpg',
+          alt: 'Recuerdo nuestro del día 13',
+          caption: 'Conversaciones interminables guardadas en una imagen.',
+        },
+      ],
       song: {
         title: 'Sunflower',
         artist: 'Post Malone & Swae Lee',
@@ -382,6 +475,13 @@ export const ADVENT_DAYS: AdventDay[] = [
       ],
       highlightQuote: 'Verte crecer y conquistar tus metas académicas es uno de los regalos más bonitos que tengo.',
       signature: 'Tu compañero de estudio,',
+      photos: [
+        {
+          src: '/photos/day-14.jpg',
+          alt: 'Recuerdo nuestro del día 14',
+          caption: 'Celebrando cada paso que das hacia tus metas.',
+        },
+      ],
     },
   },
   {
@@ -403,6 +503,13 @@ export const ADVENT_DAYS: AdventDay[] = [
         'Gracias por aguantarme tanto, por crecer conmigo y por hacer que cada cumplemes siga sintiéndose tan especial como los primeros.',
       ],
       signature: 'Por muchísimos quinces más,',
+      photos: [
+        {
+          src: '/photos/day-15.jpg',
+          alt: 'Recuerdo nuestro del día 15',
+          caption: 'Feliz quince, mi niña hermosa. Qué suerte seguir sumando meses.',
+        },
+      ],
     },
   },
   {
@@ -425,6 +532,13 @@ export const ADVENT_DAYS: AdventDay[] = [
         'Y también me río cuando me preguntas qué hago escuchando tal artista y te tengo que confesar que es Spotify en aleatorio... aunque casi siempre prefiero escuchar lo que tú me recomiendas.',
       ],
       signature: 'Con flores para ti,',
+      photos: [
+        {
+          src: '/photos/day-16.jpg',
+          alt: 'Recuerdo nuestro del día 16',
+          caption: 'Tan linda que ni las flores compiten contigo.',
+        },
+      ],
       song: {
         title: 'Tu playlist en aleatorio',
         artist: 'De tus gustos a los míos',
@@ -451,6 +565,13 @@ export const ADVENT_DAYS: AdventDay[] = [
         'Ojalá muy pronto nos toque otra escapada así de buena para desconectarnos del mundo un día entero.',
       ],
       signature: 'Con ganas de playa contigo,',
+      photos: [
+        {
+          src: '/photos/day-17.jpg',
+          alt: 'Recuerdo nuestro del día 17',
+          caption: 'Sol, risas y ganas de otra escapada juntos.',
+        },
+      ],
       coupon: {
         code: 'PLAYA-DIC-17',
         title: 'Vale por día de playa o piscina',
@@ -485,6 +606,13 @@ export const ADVENT_DAYS: AdventDay[] = [
       ],
       highlightQuote: 'Si algún día tenemos que elegir mascota, ya sabemos que vamos a terminar consintiendo a los dos.',
       signature: 'Team perrito (pero amando tus gatos),',
+      photos: [
+        {
+          src: '/photos/day-18.jpg',
+          alt: 'Recuerdo nuestro del día 18',
+          caption: 'Nuestro propio equipo, con mucha ternura de por medio.',
+        },
+      ],
     },
   },
   {
@@ -507,6 +635,13 @@ export const ADVENT_DAYS: AdventDay[] = [
       ],
       postscript: 'P.D. La próxima revancha en Mario Kart te toca dejarme ganar al menos una.',
       signature: 'Jugador 2 listo,',
+      photos: [
+        {
+          src: '/photos/day-19.jpg',
+          alt: 'Recuerdo nuestro del día 19',
+          caption: 'Jugador 1 y Jugador 2 en la mejor partida de todas.',
+        },
+      ],
     },
   },
   {
@@ -528,6 +663,13 @@ export const ADVENT_DAYS: AdventDay[] = [
         'Puede ser salida a comer torta fría y helados, tarde de películas en casa o simplemente descansar juntos sin tareas encima.',
       ],
       signature: 'A tu entera orden,',
+      photos: [
+        {
+          src: '/photos/day-20.jpg',
+          alt: 'Recuerdo nuestro del día 20',
+          caption: 'Cualquier plan contigo se vuelve mi favorito.',
+        },
+      ],
       coupon: {
         code: 'TU-DIA-20',
         title: 'Vale por un día elegido por ti',
@@ -555,6 +697,13 @@ export const ADVENT_DAYS: AdventDay[] = [
         'Me encanta aprender de lo que te apasiona y sentir que contigo siempre puedo ser yo mismo sin máscaras.',
       ],
       signature: 'Eligiéndote cada día,',
+      photos: [
+        {
+          src: '/photos/day-21.jpg',
+          alt: 'Recuerdo nuestro del día 21',
+          caption: 'Lo mucho que me gusta cómo nos complementamos.',
+        },
+      ],
       song: {
         title: 'Until I Found You',
         artist: 'Stephen Sanchez',
@@ -583,6 +732,13 @@ export const ADVENT_DAYS: AdventDay[] = [
       ],
       highlightQuote: 'Mis fotos favoritas siempre son en las que estás tú sonriendo a mi lado.',
       signature: 'Ilusionado contigo,',
+      photos: [
+        {
+          src: '/photos/day-22.jpg',
+          alt: 'Recuerdo nuestro del día 22',
+          caption: 'Una más para nuestro álbum favorito.',
+        },
+      ],
     },
   },
   {
@@ -605,6 +761,13 @@ export const ADVENT_DAYS: AdventDay[] = [
       ],
       postscript: 'P.D. Te amo muchísimo, nunca lo olvides.',
       signature: 'Contando las horas para mañana,',
+      photos: [
+        {
+          src: '/photos/day-23.jpg',
+          alt: 'Recuerdo nuestro del día 23',
+          caption: 'A un día de Navidad, contigo en cada recuerdo.',
+        },
+      ],
     },
   },
   {
@@ -629,6 +792,13 @@ export const ADVENT_DAYS: AdventDay[] = [
       highlightQuote: 'Veinticuatro sobres después, sigues siendo el mejor regalo de mi vida.',
       postscript: 'P.D. Feliz Navidad, mi niña linda. Ahora ve por tu abrazo real.',
       signature: 'Con todo mi corazón, Santiago',
+      photos: [
+        {
+          src: '/photos/day-24.jpg',
+          alt: 'Recuerdo nuestro del día 24',
+          caption: 'Feliz Navidad, mi niña hermosa. Por muchos diciembres más juntos.',
+        },
+      ],
     },
   },
 ];
