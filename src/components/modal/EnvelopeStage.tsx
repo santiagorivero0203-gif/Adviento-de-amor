@@ -102,8 +102,8 @@ export const EnvelopeStage: React.FC<EnvelopeStageProps> = ({ day, onOpened }) =
           {/* Hoja asomándose al abrir */}
           <div
             ref={letterPreviewRef}
-            style={{ zIndex: 5 }}
-            className="paper-texture absolute inset-x-4 top-4 bottom-4 rounded-[16px] border border-[var(--border-subtle)] p-4 shadow-soft flex flex-col justify-between pointer-events-none"
+            style={{ zIndex: 5, opacity: 0 }}
+            className="paper-texture absolute inset-x-4 top-4 bottom-4 overflow-hidden rounded-[16px] border border-[var(--border-subtle)] p-4 shadow-soft flex flex-col justify-between pointer-events-none"
           >
             <div className="space-y-1.5">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-secondary">
@@ -163,26 +163,30 @@ export const EnvelopeStage: React.FC<EnvelopeStageProps> = ({ day, onOpened }) =
           </div>
 
           {/* Sello de lacre interactivo */}
-          <button
-            ref={sealRef}
-            type="button"
-            onClick={handleOpenEnvelope}
-            disabled={isOpening}
-            style={{
-              zIndex: 25,
-              backgroundColor: palette.bgSoft,
-              borderColor: palette.sealAccent,
-            }}
-            className="absolute left-1/2 top-[112px] -translate-x-1/2 -translate-y-1/2 w-[62px] h-[62px] rounded-full border-2 shadow-elevated flex items-center justify-center cursor-pointer hover:scale-105 transition-transform focus-visible:outline-none"
-            aria-label="Abrir sobre con el sello de corazón"
+          <div
+            style={{ zIndex: 25 }}
+            className="absolute left-1/2 top-[112px] -translate-x-1/2 -translate-y-1/2"
           >
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path
-                d="M12 20.2C12 20.2 4.3 15.1 4.3 9.7C4.3 7.1 6.4 5 9 5C10.5 5 11.4 5.7 12 6.8C12.6 5.7 13.5 5 15 5C17.6 5 19.7 7.1 19.7 9.7C19.7 15.1 12 20.2 12 20.2Z"
-                fill={palette.sealAccent}
-              />
-            </svg>
-          </button>
+            <button
+              ref={sealRef}
+              type="button"
+              onClick={handleOpenEnvelope}
+              disabled={isOpening}
+              style={{
+                backgroundColor: palette.bgSoft,
+                borderColor: palette.sealAccent,
+              }}
+              className="w-[62px] h-[62px] rounded-full border-2 shadow-elevated flex items-center justify-center cursor-pointer hover:scale-105 transition-transform focus-visible:outline-none"
+              aria-label="Abrir sobre con el sello de corazón"
+            >
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M12 20.2C12 20.2 4.3 15.1 4.3 9.7C4.3 7.1 6.4 5 9 5C10.5 5 11.4 5.7 12 6.8C12.6 5.7 13.5 5 15 5C17.6 5 19.7 7.1 19.7 9.7C19.7 15.1 12 20.2 12 20.2Z"
+                  fill={palette.sealAccent}
+                />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
 

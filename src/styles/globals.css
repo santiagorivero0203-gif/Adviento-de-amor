@@ -91,22 +91,51 @@
   line-height: 1.72;
 }
 
-/* Textura de papel editorial sutil con ruido SVG al 2% de opacidad */
-.paper-texture {
-  position: relative;
-  background-color: var(--bg-paper);
-  background-image:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 248, 242, 0.94) 100%);
-}
+@layer components {
+  /* Textura de papel editorial sutil con ruido SVG al 2% de opacidad */
+  .paper-texture {
+    position: relative;
+    background-color: var(--bg-paper);
+    background-image:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 248, 242, 0.94) 100%);
+  }
 
-.paper-texture::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border-radius: inherit;
-  opacity: 0.025;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  .paper-texture::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Borde troquelado para RomanticCoupon */
+  .coupon-perforated {
+    position: relative;
+  }
+
+  .coupon-perforated::before,
+  .coupon-perforated::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background-color: var(--bg-paper);
+    border: 1.5px dashed rgba(110, 91, 104, 0.25);
+    transform: translateY(-50%);
+    z-index: 2;
+  }
+
+  .coupon-perforated::before {
+    left: -12px;
+  }
+
+  .coupon-perforated::after {
+    right: -12px;
+  }
 }
 
 /* Utilidades 3D para EnvelopeStage */
@@ -120,33 +149,6 @@
 
 .backface-hidden {
   backface-visibility: hidden;
-}
-
-/* Borde troquelado para RomanticCoupon */
-.coupon-perforated {
-  position: relative;
-}
-
-.coupon-perforated::before,
-.coupon-perforated::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  width: 22px;
-  height: 22px;
-  border-radius: 999px;
-  background-color: var(--bg-paper);
-  border: 1.5px dashed rgba(110, 91, 104, 0.25);
-  transform: translateY(-50%);
-  z-index: 2;
-}
-
-.coupon-perforated::before {
-  left: -12px;
-}
-
-.coupon-perforated::after {
-  right: -12px;
 }
 
 /* Scrollbar pastel sutil */

@@ -110,7 +110,7 @@ export function runEnvelopeOpenTimeline({
         targets: letterPreviewEl,
         translateY: [0, -88],
         scale: [0.96, 1.03],
-        opacity: [0.92, 1],
+        opacity: [0, 1],
         duration: 540,
         easing: 'easeOutExpo',
         begin: () => {

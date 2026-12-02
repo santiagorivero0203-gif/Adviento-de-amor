@@ -330,7 +330,7 @@ export const LetterPaper: React.FC<LetterPaperProps> = ({
   return (
     <article
       ref={paperRef}
-      className="paper-texture rounded-[22px] sm:rounded-[24px] border border-[var(--border-subtle)] p-4 sm:p-8 shadow-soft space-y-5 sm:space-y-6"
+      className="paper-texture relative rounded-[22px] sm:rounded-[24px] border border-[var(--border-subtle)] p-4 sm:p-8 shadow-soft space-y-5 sm:space-y-6"
     >
       {/* Cabecera editorial + ilustración SVG */}
       <div className="text-center space-y-3">
