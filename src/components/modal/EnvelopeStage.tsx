@@ -63,6 +63,8 @@ export const EnvelopeStage: React.FC<EnvelopeStageProps> = ({ day, onOpened }) =
     });
   };
 
+  const clipId = `env-clip-${day.day}`;
+
   return (
     <div className="flex flex-col items-center gap-6 py-4">
       <div className="text-center space-y-1">
@@ -80,30 +82,23 @@ export const EnvelopeStage: React.FC<EnvelopeStageProps> = ({ day, onOpened }) =
         </p>
       </div>
 
+      {/* Wrapper exterior: solo anima entrada y salida sin romper la perspectiva 3D */}
       <div
         ref={stageRef}
-        className="perspective-1000 relative w-full max-w-[292px] sm:max-w-[330px] h-[196px] sm:h-[226px] mt-10 sm:mt-12"
+        className="relative w-full max-w-[300px] sm:max-w-[340px] aspect-[340/226] mt-8 sm:mt-12"
       >
-        {/* Cuerpo trasero del sobre */}
-        <div
-          style={{ backgroundColor: palette.bg, borderColor: palette.border }}
-          className="relative w-full h-full rounded-[22px] border shadow-elevated overflow-visible"
-        >
-          {/* Estampilla pixel-art del objeto de la carta */}
-          {primaryStamp && (
-            <div
-              style={{ zIndex: 12 }}
-              className="absolute right-3 bottom-3 px-1.5 py-1.5 rounded-[10px] bg-white/90 border border-dashed border-[var(--border-dashed)] pointer-events-none"
-              aria-hidden="true"
-            >
-              <PixelSprite kind={primaryStamp.kind} size={22} accentColor={palette.sealAccent} />
-            </div>
-          )}
-          {/* Hoja asomándose al abrir */}
+        <div className="perspective-1000 relative w-full h-full">
+          {/* Capa 1: Fondo e interior del sobre */}
+          <div
+            style={{ zIndex: 1, backgroundColor: palette.bg }}
+            className="absolute inset-0 rounded-[20px] shadow-elevated"
+          />
+
+          {/* Capa 2: Hoja interior oculta hasta deslizarse al abrir */}
           <div
             ref={letterPreviewRef}
             style={{ zIndex: 5, opacity: 0 }}
-            className="paper-texture absolute inset-x-4 top-4 bottom-4 overflow-hidden rounded-[16px] border border-[var(--border-subtle)] p-4 shadow-soft flex flex-col justify-between pointer-events-none"
+            className="paper-texture absolute inset-x-4 top-3 bottom-3 overflow-hidden rounded-[14px] border border-[var(--border-subtle)] p-4 shadow-soft flex flex-col justify-between pointer-events-none"
           >
             <div className="space-y-1.5">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-secondary">
@@ -116,56 +111,87 @@ export const EnvelopeStage: React.FC<EnvelopeStageProps> = ({ day, onOpened }) =
             <div className="h-1.5 w-16 rounded-full" style={{ backgroundColor: palette.bg }} />
           </div>
 
-          {/* Bolsillo frontal SVG */}
+          {/* Capa 3: Bolsillo frontal SVG con clip exacto a las esquinas redondeadas */}
           <svg
-            viewBox="0 0 330 226"
-            className="absolute inset-0 w-full h-full rounded-[22px] pointer-events-none"
+            viewBox="0 0 340 226"
+            preserveAspectRatio="xMidYMid meet"
             style={{ zIndex: 10 }}
-            preserveAspectRatio="none"
+            className="absolute inset-0 w-full h-full pointer-events-none"
             aria-hidden="true"
           >
-            <path
-              d="M0 14 L165 126 L330 14 L330 226 L0 226 Z"
-              fill={palette.bgSoft}
+            <defs>
+              <clipPath id={clipId}>
+                <rect x="0" y="0" width="340" height="226" rx="20" ry="20" />
+              </clipPath>
+            </defs>
+
+            <g clipPath={`url(#${clipId})`}>
+              {/* Pliegue izquierdo */}
+              <path d="M0 0 L170 122 L0 226 Z" fill={palette.bgSoft} />
+              {/* Pliegue derecho */}
+              <path d="M340 0 L170 122 L340 226 Z" fill={palette.bgSoft} />
+              {/* Pliegue inferior */}
+              <path
+                d="M0 226 L152 114 Q170 102 188 114 L340 226 Z"
+                fill="#FFFDF9"
+                stroke={palette.border}
+                strokeWidth="1.25"
+              />
+            </g>
+
+            {/* Borde perimetral único y limpio */}
+            <rect
+              x="0.75"
+              y="0.75"
+              width="338.5"
+              height="224.5"
+              rx="19.5"
+              ry="19.5"
+              fill="none"
               stroke={palette.border}
               strokeWidth="1.5"
             />
-            <path
-              d="M0 226 L124 128 M330 226 L206 128"
-              stroke={palette.border}
-              strokeWidth="1.2"
-              strokeOpacity="0.65"
-            />
           </svg>
 
-          {/* Solapa superior 3D */}
+          {/* Capa 4: Estampilla pixel-art del objeto del día */}
+          {primaryStamp && (
+            <div
+              style={{ zIndex: 12 }}
+              className="absolute right-3.5 bottom-3.5 px-1.5 py-1.5 rounded-[10px] bg-white/95 border border-dashed border-[var(--border-dashed)] pointer-events-none"
+              aria-hidden="true"
+            >
+              <PixelSprite kind={primaryStamp.kind} size={22} accentColor={palette.sealAccent} />
+            </div>
+          )}
+
+          {/* Capa 5: Solapa superior 3D con esquinas superiores curvas exactas */}
           <div
             ref={flapRef}
             style={{
               zIndex: 15,
               transformOrigin: 'top center',
             }}
-            className="preserve-3d absolute inset-x-0 top-0 h-[126px] pointer-events-none"
+            className="preserve-3d absolute inset-x-0 top-0 h-[58%] pointer-events-none"
           >
             <svg
-              viewBox="0 0 330 126"
+              viewBox="0 0 340 131"
+              preserveAspectRatio="xMidYMid meet"
               className="w-full h-full drop-shadow-sm"
-              preserveAspectRatio="none"
               aria-hidden="true"
             >
               <path
-                d="M2 2 Q165 6 328 2 L175 118 Q165 125 155 118 Z"
+                d="M0.75 20 Q0.75 0.75 20 0.75 L320 0.75 Q339.25 0.75 339.25 20 L339.25 21 L186 121 Q170 130 154 121 L0.75 21 Z"
                 fill={palette.bg}
                 stroke={palette.border}
-                strokeWidth="1.6"
+                strokeWidth="1.5"
               />
             </svg>
           </div>
 
-          {/* Sello de lacre interactivo */}
+          {/* Capa 6: Sello de lacre centrado porcentualmente */}
           <div
             style={{ zIndex: 25 }}
-            className="absolute left-1/2 top-[112px] -translate-x-1/2 -translate-y-1/2"
+            className="absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2"
           >
             <button
               ref={sealRef}
@@ -176,10 +202,15 @@ export const EnvelopeStage: React.FC<EnvelopeStageProps> = ({ day, onOpened }) =
                 backgroundColor: palette.bgSoft,
                 borderColor: palette.sealAccent,
               }}
-              className="w-[62px] h-[62px] rounded-full border-2 shadow-elevated flex items-center justify-center cursor-pointer hover:scale-105 transition-transform focus-visible:outline-none"
+              className="relative w-[58px] h-[58px] sm:w-[64px] sm:h-[64px] rounded-full border-2 shadow-elevated flex items-center justify-center cursor-pointer hover:scale-105 transition-transform focus-visible:outline-none"
               aria-label="Abrir sobre con el sello de corazón"
             >
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <span
+                style={{ borderColor: palette.border }}
+                className="absolute inset-1 rounded-full border pointer-events-none opacity-75"
+                aria-hidden="true"
+              />
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path
                   d="M12 20.2C12 20.2 4.3 15.1 4.3 9.7C4.3 7.1 6.4 5 9 5C10.5 5 11.4 5.7 12 6.8C12.6 5.7 13.5 5 15 5C17.6 5 19.7 7.1 19.7 9.7C19.7 15.1 12 20.2 12 20.2Z"
                   fill={palette.sealAccent}
