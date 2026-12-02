@@ -22,7 +22,7 @@ interface MemoryCard {
 const FALLBACK_SYMBOLS: Array<{ label: string; bg: string; kind: PixelSpriteKind }> = [
   { label: 'Corazón', bg: '#F9D8E6', kind: 'pixel-heart' },
   { label: 'Estrella', bg: '#FDF2C8', kind: 'pixel-star' },
-  { label: 'Taza tibia', bg: '#FDE2CF', kind: 'pixel-mug' },
+  { label: 'Chocolate dulce', bg: '#FDE2CF', kind: 'pixel-mug' },
   { label: 'Luna pastel', bg: '#E5DCFA', kind: 'pixel-moon' },
 ];
 

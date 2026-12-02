@@ -315,8 +315,8 @@ const SCENE_TO_PRIMARY_OBJECT: Record<
   },
   'steaming-mug': {
     kind: 'pixel-mug',
-    label: 'Taza tibia',
-    reactionText: 'Huele a café recién hecho y charla tranquila.',
+    label: 'Chocolate dulce',
+    reactionText: 'Cero café aquí: puro chocolate calientito o algo dulce para ti.',
   },
   'floating-stars': {
     kind: 'pixel-star',

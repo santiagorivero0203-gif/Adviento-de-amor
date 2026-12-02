@@ -16,7 +16,7 @@ const KEEPSAKE_RELICS: Array<{
   y: number;
   bg: string;
 }> = [
-  { id: 0, label: 'Taza tibia', kind: 'pixel-mug', x: 58, y: 42, bg: '#FDE2CF' },
+  { id: 0, label: 'Dulces juntos', kind: 'pixel-mug', x: 58, y: 42, bg: '#FDE2CF' },
   { id: 1, label: 'Cinta musical', kind: 'pixel-cassette', x: 242, y: 42, bg: '#E5DCFA' },
   { id: 2, label: 'Vale especial', kind: 'pixel-ticket', x: 58, y: 152, bg: '#FDF2C8' },
   { id: 3, label: 'Sobre 24', kind: 'pixel-envelope', x: 242, y: 152, bg: '#F9D8E6' },
