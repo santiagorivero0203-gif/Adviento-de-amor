@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestro Calendario de Adviento ✨</title>
+
+  <!-- Tailwind CSS para diseño responsivo y pulcro -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Anime.js v3.2.2 para animaciones fluidas, timelines y SVG -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+
+  <!-- Google Fonts: Quicksand (títulos cute y claros), Nunito (lectura cómoda) y Caveat (firma manuscrita) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Configuración personalizada de Tailwind para nuestra paleta pastel -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Quicksand', 'sans-serif'],
+            sans: ['Nunito', 'sans-serif'],
+            hand: ['Caveat', 'cursive'],
+          },
+          colors: {
+            cream: '#FFFBF7',
+            plum: {
+              dark: '#443546',
+              muted: '#7B697D',
+            },
+            pastel: {
+              pink: '#FFE4EC',
+              pinkBorder: '#FBCFE8',
+              pinkAccent: '#EC4899',
+              peach: '#FFEDD5',
+              peachBorder: '#FED7AA',
+              lavender: '#EDE9FE',
+              lavenderBorder: '#DDD6FE',
+              mint: '#DCFCE7',
+              mintBorder: '#BBF7D0',
+              butter: '#FEF3C7',
+              butterBorder: '#FDE68A',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos base complementarios para 3D del sobre, texturas suaves y scroll pulcro */
+    body {
+      background-color: #FFFBF7;
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(255, 228, 236, 0.7) 0%, transparent 40%),
+        radial-gradient(circle at 88% 20%, rgba(237, 233, 254, 0.65) 0%, transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(255, 237, 213, 0.55) 0%, transparent 45%);
+      background-attachment: fixed;
+      color: #443546;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Patrón sutil de papel para la carta */
+    .letter-paper {
+      background-color: #FFFFFF;
+      background-image: radial-gradient(#F3E8EE 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* Perspectiva 3D para la solapa del sobre animado con Anime.js */
+    .envelope-scene {
+      perspective: 1000px;
+    }
+
+    .envelope-flap {
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      backface-visibility: visible;
+    }
+
+    /* Sombra pastel suave para las tarjetas */
+    .soft-card-shadow {
+      box-shadow: 0 8px 24px -6px rgba(139, 92, 120, 0.12), 0 2px 6px -1px rgba(139, 92, 120, 0.06);
+    }
+
+    .soft-card-shadow:hover {
+      box-shadow: 0 14px 28px -6px rgba(236, 72, 153, 0.18), 0 4px 10px -2px rgba(139, 92, 120, 0.08);
+    }
+
+    /* Contenedor de partículas generadas por Anime.js */
+    #particles-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      overflow: hidden;
+    }
+
+    /* Copitos de nieve / destellos ambientales en el fondo */
+    #ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    /* Personalización de scrollbar suave */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF5F8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #F5C2D7;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #EC9EC0;
+    }
+  </style>
+</head>
+
+<body class="font-sans min-h-screen relative selection:bg-pink-200 selection:text-plum-dark">
+
+  <!-- Capa de fondo con destellos suaves animados con Anime.js -->
+  <div id="ambient-layer" aria-hidden="true"></div>
+
+  <!-- Capa superior para explosiones de corazones y estrellas (Anime.js) -->
+  <div id="particles-layer" aria-hidden="true"></div>
+
+  <!-- Contenedor principal -->
+  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+    <!-- Barra superior: Personalización y Modo Vista Previa -->
+    <nav class="flex flex-wrap items-center justify-between gap-3 mb-8 bg-white/80 backdrop-blur-md border border-pink-100 rounded-3xl px-4 sm:px-6 py-3 soft-card-shadow">
+      <div class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-2xl bg-pastel-pink flex items-center justify-center text-lg shadow-sm" aria-hidden="true">🎀</span>
+        <div>
+          <p class="font-display font-bold text-sm sm:text-base text-plum-dark leading-tight">Adviento para <span id="gf-name-badge" class="text-pink-500">mi amor</span></p>
+          <p id="today-date-label" class="text-xs text-plum-muted font-semibold"></p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Interruptor de Modo Prueba (desbloquea los 24 días para probar las animaciones) -->
+        <button
+          id="toggle-preview-btn"
+          type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-colors border bg-pastel-lavender/70 border-pastel-lavenderBorder text-purple-800 hover:bg-pastel-lavender cursor-pointer"
+          title="Activa este modo para abrir cualquier día sin esperar a la fecha real"
+        >
+          <span id="preview-dot" class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>
+          <span id="preview-text">Modo Prueba: OFF</span>
+        </button>
+
+        <!-- Botón de ajustes rápidos (cambiar nombre o reiniciar) -->
+        <button
+          id="open-settings-btn"
+          type="button"
+          class="p-2.5 rounded-2xl bg-white border border-pink-100 text-plum-muted hover:text-pink-500 hover:border-pink-200 transition-colors cursor-pointer"
+          aria-label="Opciones y personalización"
+          title="Personalizar nombre o reiniciar"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Encabezado principal -->
+    <header class="text-center max-w-2xl mx-auto mb-8 sm:mb-10 header-animate opacity-0">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-pink-200/80 text-pink-600 text-xs sm:text-sm font-bold mb-4 shadow-sm">
+        <span>✨</span>
+        <span>24 días de cartitas y pequeños detalles</span>
+        <span>💌</span>
+      </div>
+
+      <h1 class="font-display font-bold text-3xl sm:text-5xl text-plum-dark tracking-tight mb-3">
+        Calendario de Adviento
+      </h1>
+
+      <p class="text-sm sm:text-base text-plum-muted leading-relaxed px-2">
+        Cada cajita guarda una carta, una pequeña animación o un cupón especial hecho pensando en ti. Abre una cada día de diciembre.
+      </p>
+
+      <!-- Barra de progreso animada con Anime.js -->
+      <div class="mt-6 bg-white/85 backdrop-blur-sm border border-pink-100 rounded-3xl p-4 max-w-md mx-auto soft-card-shadow">
+        <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-plum-dark mb-2">
+          <span class="flex items-center gap-1.5">
+            <span>🎁</span> Cartitas abiertas
+          </span>
+          <span class="text-pink-500">
+            <span id="opened-count">0</span> / 24
+          </span>
+        </div>
+        <div class="w-full h-3 bg-pink-50 rounded-full overflow-hidden border border-pink-100">
+          <div id="progress-bar" class="h-full rounded-full bg-gradient-to-r from-pink-300 via-rose-300 to-purple-300" style="width: 0%;"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Leyenda visual rápida para legibilidad de estados -->
+    <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mb-6 text-xs sm:text-sm font-semibold text-plum-muted">
+      <span class="inline-flex items-center gap-2">
+        <span class="w-3.5 h-3.5 rounded-full bg-pink-400 ring-4 ring-pink-100"></span>
+        Disponible hoy
+      </span>
+      <span class="inline-flex items-center gap-2">
+        <span class="w-3.5 h-3.5 rounded-full bg-emerald-300 ring-4 ring-emerald-50"></span>
+        Abierta (puedes releerla)
+      </span>
+      <span class="inline-flex items-center gap-2">
+        <span class="w-3.5 h-3.5 rounded-full bg-slate-200 ring-4 ring-slate-100"></span>
+        Próximamente
+      </span>
+    </div>
+
+    <!-- Cuadrícula de los 24 días (Generada dinámicamente por JS) -->
+    <main>
+      <div
+        id="calendar-grid"
+        class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-5"
+        aria-label="Calendario de Adviento de 24 días"
+      >
+        <!-- Las 24 cajitas se insertan aquí -->
+      </div>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="mt-12 text-center text-xs sm:text-sm text-plum-muted pb-6">
+      <p>Hecho con mucho cariño 💕 · Animaciones creadas con <span class="font-bold text-pink-500">Anime.js</span></p>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL INTERACTIVO: SOBRE Y CARTA DEL DÍA (ANIMADO CON ANIME.JS)       -->
+  <!-- ===================================================================== -->
+  <div
+    id="letter-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-plum-dark/35 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-letter-title"
+  >
+    <div id="modal-wrapper" class="relative w-full max-w-lg">
+
+      <!-- FASE 1: EL SOBRE CERRADO (El usuario toca para abrir o se abre con animación) -->
+      <div id="envelope-stage" class="envelope-scene mx-auto max-w-sm cursor-pointer select-none">
+        <div class="relative bg-white rounded-3xl p-6 sm:p-8 border-2 border-pink-200 shadow-2xl text-center">
+          <p id="envelope-day-pill" class="inline-block px-3.5 py-1 rounded-full bg-pastel-pink text-pink-600 font-display font-bold text-xs uppercase tracking-wider mb-5">
+            Día 1 de Diciembre
+          </p>
+
+          <!-- Ilustración del sobre 3D -->
+          <div class="relative mx-auto w-56 h-36 sm:w-64 sm:h-40 rounded-2xl bg-gradient-to-br from-pink-100 to-rose-50 border-2 border-pink-200 shadow-inner overflow-visible mb-6">
+            <!-- Carta asomando desde adentro -->
+            <div id="envelope-mini-paper" class="absolute left-4 right-4 top-3 bottom-3 bg-white rounded-xl border border-pink-100 shadow-sm flex flex-col items-center justify-center p-2">
+              <span class="text-2xl" id="envelope-preview-emoji">💌</span>
+              <span class="text-[11px] font-bold text-pink-400 mt-1">Para ti...</span>
+            </div>
+
+            <!-- Cuerpo frontal del sobre (triángulos suaves SVG) -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none z-10 rounded-2xl" viewBox="0 0 260 160" preserveAspectRatio="none">
+              <!-- Laterales -->
+              <polygon points="0,0 130,90 0,160" fill="#FFE4EC" opacity="0.95" />
+              <polygon points="260,0 130,90 260,160" fill="#FCE7F3" opacity="0.95" />
+              <!-- Base -->
+              <polygon points="0,160 130,82 260,160" fill="#FFF1F5" stroke="#FBCFE8" stroke-width="1.5" />
+            </svg>
+
+            <!-- Solapa superior animada en 3D con Anime.js -->
+            <div id="envelope-flap" class="envelope-flap absolute top-0 left-0 right-0 h-24 z-20 pointer-events-none">
+              <svg class="w-full h-full drop-shadow-sm" viewBox="0 0 260 100" preserveAspectRatio="none">
+                <polygon points="2,2 130,94 258,2" fill="#FDE2EB" stroke="#F9A8D4" stroke-width="2" stroke-linejoin="round" />
+              </svg>
+            </div>
+
+            <!-- Sello de corazón interactivo -->
+            <div id="envelope-seal" class="absolute left-1/2 top-[52%] -translate-x-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-gradient-to-br from-pink-400 to-rose-400 text-white shadow-lg flex items-center justify-center border-2 border-white">
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </div>
+          </div>
+
+          <p class="font-display font-bold text-plum-dark text-base sm:text-lg mb-1">Tienes una cartita nueva</p>
+          <p class="text-xs sm:text-sm text-plum-muted mb-5">Toca el sobre para romper el sello</p>
+
+          <button
+            id="open-envelope-btn"
+            type="button"
+            class="w-full py-3 px-6 rounded-2xl bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white font-display font-bold text-sm sm:text-base shadow-md transition-transform active:scale-95 cursor-pointer"
+          >
+            Abrir cartita ✨
+          </button>
+
+          <button
+            id="close-envelope-btn"
+            type="button"
+            class="mt-3 text-xs font-bold text-plum-muted hover:text-plum-dark transition-colors cursor-pointer py-1 px-3"
+          >
+            Cerrar por ahora
+          </button>
+        </div>
+      </div>
+
+      <!-- FASE 2: LA CARTA ABIERTA CON SU MINI-ANIMACIÓN SVG -->
+      <div id="letter-stage" class="hidden letter-paper rounded-3xl border-2 border-pink-200 shadow-2xl overflow-hidden max-h-[88vh] flex flex-col">
+        <!-- Encabezado de la carta -->
+        <div id="letter-header-bg" class="px-6 py-4 bg-pastel-pink/60 border-b border-pink-100 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span id="modal-day-badge" class="px-3 py-1 rounded-full bg-white text-pink-600 font-display font-bold text-xs shadow-sm">
+              Día 1
+            </span>
+            <span id="modal-category-badge" class="text-xs font-bold text-plum-muted">
+              Carta del día
+            </span>
+          </div>
+          <button
+            id="close-letter-x"
+            type="button"
+            class="w-9 h-9 rounded-full bg-white/90 hover:bg-white text-plum-muted hover:text-pink-500 flex items-center justify-center shadow-sm transition-colors cursor-pointer"
+            aria-label="Cerrar carta"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Cuerpo desplazable de la carta -->
+        <div class="p-6 sm:p-8 overflow-y-auto text-center">
+          <!-- Escenario de la pequeña animación SVG controlada con Anime.js -->
+          <div id="svg-animation-stage" class="w-28 h-28 sm:w-32 sm:h-32 mx-auto mb-4 rounded-3xl bg-white/90 border border-pink-100 shadow-inner flex items-center justify-center relative overflow-hidden">
+            <!-- El SVG específico de cada día se inyecta y anima con Anime.js -->
+          </div>
+
+          <h2 id="modal-letter-title" class="letter-reveal font-display font-bold text-xl sm:text-2xl text-plum-dark mb-3">
+            Título de la carta
+          </h2>
+
+          <p id="modal-letter-body" class="letter-reveal text-sm sm:text-base text-plum-dark/90 leading-relaxed mb-5 whitespace-pre-line">
+            Mensaje romántico...
+          </p>
+
+          <!-- Tarjetita de detalle extra / Cupón / Reto tierno -->
+          <div id="modal-detail-box" class="letter-reveal rounded-2xl bg-gradient-to-r from-pastel-pink/60 via-pastel-peach/50 to-pastel-lavender/60 border border-dashed border-pink-300 p-4 mb-5">
+            <p id="modal-detail-label" class="text-[11px] uppercase tracking-widest font-extrabold text-pink-600 mb-1">
+              ✨ Detalle de hoy
+            </p>
+            <p id="modal-detail-text" class="font-display font-bold text-sm sm:text-base text-plum-dark">
+              Vale por un abrazo gigante
+            </p>
+          </div>
+
+          <!-- Firma manuscrita -->
+          <p class="letter-reveal font-hand text-2xl text-pink-500 mb-2">
+            Con todo mi amor, siempre tuyo 💕
+          </p>
+        </div>
+
+        <!-- Pie de la carta con acciones divertidas -->
+        <div class="px-6 py-4 bg-white/95 border-t border-pink-100 flex flex-wrap items-center justify-between gap-3">
+          <button
+            id="replay-anim-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-pastel-lavender/70 hover:bg-pastel-lavender text-purple-800 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+          >
+            <span>✨</span> Repetir animación
+          </button>
+
+          <div class="flex items-center gap-2 ml-auto">
+            <button
+              id="send-love-btn"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-pastel-pink hover:bg-pink-200 text-pink-700 text-xs sm:text-sm font-bold transition-transform active:scale-95 cursor-pointer"
+            >
+              <span>💖</span> ¡Me encantó!
+            </button>
+
+            <button
+              id="close-letter-btn"
+              type="button"
+              class="px-5 py-2.5 rounded-2xl bg-plum-dark hover:bg-plum-dark/90 text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+            >
+              Guardar
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE PERSONALIZACIÓN / AJUSTES (SIN USAR alert() NI confirm())    -->
+  <!-- ===================================================================== -->
+  <div
+    id="settings-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-plum-dark/35 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="settings-title"
+  >
+    <div id="settings-card" class="w-full max-w-md bg-white rounded-3xl border-2 border-pink-100 shadow-2xl p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="settings-title" class="font-display font-bold text-lg text-plum-dark flex items-center gap-2">
+          <span>🎀</span> Personalizar Calendario
+        </h3>
+        <button id="close-settings-btn" type="button" class="w-8 h-8 rounded-full hover:bg-pink-50 text-plum-muted flex items-center justify-center cursor-pointer" aria-label="Cerrar ajustes">
+          ✕
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label for="gf-name-input" class="block text-xs font-bold text-plum-muted uppercase tracking-wider mb-1.5">
+            Nombre o apodo de tu novia
+          </label>
+          <input
+            id="gf-name-input"
+            type="text"
+            maxlength="30"
+            placeholder="Ej: Sofi, Mi vida, Princesa..."
+            class="w-full px-4 py-2.5 rounded-2xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-300 text-plum-dark font-semibold text-sm"
+          />
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-pastel-butter/50 border border-pastel-butterBorder text-xs text-plum-dark/90 leading-relaxed">
+          <strong>Tip para personalizar las cartas:</strong> Puedes editar los 24 mensajes, títulos y cupones directamente en el arreglo <code class="bg-white/80 px-1.5 py-0.5 rounded font-mono text-pink-600">ADVENT_DAYS</code> dentro del código JavaScript.
+        </div>
+
+        <!-- Sección para reiniciar progreso con confirmación segura integrada -->
+        <div class="pt-2 border-t border-pink-100">
+          <div id="reset-initial-row" class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-plum-muted">¿Estabas probando y quieres volver a cerrar las cajitas?</span>
+            <button id="ask-reset-btn" type="button" class="text-xs font-bold text-rose-500 hover:text-rose-600 px-3 py-1.5 rounded-xl hover:bg-rose-50 cursor-pointer shrink-0 ml-2">
+              Reiniciar
+            </button>
+          </div>
+          <div id="reset-confirm-row" class="hidden items-center justify-between bg-rose-50 p-3 rounded-2xl border border-rose-200">
+            <span class="text-xs font-bold text-rose-700">¿Cerrar todas las cartas?</span>
+            <div class="flex gap-2">
+              <button id="cancel-reset-btn" type="button" class="px-3 py-1 rounded-xl bg-white text-xs font-bold text-plum-muted cursor-pointer">No</button>
+              <button id="confirm-reset-btn" type="button" class="px-3 py-1 rounded-xl bg-rose-500 text-xs font-bold text-white cursor-pointer">Sí, reiniciar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end gap-2">
+        <button id="save-settings-btn" type="button" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-pink-400 to-rose-400 text-white font-display font-bold text-sm shadow-md hover:opacity-95 cursor-pointer">
+          Guardar cambios ✨
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- NOTIFICACIÓN FLOTANTE (TOAST) PARA DÍAS BLOQUEADOS O MENSAJES         -->
+  <!-- ===================================================================== -->
+  <div
+    id="toast-message"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 px-5 py-3 rounded-2xl bg-plum-dark text-white text-xs sm:text-sm font-bold shadow-xl flex items-center gap-2 max-w-[90vw] text-center"
+    role="status"
+    aria-live="polite"
+  >
+    <span id="toast-icon">🔒</span>
+    <span id="toast-text">Aún no es momento de abrir esta cajita.</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA DE LA APLICACIÓN Y ANIMACIONES CON ANIME.JS                    -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * ========================================================================
+     * 1. CONTENIDO DE LOS 24 DÍAS (FÁCIL DE PERSONALIZAR)
+     * ========================================================================
+     * Cada objeto representa un día del 1 al 24 de diciembre.
+     * - animType define qué animación SVG de Anime.js se reproduce en la carta:
+     *   'drawHeart' | 'floatingStars' | 'warmMug' | 'giftBounce' |
+     *   'snowSpin' | 'loveOrbit' | 'sparkleBurst' | 'musicNotes'
+     */
+    const ADVENT_DAYS = [
+      {
+        day: 1,
+        emoji: "💌",
+        category: "Inicio de Diciembre",
+        title: "¡Empieza nuestra cuenta regresiva!",
+        message: "Quería empezar diciembre recordándote lo feliz que me hace compartir cada día contigo. Preparé estas 24 pequeñas sorpresas para sacarte al menos una sonrisa diaria.",
+        detailLabel: "✨ Promesa del día",
+        detail: "Hoy te doy un abrazo largo de esos que reinician el día.",
+        animType: "drawHeart",
+        theme: "pink"
+      },
+      {
+        day: 2,
+        emoji: "☕",
+        category: "Cupón Dulce",
+        title: "Pausa para algo calientito",
+        message: "En los días ocupados, nada le gana a detenernos un ratito, conversar de cualquier tontería y disfrutar algo rico juntos.",
+        detailLabel: "🎟️ Vale romántico",
+        detail: "Vale por tu café, té o chocolate caliente favorito (invito yo).",
+        animType: "warmMug",
+        theme: "peach"
+      },
+      {
+        day: 3,
+        emoji: "✨",
+        category: "Pequeño Recordatorio",
+        title: "Eres mi persona favorita",
+        message: "A veces la rutina va muy rápido, así que hoy solo quería frenar un segundo para decirte que admiro muchísimo tu forma de ser, tu risa y la luz que traes a mi vida.",
+        detailLabel: "💫 Detalle del día",
+        detail: "Te debo 3 cumplidos inesperados antes de que acabe el día.",
+        animType: "floatingStars",
+        theme: "lavender"
+      },
+      {
+        day: 4,
+        emoji: "🎬",
+        category: "Plan Juntos",
+        title: "Noche de peli y mantita",
+        message: "Tú eliges la película (o maratón de serie), yo me encargo de las palomitas, los snacks y de no quedarme dormido antes del final.",
+        detailLabel: "🎟️ Cupón de cita",
+        detail: "Vale por una noche de cine en casa con derecho a veto total tuyo.",
+        animType: "sparkleBurst",
+        theme: "butter"
+      },
+      {
+        day: 5,
+        emoji: "❄️",
+        category: "Carta Corta",
+        title: "Mi estación favorita eres tú",
+        message: "No importa si hace frío o calor afuera; contigo cualquier plan sencillo se siente como el mejor momento del año.",
+        detailLabel: "❄️ Reto tierno",
+        detail: "Mándame una selfie tuya hoy para guardarla en mis favoritos.",
+        animType: "snowSpin",
+        theme: "mint"
+      },
+      {
+        day: 6,
+        emoji: "🎵",
+        category: "Detalle Musical",
+        title: "Nuestra banda sonora",
+        message: "Hay canciones que escucho por casualidad y automáticamente me hacen pensar en ti y en nuestras pláticas eternas.",
+        detailLabel: "🎧 Mini detalle",
+        detail: "Hoy te dedico una canción especial: pídeme que te la envíe ahora mismo.",
+        animType: "musicNotes",
+        theme: "lavender"
+      },
+      {
+        day: 7,
+        emoji: "🧸",
+        category: "Mimos",
+        title: "Día oficial de consentirte",
+        message: "Has trabajado y te has esforzado muchísimo este año. Hoy toca relajarte y dejar que yo te mime sin que tengas que pedirlo.",
+        detailLabel: "🎟️ Vale especial",
+        detail: "Vale por un masaje relajante de espalda o piecitos de 20 minutos.",
+        animType: "loveOrbit",
+        theme: "pink"
+      },
+      {
+        day: 8,
+        emoji: "🍓",
+        category: "Antojo",
+        title: "Algo dulce para alguien dulce",
+        message: "Si hoy te provoca un postrecito, un helado o ese snack que tanto te gusta, considera esta carta tu señal oficial para ir por él.",
+        detailLabel: "🍰 Cupón goloso",
+        detail: "Vale por el postre que elijas esta semana.",
+        animType: "giftBounce",
+        theme: "peach"
+      },
+      {
+        day: 9,
+        emoji: "🌙",
+        category: "Confesión",
+        title: "Lo que más me gusta de ti",
+        message: "Me encanta cómo te brillan los ojos cuando hablas de algo que te emociona. Podría escucharte horas enteras y nunca me cansaría.",
+        detailLabel: "🌙 Pensamiento",
+        detail: "Gracias por ser tan auténtica y tan bonita por dentro y por fuera.",
+        animType: "floatingStars",
+        theme: "lavender"
+      },
+      {
+        day: 10,
+        emoji: "📸",
+        category: "Recuerdos",
+        title: "Coleccionando momentos",
+        message: "De todas las fotos que tengo en mi teléfono, mis favoritas siempre son aquellas en las que salimos riéndonos sin posar.",
+        detailLabel: "📷 Plan pequeño",
+        detail: "La próxima vez que salgamos, nos tomamos una foto linda para el recuerdo.",
+        animType: "sparkleBurst",
+        theme: "butter"
+      },
+      {
+        day: 11,
+        emoji: "🌷",
+        category: "Carta de Amor",
+        title: "Gracias por estar",
+        message: "Gracias por tu paciencia, por tu ternura, por escucharme y por celebrar conmigo hasta las cosas más chiquitas. Formamos el mejor equipo.",
+        detailLabel: "💐 Nota especial",
+        detail: "Hoy te mereces flores (aunque sean dibujadas aquí... por ahora 🌷).",
+        animType: "drawHeart",
+        theme: "mint"
+      },
+      {
+        day: 12,
+        emoji: "🥞",
+        category: "Cupón Mañanero",
+        title: "Mañana sin prisas",
+        message: "Un plan perfecto: despertar tranquilos, música bajita de fondo y algo delicioso para desayunar juntos.",
+        detailLabel: "🎟️ Vale de desayuno",
+        detail: "Vale por un desayuno preparado con amor (o tu lugar favorito de brunch).",
+        animType: "warmMug",
+        theme: "peach"
+      },
+      {
+        day: 13,
+        emoji: "⭐",
+        category: "Mitad de Camino",
+        title: "¡Ya pasamos la mitad!",
+        message: "Ya vamos por el día 13 y me hace demasiada ilusión que estés abriendo estas cajitas conmigo. Lo mejor todavía está por venir.",
+        detailLabel: "✨ Deseo",
+        detail: "Pide un deseo chiquito hoy y cuéntamelo si quieres que te ayude a cumplirlo.",
+        animType: "floatingStars",
+        theme: "pink"
+      },
+      {
+        day: 14,
+        emoji: "🚶‍♀️",
+        category: "Cita Sencilla",
+        title: "Caminata de la mano",
+        message: "A veces no hace falta un gran destino; solo caminar tomados de la mano, mirar luces bonitas y hablar de nuestros sueños.",
+        detailLabel: "🎟️ Vale de paseo",
+        detail: "Vale por un paseo al atardecer o a ver lucecitas navideñas.",
+        animType: "snowSpin",
+        theme: "lavender"
+      },
+      {
+        day: 15,
+        emoji: "🍪",
+        category: "Plan Divertido",
+        title: "Tarde de cocina juntos",
+        message: "Prometo ayudar a picar, mezclar y (lo más importante) lavar los platos si nos animamos a preparar algo rico juntos.",
+        detailLabel: "👩‍🍳 Plan cute",
+        detail: "Hagamos galletas, pizza casera o nuestra receta favorita un día de estos.",
+        animType: "giftBounce",
+        theme: "butter"
+      },
+      {
+        day: 16,
+        emoji: "💞",
+        category: "Pequeña Lista",
+        title: "3 cosas que amo de nosotros",
+        message: "1. Nuestros chistes internos que nadie más entiende.\n2. Cómo nos entendemos con una sola mirada.\n3. La paz que siento cuando te abrazo.",
+        detailLabel: "💕 Reto bonito",
+        detail: "Cuéntame cuál es tu recuerdo favorito de nosotros este año.",
+        animType: "loveOrbit",
+        theme: "pink"
+      },
+      {
+        day: 17,
+        emoji: "📖",
+        category: "Tranquilidad",
+        title: "Tu lugar seguro",
+        message: "Recuerda que en los días grises o pesados, siempre tienes mis brazos abiertos para descansar, desahogarte o simplemente estar en silencio.",
+        detailLabel: "🤍 Recordatorio",
+        detail: "Estoy muy orgulloso de ti, todos los días.",
+        animType: "drawHeart",
+        theme: "mint"
+      },
+      {
+        day: 18,
+        emoji: "🎲",
+        category: "Diversión",
+        title: "Revancha de juegos",
+        message: "Propongo una tarde de juegos de mesa, cartas o videojuegos. El que pierda tiene que darle 10 besitos al ganador (así que gano igual).",
+        detailLabel: "🎟️ Vale lúdico",
+        detail: "Vale por una noche de juegos con snacks incluidos.",
+        animType: "sparkleBurst",
+        theme: "peach"
+      },
+      {
+        day: 19,
+        emoji: "🎶",
+        category: "Romance",
+        title: "Un baile en la sala",
+        message: "No necesitamos pista de baile ni ocasión elegante. Ponemos una canción lenta y bailamos descalzos aunque nos pisemos un poquito.",
+        detailLabel: "💃 Cupón romántico",
+        detail: "Vale por un baile lento improvisado cuando tú digas.",
+        animType: "musicNotes",
+        theme: "lavender"
+      },
+      {
+        day: 20,
+        emoji: "🌟",
+        category: "Sueños",
+        title: "Todo lo que nos espera",
+        message: "Me emociona pensar en todos los viajes, metas, risas y aventuras que todavía nos faltan por tachar de nuestra lista juntos.",
+        detailLabel: "🗺️ Mini actividad",
+        detail: "Escribamos juntos 3 planes que queremos hacer el próximo año.",
+        animType: "floatingStars",
+        theme: "butter"
+      },
+      {
+        day: 21,
+        emoji: "🧣",
+        category: "Abracito",
+        title: "Día de apapacho ilimitado",
+        message: "Hoy tienes pase VIP para pedir todos los abrazos, besitos en la frente y cariñitos que quieras, sin límite de horario.",
+        detailLabel: "🎟️ Pase VIP",
+        detail: "Abrazos ilimitados + 100% de mi atención cuando nos veamos.",
+        animType: "loveOrbit",
+        theme: "pink"
+      },
+      {
+        day: 22,
+        emoji: "🎁",
+        category: "Casi Navidad",
+        title: "Faltan solo 2 días...",
+        message: "Ya casi llegamos al final de este calendario, pero nuestro cuento apenas está escribiendo sus mejores capítulos.",
+        detailLabel: "✨ Pista",
+        detail: "Prepárate para el 24, porque te quiero celebrar muchísimo.",
+        animType: "giftBounce",
+        theme: "mint"
+      },
+      {
+        day: 23,
+        emoji: "🕯️",
+        category: "Víspera",
+        title: "Agradeciendo por ti",
+        message: "Si tuviera que resumir lo mejor de mi año en una sola palabra, sería tu nombre. Gracias por iluminar mis días con tanto amor.",
+        detailLabel: "💛 Mensaje",
+        detail: "Esta noche brinda mentalmente por nosotros; yo haré lo mismo.",
+        animType: "snowSpin",
+        theme: "peach"
+      },
+      {
+        day: 24,
+        emoji: "🎄",
+        category: "¡Feliz Nochebuena!",
+        title: "Mi mejor regalo eres tú ✨",
+        message: "¡Llegamos al día 24! Ningún regalo envuelto en papel se compara con la suerte que tengo de tenerte en mi vida. Gracias por abrir cada cartita conmigo. ¡Feliz Navidad, mi amor! Te amo infinitamente.",
+        detailLabel: "🎁 Gran Cupón de Navidad",
+        detail: "Vale por una cita especial de celebración donde tú mandas en todo 💖",
+        animType: "drawHeart",
+        theme: "pink"
+      }
+    ];
+
+    /**
+     * Paletas pastel para cada tarjeta asegurando alto contraste y armonía visual
+     */
+    const CARD_THEMES = {
+      pink:     { bg: 'bg-pastel-pink/80',     border: 'border-pastel-pinkBorder',     num: 'text-pink-600',    badge: 'bg-pink-200/70 text-pink-700',       header: 'bg-pastel-pink/70' },
+      peach:    { bg: 'bg-pastel-peach/80',    border: 'border-pastel-peachBorder',    num: 'text-orange-600',  badge: 'bg-orange-200/70 text-orange-800',   header: 'bg-pastel-peach/70' },
+      lavender: { bg: 'bg-pastel-lavender/80', border: 'border-pastel-lavenderBorder', num: 'text-purple-600',  badge: 'bg-purple-200/70 text-purple-800',   header: 'bg-pastel-lavender/70' },
+      mint:     { bg: 'bg-pastel-mint/80',     border: 'border-pastel-mintBorder',     num: 'text-emerald-700', badge: 'bg-emerald-200/70 text-emerald-800', header: 'bg-pastel-mint/70' },
+      butter:   { bg: 'bg-pastel-butter/80',   border: 'border-pastel-butterBorder',   num: 'text-amber-700',   badge: 'bg-amber-200/70 text-amber-800',     header: 'bg-pastel-butter/70' }
+    };
+
+    /**
+     * ========================================================================
+     * 2. ESTADO DE LA APLICACIÓN Y PERSISTENCIA (localStorage)
+     * ========================================================================
+     */
+    const STORAGE_KEY = 'pastel_advent_state_v1';
+
+    let appState = {
+      openedDays: [],
+      previewMode: false, // Si es true, se pueden abrir los 24 días en cualquier fecha
+      gfName: 'mi amor'
+    };
+
+    let currentDayObj = null;
+    let activeSvgAnimation = null;
+    let isEnvelopeAnimating = false;
+    let toastTimer = null;
+
+    // Cargar estado guardado de forma segura
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.openedDays)) appState.openedDays = parsed.openedDays;
+          if (typeof parsed.previewMode === 'boolean') appState.previewMode = parsed.previewMode;
+          if (typeof parsed.gfName === 'string' && parsed.gfName.trim()) appState.gfName = parsed.gfName.trim();
+        }
+      } catch (err) {
+        console.warn('No se pudo leer localStorage:', err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        console.warn('No se pudo guardar en localStorage:', err);
+      }
+    }
+
+    /**
+     * Determina si un día está desbloqueado según la fecha real o el Modo Prueba
+     */
+    function isDayUnlocked(dayNumber) {
+      if (appState.previewMode) return true;
+      const now = new Date();
+      const month = now.getMonth(); // 11 = Diciembre (0-indexado)
+      const date = now.getDate();
+
+      if (month === 11) {
+        return dayNumber <= date;
+      }
+      // Fuera de diciembre, en modo real quedan bloqueados (pero el usuario puede activar Modo Prueba)
+      return false;
+    }
+
+    function isToday(dayNumber) {
+      const now = new Date();
+      return now.getMonth() === 11 && now.getDate() === dayNumber;
+    }
+
+    /**
+     * ========================================================================
+     * 3. RENDERIZADO DE LA INTERFAZ
+     * ========================================================================
+     */
+    function updateHeaderInfo() {
+      document.getElementById('gf-name-badge').textContent = appState.gfName;
+      document.getElementById('gf-name-input').value = appState.gfName;
+
+      const now = new Date();
+      const formatted = now.toLocaleDateString('es-ES', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long'
+      });
+      document.getElementById('today-date-label').textContent =
+        formatted.charAt(0).toUpperCase() + formatted.slice(1);
+
+      // Actualizar botón de Modo Prueba
+      const previewBtn = document.getElementById('toggle-preview-btn');
+      const previewDot = document.getElementById('preview-dot');
+      const previewText = document.getElementById('preview-text');
+
+      if (appState.previewMode) {
+        previewText.textContent = 'Modo Prueba: ON (Todos abiertos)';
+        previewDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse';
+        previewBtn.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-colors border bg-pastel-mint/80 border-pastel-mintBorder text-emerald-800 hover:bg-pastel-mint cursor-pointer';
+      } else {
+        previewText.textContent = 'Modo Prueba: OFF';
+        previewDot.className = 'w-2.5 h-2.5 rounded-full bg-purple-400';
+        previewBtn.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold transition-colors border bg-pastel-lavender/70 border-pastel-lavenderBorder text-purple-800 hover:bg-pastel-lavender cursor-pointer';
+      }
+    }
+
+    /**
+     * Actualiza la barra de progreso y contador usando Anime.js
+     */
+    function updateProgress(animate = true) {
+      const count = appState.openedDays.length;
+      const pct = Math.round((count / 24) * 100);
+      const countEl = document.getElementById('opened-count');
+      const barEl = document.getElementById('progress-bar');
+
+      if (animate && typeof anime !== 'undefined') {
+        anime({
+          targets: barEl,
+          width: pct + '%',
+          duration: 850,
+          easing: 'easeOutElastic(1, .8)'
+        });
+        const counterObj = { val: parseInt(countEl.textContent, 10) || 0 };
+        anime({
+          targets: counterObj,
+          val: count,
+          round: 1,
+          duration: 600,
+          easing: 'easeOutQuad',
+          update: () => {
+            countEl.textContent = counterObj.val;
+          }
+        });
+      } else {
+        barEl.style.width = pct + '%';
+        countEl.textContent = count;
+      }
+    }
+
+    /**
+     * Construye las 24 cajitas del calendario
+     */
+    function renderCalendarGrid(shouldAnimateEntrance = false) {
+      const grid = document.getElementById('calendar-grid');
+      grid.innerHTML = '';
+
+      ADVENT_DAYS.forEach((item) => {
+        const unlocked = isDayUnlocked(item.day);
+        const opened = appState.openedDays.includes(item.day);
+        const todayFlag = isToday(item.day);
+        const palette = CARD_THEMES[item.theme] || CARD_THEMES.pink;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.day = item.day;
+        btn.setAttribute('aria-label', `Día ${item.day}: ${opened ? 'Abierto' : unlocked ? 'Disponible para abrir' : 'Bloqueado'}`);
+
+        // Clases base claras, legibles y responsivas
+        let cardClasses = 'day-card group relative rounded-3xl p-4 sm:p-5 border-2 flex flex-col items-center justify-between min-h-[132px] sm:min-h-[148px] text-center transition-colors focus:outline-none focus:ring-4 focus:ring-pink-200 cursor-pointer select-none ';
+
+        if (opened) {
+          // Estado: Ya fue abierta (blanco pulcro con sello de check)
+          cardClasses += 'bg-white border-emerald-200 soft-card-shadow';
+        } else if (unlocked) {
+          // Estado: Disponible para abrir hoy o días pasados
+          cardClasses += `${palette.bg} ${palette.border} soft-card-shadow`;
+          if (todayFlag && !appState.previewMode) {
+            cardClasses += ' ring-4 ring-pink-200/80';
+          }
+        } else {
+          // Estado: Día futuro bloqueado (suave pero legible)
+          cardClasses += 'bg-white/60 border-slate-200/90 text-slate-400 hover:border-pink-200/70';
+        }
+
+        btn.className = cardClasses;
+
+        // Contenido interno según estado
+        let statusTopHTML = '';
+        let centerHTML = '';
+        let footerHTML = '';
+
+        if (opened) {
+          statusTopHTML = `
+            <span class="absolute top-2.5 right-2.5 w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs font-bold" title="Carta abierta">
+              ✓
+            </span>
+          `;
+          centerHTML = `
+            <span class="text-3xl sm:text-4xl mb-1 transition-transform group-hover:scale-110">${item.emoji}</span>
+            <span class="font-display font-bold text-lg text-plum-dark leading-none">Día ${item.day}</span>
+          `;
+          footerHTML = `
+            <span class="mt-2 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">
+              Releer carta
+            </span>
+          `;
+        } else if (unlocked) {
+          statusTopHTML = todayFlag
+            ? `<span class="absolute -top-2.5 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-pink-500 text-white text-[10px] font-extrabold tracking-wide shadow-sm whitespace-nowrap">¡HOY! ✨</span>`
+            : `<span class="absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-pink-400"></span>`;
+
+          centerHTML = `
+            <span class="font-display font-bold text-3xl sm:text-4xl ${palette.num} leading-none mt-1">${item.day}</span>
+            <span class="text-xs font-bold text-plum-muted mt-1">de Diciembre</span>
+          `;
+          footerHTML = `
+            <span class="mt-2 inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/85 text-plum-dark shadow-sm">
+              <span>🎁</span> Abrir
+            </span>
+          `;
+        } else {
+          statusTopHTML = `
+            <span class="absolute top-2.5 right-2.5 text-slate-300 text-xs" aria-hidden="true">🔒</span>
+          `;
+          centerHTML = `
+            <span class="font-display font-bold text-3xl sm:text-4xl text-plum-muted/45 leading-none mt-2">${item.day}</span>
+          `;
+          footerHTML = `
+            <span class="mt-2 text-[11px] font-semibold text-plum-muted/60">
+              ${item.day} dic
+            </span>
+          `;
+        }
+
+        // Decoración sutil de moñito en las disponibles sin abrir
+        const ribbonHTML = (!opened && unlocked)
+          ? `<div class="pointer-events-none absolute inset-x-0 top-0 h-1.5 rounded-t-3xl bg-white/50"></div>`
+          : '';
+
+        btn.innerHTML = `
+          ${ribbonHTML}
+          ${statusTopHTML}
+          <div class="flex flex-col items-center justify-center flex-1 w-full">
+            ${centerHTML}
+          </div>
+          ${footerHTML}
+        `;
+
+        // Micro-interacción con Anime.js al pasar el cursor (solo dispositivos con hover)
+        btn.addEventListener('mouseenter', () => {
+          if (typeof anime === 'undefined') return;
+          anime.remove(btn);
+          anime({
+            targets: btn,
+            translateY: unlocked ? -6 : -2,
+            scale: unlocked ? 1.03 : 1.01,
+            duration: 380,
+            easing: 'easeOutElastic(1, .6)'
+          });
+        });
+
+        btn.addEventListener('mouseleave', () => {
+          if (typeof anime === 'undefined') return;
+          anime.remove(btn);
+          anime({
+            targets: btn,
+            translateY: 0,
+            scale: 1,
+            duration: 420,
+            easing: 'easeOutElastic(1, .7)'
+          });
+        });
+
+        // Evento click/tap
+        btn.addEventListener('click', (e) => handleDayClick(item, btn, e));
+
+        grid.appendChild(btn);
+      });
+
+      // Animación de entrada escalonada con Anime.js (stagger)
+      if (shouldAnimateEntrance && typeof anime !== 'undefined') {
+        anime({
+          targets: '.day-card',
+          opacity: [0, 1],
+          scale: [0.82, 1],
+          translateY: [22, 0],
+          delay: anime.stagger(35, { from: 'first' }),
+          duration: 650,
+          easing: 'easeOutBack'
+        });
+      }
+    }
+
+    /**
+     * ========================================================================
+     * 4. INTERACCIÓN AL HACER CLIC EN UNA CAJITA
+     * ========================================================================
+     */
+    function handleDayClick(dayItem, cardElement, event) {
+      const unlocked = isDayUnlocked(dayItem.day);
+
+      if (!unlocked) {
+        // Animación de sacudida (shake) con Anime.js para día bloqueado
+        if (typeof anime !== 'undefined') {
+          anime.remove(cardElement);
+          anime({
+            targets: cardElement,
+            translateX: [
+              { value: -7, duration: 55 },
+              { value: 7, duration: 55 },
+              { value: -5, duration: 55 },
+              { value: 5, duration: 55 },
+              { value: 0, duration: 60 }
+            ],
+            easing: 'easeInOutSine'
+          });
+        }
+        showToast('🔒', `¡Aún falta un poquito! Podrás abrirla el ${dayItem.day} de diciembre (o activa el Modo Prueba arriba).`);
+        return;
+      }
+
+      // Pequeña explosión de brillos pastel en la posición del toque/clic
+      const rect = cardElement.getBoundingClientRect();
+      spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 10);
+
+      // Abrir modal del sobre / carta
+      openDayModal(dayItem);
+    }
+
+    /**
+     * ========================================================================
+     * 5. MODAL INTERACTIVO: SOBRE 3D + CARTA ANIMADA CON ANIME.timeline()
+     * ========================================================================
+     */
+    function openDayModal(dayItem) {
+      currentDayObj = dayItem;
+      isEnvelopeAnimating = false;
+
+      const modal = document.getElementById('letter-modal');
+      const envelopeStage = document.getElementById('envelope-stage');
+      const letterStage = document.getElementById('letter-stage');
+      const alreadyOpened = appState.openedDays.includes(dayItem.day);
+
+      // Rellenar datos del sobre
+      document.getElementById('envelope-day-pill').textContent = `Día ${dayItem.day} de Diciembre`;
+      document.getElementById('envelope-preview-emoji').textContent = dayItem.emoji;
+
+      // Rellenar datos de la carta
+      const palette = CARD_THEMES[dayItem.theme] || CARD_THEMES.pink;
+      document.getElementById('letter-header-bg').className = `px-6 py-4 ${palette.header} border-b border-pink-100 flex items-center justify-between`;
+      document.getElementById('modal-day-badge').textContent = `Día ${dayItem.day}`;
+      document.getElementById('modal-category-badge').textContent = dayItem.category;
+      document.getElementById('modal-letter-title').textContent = dayItem.title;
+      document.getElementById('modal-letter-body').textContent = dayItem.message;
+      document.getElementById('modal-detail-label').textContent = dayItem.detailLabel;
+      document.getElementById('modal-detail-text').textContent = dayItem.detail;
+
+      // Mostrar modal
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      // Resetear transformaciones del sobre antes de mostrarlo
+      resetEnvelopeVisuals();
+
+      if (alreadyOpened) {
+        // Si ya fue leída antes, mostramos la carta directamente con animación rápida
+        envelopeStage.classList.add('hidden');
+        letterStage.classList.remove('hidden');
+        animateLetterEntrance(dayItem.animType);
+      } else {
+        // Primera vez: mostramos el sobre cerrado con animación de entrada elástica
+        letterStage.classList.add('hidden');
+        envelopeStage.classList.remove('hidden');
+
+        if (typeof anime !== 'undefined') {
+          anime({
+            targets: envelopeStage,
+            opacity: [0, 1],
+            scale: [0.8, 1],
+            translateY: [25, 0],
+            duration: 550,
+            easing: 'easeOutElastic(1, .75)'
+          });
+
+          // Latido suave en el sello del corazón para invitar a tocarlo
+          anime({
+            targets: '#envelope-seal',
+            scale: [1, 1.12, 1],
+            duration: 1400,
+            loop: true,
+            easing: 'easeInOutSine'
+          });
+        }
+      }
+    }
+
+    function resetEnvelopeVisuals() {
+      if (typeof anime !== 'undefined') {
+        anime.remove('#envelope-flap');
+        anime.remove('#envelope-seal');
+        anime.remove('#envelope-mini-paper');
+        anime.remove('#envelope-stage');
+      }
+      const flap = document.getElementById('envelope-flap');
+      const seal = document.getElementById('envelope-seal');
+      const paper = document.getElementById('envelope-mini-paper');
+
+      flap.style.transform = 'rotateX(0deg)';
+      flap.style.zIndex = '20';
+      seal.style.opacity = '1';
+      seal.style.transform = 'translate(-50%, -50%) scale(1)';
+      paper.style.transform = 'translateY(0px)';
+    }
+
+    /**
+     * Secuencia principal de Anime.js (`anime.timeline`) para abrir el sobre
+     * 1. Rompe/desvanece el sello
+     * 2. Abre la solapa del sobre en 3D (rotateX)
+     * 3. Desliza la cartita hacia afuera
+     * 4. Transiciona a la carta completa y lanza partículas
+     */
+    function playEnvelopeOpenSequence() {
+      if (isEnvelopeAnimating || !currentDayObj) return;
+      isEnvelopeAnimating = true;
+
+      // Registrar día como abierto
+      if (!appState.openedDays.includes(currentDayObj.day)) {
+        appState.openedDays.push(currentDayObj.day);
+        saveState();
+        updateProgress(true);
+        renderCalendarGrid(false);
+      }
+
+      const envelopeStage = document.getElementById('envelope-stage');
+      const letterStage = document.getElementById('letter-stage');
+
+      if (typeof anime === 'undefined') {
+        envelopeStage.classList.add('hidden');
+        letterStage.classList.remove('hidden');
+        isEnvelopeAnimating = false;
+        return;
+      }
+
+      anime.remove('#envelope-seal');
+
+      const tl = anime.timeline({
+        easing: 'easeOutExpo',
+        complete: () => {
+          envelopeStage.classList.add('hidden');
+          letterStage.classList.remove('hidden');
+          isEnvelopeAnimating = false;
+
+          // Explosión de corazones y estrellas al abrir la carta
+          spawnParticles(window.innerWidth / 2, window.innerHeight / 2, 26);
+
+          // Animar aparición de la carta y su ilustración SVG
+          animateLetterEntrance(currentDayObj.animType);
+        }
+      });
+
+      tl
+        // Paso 1: El sello de corazón se agranda y desaparece
+        .add({
+          targets: '#envelope-seal',
+          scale: [1, 1.4, 0],
+          opacity: [1, 0],
+          duration: 320,
+          easing: 'easeInBack'
+        })
+        // Paso 2: La solapa gira 180 grados hacia arriba en 3D
+        .add({
+          targets: '#envelope-flap',
+          rotateX: [0, 175],
+          duration: 500,
+          easing: 'easeInOutQuad',
+          complete: () => {
+            document.getElementById('envelope-flap').style.zIndex = '5';
+          }
+        }, '-=100')
+        // Paso 3: La carta sale asomando desde adentro del sobre
+        .add({
+          targets: '#envelope-mini-paper',
+          translateY: [0, -52],
+          scale: [1, 1.08],
+          duration: 450,
+          easing: 'easeOutBack'
+        }, '-=180')
+        // Paso 4: El sobre se desvanece suavemente para revelar la carta grande
+        .add({
+          targets: envelopeStage,
+          opacity: [1, 0],
+          scale: [1, 1.06],
+          duration: 280,
+          easing: 'easeInQuad'
+        }, '+=120');
+    }
+
+    /**
+     * Anima la aparición de la carta completa y dispara su animación SVG única
+     */
+    function animateLetterEntrance(animType) {
+      const letterStage = document.getElementById('letter-stage');
+
+      // Inyectar y correr la mini animación SVG de este día
+      mountAndAnimateSVG(animType);
+
+      if (typeof anime === 'undefined') return;
+
+      anime.remove(letterStage);
+      anime.remove('.letter-reveal');
+
+      anime({
+        targets: letterStage,
+        opacity: [0, 1],
+        scale: [0.92, 1],
+        translateY: [18, 0],
+        duration: 500,
+        easing: 'easeOutCubic'
+      });
+
+      // Aparición escalonada del texto y el cupón
+      anime({
+        targets: '.letter-reveal',
+        opacity: [0, 1],
+        translateY: [16, 0],
+        delay: anime.stagger(90, { start: 180 }),
+        duration: 550,
+        easing: 'easeOutQuad'
+      });
+    }
+
+    function closeDayModal() {
+      const modal = document.getElementById('letter-modal');
+      if (activeSvgAnimation) {
+        activeSvgAnimation.pause();
+        activeSvgAnimation = null;
+      }
+      if (typeof anime !== 'undefined') {
+        anime.remove('#envelope-seal');
+      }
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    /**
+     * ========================================================================
+     * 6. MINI-ANIMACIONES SVG CON ANIME.JS (DETALLE VISUAL DE CADA CARTA)
+     * ========================================================================
+     * Aquí se aprovechan características geniales de Anime.js:
+     * - anime.setDashoffset (dibujo de líneas SVG)
+     * - keyframes, stagger, rotaciones y elasticidad
+     */
+    function mountAndAnimateSVG(type) {
+      const stage = document.getElementById('svg-animation-stage');
+      if (activeSvgAnimation) {
+        activeSvgAnimation.pause();
+        activeSvgAnimation = null;
+      }
+
+      // Plantillas SVG limpias y pastel
+      const svgs = {
+        drawHeart: `
+          <svg viewBox="0 0 120 120" class="w-24 h-24">
+            <circle cx="60" cy="60" r="46" fill="#FFF0F5" />
+            <path class="svg-heart-path"
+              d="M60 92 C60 92 24 68 24 44 C24 31 34 22 45 22 C52 22 57 26 60 31 C63 26 68 22 75 22 C86 22 96 31 96 44 C96 68 60 92 60 92 Z"
+              fill="#F9A8D4" fill-opacity="0" stroke="#EC4899" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            <circle class="svg-spark" cx="30" cy="24" r="3.5" fill="#FBBF24" />
+            <circle class="svg-spark" cx="92" cy="26" r="3" fill="#C084FC" />
+            <circle class="svg-spark" cx="95" cy="78" r="3.5" fill="#F472B6" />
+          </svg>
+        `,
+        floatingStars: `
+          <svg viewBox="0 0 120 120" class="w-24 h-24">
+            <circle cx="60" cy="60" r="46" fill="#F5F3FF" />
+            <path class="svg-star" d="M60 20 L67 44 L92 46 L72 62 L78 86 L60 72 L42 86 L48 62 L28 46 L53 44 Z" fill="#FDE68A" stroke="#F59E0B" stroke-width="2.5" stroke-linejoin="round" />
+            <path class="svg-mini-star" d="M26 28 L28.5 34 L35 35 L30 39 L31.5 45 L26 41.5 L20.5 45 L22 39 L17 35 L23.5 34 Z" fill="#F472B6" />
+            <path class="svg-mini-star" d="M94 74 L96.5 80 L103 81 L98 85 L99.5 91 L94 87.5 L88.5 91 L90 85 L85 81 L91.5 80 Z" fill="#A78BFA" />
+          </svg>
+        `,
+        warmMug: `
+          <svg viewBox="0 0 120 120" class="w-24 h-24">
+            <circle cx="60" cy="60" r="46" fill="#FFF7ED" />
+            <!-- Vapor animado -->
+            <path class="svg-steam" d="M46 44 Q42 36 47 28" fill="none" stroke="#FDA4AF" stroke-width="3" stroke-linecap="round" />
+            <path class="svg-steam" d="M58 42 Q54 33 59 24" fill="none" stroke="#FDBA74" stroke-width="3" stroke-linecap="round" />
+            <path class="svg-steam" d="M70 44 Q66 36 71 28" fill="none" stroke="#FDA4AF" stroke-width="3" stroke-linecap="round" />
+            <!-- Taza pastel -->
+            <path d="M82 56 H91 C97 56 97 76 91 76 H82" fill="none" stroke="#FB923C" stroke-width="4" stroke-linecap="round" />
+            <rect x="34" y="50" width="48" height="40" rx="10" fill="#FFEDD5" stroke="#FB923C" stroke-width="3.5" />
+            <!-- Corazón en la taza -->
+            <path class="svg-mug-heart" d="M58 78 C58 78 48 71 48 65 C48 62 50.5 60 53 60 C55 60 57 61.5 58 63 C59 61.5 61 60 63 60 C65.5 60 68 62 68 65 C68 71 58 78 58 78 Z" fill="#F472B6" />
+          </svg>
+        `,
+        giftBounce: `
+          <svg viewBox="0 0 120 120" class="w-24 h-24">
+            <circle cx="60" cy="60" r="46" fill="#ECFDF5" />
+            <g class="svg-gift-box">
+              <rect x="32" y="54" width="56" height="38" rx="8" fill="#FFE4EC" stroke="#F472B6" stroke-width="3" />
+              <rect x="55" y="54" width="10" height="38" fill="#F472B6" />
+            </g>
+            <g class="svg-gift-lid">
+              <rect x="27" y="42" width="66" height="14" rx="5" fill="#FBCFE8" stroke="#EC4899" stroke-width="3" />
+              <rect x="55" y="42" width="10" height="14" fill="#EC4899" />
+              <path d="M60 42 C48 26 36 32 45 42" fill="#F9A8D4" stroke="#EC4899" stroke-width="2.5" />
+              <path d="M60 42 C72 26 84 32 75 42" fill="#F9A8D4" stroke="#EC4899" stroke-width="2.5" />
+            </g>
+          </svg>
+        `,
+        snowSpin: `
+          <svg viewBox="0 0 120 120" class="w-24 h-24">
+            <circle cx="60" cy="60" r="46" fill="#F0F9FF" />
+            <g class="svg-snowflake" style="transform-origin: 60px 60px;">
+              <line x1="60" y1="22" x2="60" y2="98" stroke="#60A5FA" stroke-width="3.5" stroke-linecap="round" />
+              <line x1="22" y1="60" x2="98" y2="60" stroke="#60A5FA" stroke-width="3.5" stroke-linecap="round" />
+              <line x1="33" y1="33" x2="87" y2="87" stroke="#93C5FD" stroke-width="3.5" stroke-linecap="round" />
+              <line x1="87" y1="33" x2="33" y2="87" stroke="#93C5FD" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="60" cy="60" r="9" fill="#FFFFFF" stroke="#60A5FA" stroke-width="3" />
+              <circle cx="60" cy="24" r="3.5" fill="#F472B6" />
+              <circle cx="60" cy="96" r="3.5" fill="#F472B6" />
+              <circle cx="24" cy="60" r="3.5" fill="#F472B6" />
+              <circle cx="96" cy="60" r="3.5" fill="#F472B6" />
+            </g>
+          </svg>
+        `,
+        loveOrbit: `
+          <svg viewBox="0 0 120 120" class="w-24 h-24">
+            <circle cx="60" cy="60" r="44" fill="#FFF0F5" />
+            <circle cx="60" cy="60" r="32" fill="none" stroke="#FBCFE8" stroke-width="2" stroke-dasharray="6 6" />
+            <path class="svg-center-heart" style="transform-origin: 60px 60px;"
+              d="M60 76 C60 76 42 64 42 52 C42 46 47 42 52.5 42 C56 42 58.5 44 60 46.5 C61.5 44 64 42 67.5 42 C73 42 78 46 78 52 C78 64 60 76 60 76 Z"
+              fill="#F472B6" />
+            <g class="svg-orbit-ring" style="transform-origin: 60px 60px;">
+              <circle cx="60" cy="28" r="6" fill="#C084FC" stroke="#FFFFFF" stroke-width="2" />
+              <circle cx="60" cy="92" r="5" fill="#FBBF24" stroke="#FFFFFF" stroke-width="2" />
+            </g>
+          </svg>
+        `,
+        sparkleBurst: `
+          <svg viewBox="0 0 120 120" class="w-24 h-24">
+            <circle cx="60" cy="60" r="45" fill="#FEFCE8" />
+            <g class="svg-burst-center" style="transform-origin: 60px 60px;">
+              <path d="M60 22 Q63 57 98 60 Q63 63 60 98 Q57 63 22 60 Q57 57 60 22 Z" fill="#F472B6" />
+              <path d="M60 36 Q62 58 84 60 Q62 62 60 84 Q58 62 36 60 Q58 58 60 36 Z" fill="#FDE68A" />
+            </g>
+            <circle class="svg-dot" cx="30" cy="30" r="4" fill="#A78BFA" />
+            <circle class="svg-dot" cx="90" cy="32" r="4.5" fill="#6EE7B7" />
+            <circle class="svg-dot" cx="88" cy="90" r="4" fill="#FDBA74" />
+            <circle class="svg-dot" cx="32" cy="88" r="4.5" fill="#F9A8D4" />
+          </svg>
+        `,
+        musicNotes: `
+          <svg viewBox="0 0 120 120" class="w-24 h-24">
+            <circle cx="60" cy="60" r="46" fill="#F5F3FF" />
+            <g class="svg-note">
+              <path d="M44 74 V38 L78 30 V66" fill="none" stroke="#8B5CF6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              <ellipse cx="38" cy="76" rx="8" ry="6" fill="#EC4899" />
+              <ellipse cx="72" cy="68" rx="8" ry="6" fill="#EC4899" />
+            </g>
+            <circle class="svg-note-dot" cx="88" cy="40" r="4" fill="#FBBF24" />
+            <circle class="svg-note-dot" cx="30" cy="46" r="3.5" fill="#F472B6" />
+          </svg>
+        `
+      };
+
+      stage.innerHTML = svgs[type] || svgs.drawHeart;
+
+      if (typeof anime === 'undefined') return;
+
+      // Ejecutar la animación específica con Anime.js
+      switch (type) {
+        case 'drawHeart': {
+          const tl = anime.timeline({ loop: false });
+          tl.add({
+            targets: '.svg-heart-path',
+            strokeDashoffset: [anime.setDashoffset, 0],
+            duration: 1200,
+            easing: 'easeInOutSine'
+          })
+          .add({
+            targets: '.svg-heart-path',
+            fillOpacity: [0, 0.85],
+            scale: [1, 1.07, 1],
+            duration: 600,
+            easing: 'easeOutElastic(1, .6)'
+          }, '-=200')
+          .add({
+            targets: '.svg-spark',
+            scale: [0, 1.3, 1],
+            opacity: [0, 1],
+            delay: anime.stagger(120),
+            duration: 500,
+            easing: 'easeOutBack'
+          }, '-=400');
+          activeSvgAnimation = tl;
+          break;
+        }
+
+        case 'floatingStars': {
+          activeSvgAnimation = anime({
+            targets: '.svg-star',
+            rotate: [-8, 8],
+            scale: [0.92, 1.08],
+            direction: 'alternate',
+            loop: true,
+            duration: 1400,
+            easing: 'easeInOutSine'
+          });
+          anime({
+            targets: '.svg-mini-star',
+            scale: [0.5, 1.25],
+            opacity: [0.4, 1],
+            delay: anime.stagger(300),
+            direction: 'alternate',
+            loop: true,
+            duration: 900,
+            easing: 'easeInOutQuad'
+          });
+          break;
+        }
+
+        case 'warmMug': {
+          activeSvgAnimation = anime({
+            targets: '.svg-steam',
+            translateY: [6, -8],
+            opacity: [0, 1, 0],
+            delay: anime.stagger(260),
+            duration: 1600,
+            loop: true,
+            easing: 'easeInOutSine'
+          });
+          anime({
+            targets: '.svg-mug-heart',
+            scale: [1, 1.18, 1],
+            duration: 1200,
+            loop: true,
+            easing: 'easeInOutQuad'
+          });
+          break;
+        }
+
+        case 'giftBounce': {
+          activeSvgAnimation = anime({
+            targets: '.svg-gift-lid',
+            translateY: [0, -11, 0],
+            rotate: [0, -6, 4, 0],
+            duration: 1300,
+            loop: true,
+            easing: 'easeInOutBack'
+          });
+          break;
+        }
+
+        case 'snowSpin': {
+          activeSvgAnimation = anime({
+            targets: '.svg-snowflake',
+            rotate: 360,
+            duration: 7000,
+            loop: true,
+            easing: 'linear'
+          });
+          break;
+        }
+
+        case 'loveOrbit': {
+          activeSvgAnimation = anime({
+            targets: '.svg-orbit-ring',
+            rotate: 360,
+            duration: 4500,
+            loop: true,
+            easing: 'linear'
+          });
+          anime({
+            targets: '.svg-center-heart',
+            scale: [0.95, 1.12, 0.95],
+            duration: 1100,
+            loop: true,
+            easing: 'easeInOutSine'
+          });
+          break;
+        }
+
+        case 'sparkleBurst': {
+          activeSvgAnimation = anime({
+            targets: '.svg-burst-center',
+            scale: [0.75, 1.12, 0.95],
+            rotate: [0, 45, 0],
+            duration: 1800,
+            loop: true,
+            easing: 'easeInOutElastic(1, .8)'
+          });
+          anime({
+            targets: '.svg-dot',
+            scale: [0.4, 1.3],
+            opacity: [0.3, 1],
+            delay: anime.stagger(180),
+            direction: 'alternate',
+            loop: true,
+            duration: 900,
+            easing: 'easeInOutSine'
+          });
+          break;
+        }
+
+        case 'musicNotes': {
+          activeSvgAnimation = anime({
+            targets: '.svg-note',
+            translateY: [-5, 5],
+            rotate: [-5, 5],
+            direction: 'alternate',
+            loop: true,
+            duration: 1100,
+            easing: 'easeInOutSine'
+          });
+          anime({
+            targets: '.svg-note-dot',
+            translateY: [4, -10],
+            opacity: [0, 1, 0],
+            delay: anime.stagger(350),
+            loop: true,
+            duration: 1300,
+            easing: 'easeOutQuad'
+          });
+          break;
+        }
+      }
+    }
+
+    /**
+     * ========================================================================
+     * 7. PARTÍCULAS Y DESTELLOS AMBIENTALES CON ANIME.JS
+     * ========================================================================
+     */
+    function spawnParticles(originX, originY, count = 18) {
+      if (typeof anime === 'undefined') return;
+      const layer = document.getElementById('particles-layer');
+      const symbols = ['💖', '✨', '🌸', '⭐', '💕', '🎀'];
+      const nodes = [];
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        el.style.position = 'fixed';
+        el.style.left = `${originX}px`;
+        el.style.top = `${originY}px`;
+        el.style.fontSize = `${12 + Math.random() * 14}px`;
+        el.style.userSelect = 'none';
+        el.style.pointerEvents = 'none';
+        layer.appendChild(el);
+        nodes.push(el);
+      }
+
+      anime({
+        targets: nodes,
+        translateX: () => anime.random(-150, 150),
+        translateY: () => anime.random(-170, 90),
+        scale: [0.2, 1.2, 0],
+        rotate: () => anime.random(-120, 120),
+        opacity: [1, 1, 0],
+        duration: () => anime.random(850, 1450),
+        easing: 'easeOutCubic',
+        complete: () => {
+          nodes.forEach(n => n.remove());
+        }
+      });
+    }
+
+    /**
+     * Crea copitos y estrellitas pastel flotando muy despacio en el fondo
+     */
+    function initAmbientBackground() {
+      if (typeof anime === 'undefined') return;
+      const layer = document.getElementById('ambient-layer');
+      const count = 18;
+      const colors = ['#FBCFE8', '#DDD6FE', '#FED7AA', '#FDE68A', '#BBF7D0'];
+
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('div');
+        const size = 6 + Math.random() * 10;
+        dot.style.position = 'absolute';
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.borderRadius = '9999px';
+        dot.style.backgroundColor = colors[i % colors.length];
+        dot.style.opacity = '0.45';
+        dot.style.left = `${Math.random() * 100}vw`;
+        dot.style.top = `${Math.random() * 100}vh`;
+        layer.appendChild(dot);
+
+        anime({
+          targets: dot,
+          translateY: [0, anime.random(-40, 40)],
+          translateX: [0, anime.random(-30, 30)],
+          scale: [0.7, 1.25],
+          opacity: [0.2, 0.55],
+          duration: anime.random(3500, 6500),
+          direction: 'alternate',
+          loop: true,
+          easing: 'easeInOutSine',
+          delay: anime.random(0, 2000)
+        });
+      }
+    }
+
+    /**
+     * ========================================================================
+     * 8. NOTIFICACIONES TOAST (REEMPLAZO AMIGABLE DE alert())
+     * ========================================================================
+     */
+    function showToast(icon, message) {
+      const toast = document.getElementById('toast-message');
+      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-text').textContent = message;
+
+      clearTimeout(toastTimer);
+
+      if (typeof anime !== 'undefined') {
+        anime.remove(toast);
+        anime({
+          targets: toast,
+          opacity: [0, 1],
+          translateY: [20, 0],
+          duration: 320,
+          easing: 'easeOutBack'
+        });
+      } else {
+        toast.style.opacity = '1';
+      }
+
+      toastTimer = setTimeout(() => {
+        if (typeof anime !== 'undefined') {
+          anime({
+            targets: toast,
+            opacity: 0,
+            translateY: 16,
+            duration: 300,
+            easing: 'easeInQuad'
+          });
+        } else {
+          toast.style.opacity = '0';
+        }
+      }, 3200);
+    }
+
+    /**
+     * ========================================================================
+     * 9. EVENTOS Y ARRANQUE DE LA APP
+     * ========================================================================
+     */
+    function bindEvents() {
+      // Botón Modo Prueba
+      document.getElementById('toggle-preview-btn').addEventListener('click', () => {
+        appState.previewMode = !appState.previewMode;
+        saveState();
+        updateHeaderInfo();
+        renderCalendarGrid(true);
+        showToast(
+          appState.previewMode ? '🔓' : '📅',
+          appState.previewMode
+            ? 'Modo Prueba activado: ya puedes probar los 24 días.'
+            : 'Modo Fecha Real activado: solo se abren hasta el día de hoy.'
+        );
+      });
+
+      // Abrir sobre (al hacer clic en el botón o en el sobre mismo)
+      document.getElementById('open-envelope-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        playEnvelopeOpenSequence();
+      });
+      document.getElementById('envelope-stage').addEventListener('click', (e) => {
+        if (e.target.id === 'close-envelope-btn') return;
+        playEnvelopeOpenSequence();
+      });
+
+      // Cerrar modal de sobre/carta
+      document.getElementById('close-envelope-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeDayModal();
+      });
+      document.getElementById('close-letter-x').addEventListener('click', closeDayModal);
+      document.getElementById('close-letter-btn').addEventListener('click', closeDayModal);
+      document.getElementById('letter-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'letter-modal') closeDayModal();
+      });
+
+      // Repetir animación SVG de la carta
+      document.getElementById('replay-anim-btn').addEventListener('click', () => {
+        if (currentDayObj) {
+          mountAndAnimateSVG(currentDayObj.animType);
+        }
+      });
+
+      // Botón "¡Me encantó!" (lluvia de corazones)
+      document.getElementById('send-love-btn').addEventListener('click', (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        spawnParticles(rect.left + rect.width / 2, rect.top, 22);
+        showToast('💖', '¡Qué alegría que te haya gustado!');
+      });
+
+      // Modal de ajustes / personalización
+      const settingsModal = document.getElementById('settings-modal');
+      const resetInitialRow = document.getElementById('reset-initial-row');
+      const resetConfirmRow = document.getElementById('reset-confirm-row');
+
+      document.getElementById('open-settings-btn').addEventListener('click', () => {
+        resetInitialRow.classList.remove('hidden');
+        resetConfirmRow.classList.add('hidden');
+        settingsModal.classList.remove('hidden');
+        settingsModal.classList.add('flex');
+        if (typeof anime !== 'undefined') {
+          anime({
+            targets: '#settings-card',
+            opacity: [0, 1],
+            scale: [0.9, 1],
+            duration: 350,
+            easing: 'easeOutBack'
+          });
+        }
+      });
+
+      const closeSettings = () => {
+        settingsModal.classList.add('hidden');
+        settingsModal.classList.remove('flex');
+      };
+
+      document.getElementById('close-settings-btn').addEventListener('click', closeSettings);
+      settingsModal.addEventListener('click', (e) => {
+        if (e.target === settingsModal) closeSettings();
+      });
+
+      document.getElementById('save-settings-btn').addEventListener('click', () => {
+        const val = document.getElementById('gf-name-input').value.trim();
+        appState.gfName = val || 'mi amor';
+        saveState();
+        updateHeaderInfo();
+        closeSettings();
+        showToast('🎀', `¡Listo! Calendario personalizado para ${appState.gfName}.`);
+      });
+
+      // Flujo seguro de reinicio (sin confirm())
+      document.getElementById('ask-reset-btn').addEventListener('click', () => {
+        resetInitialRow.classList.add('hidden');
+        resetConfirmRow.classList.remove('hidden');
+        resetConfirmRow.classList.add('flex');
+      });
+
+      document.getElementById('cancel-reset-btn').addEventListener('click', () => {
+        resetConfirmRow.classList.add('hidden');
+        resetConfirmRow.classList.remove('flex');
+        resetInitialRow.classList.remove('hidden');
+      });
+
+      document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+        appState.openedDays = [];
+        saveState();
+        updateProgress(true);
+        renderCalendarGrid(true);
+        closeSettings();
+        showToast('✨', 'Todas las cajitas han vuelto a cerrarse.');
+      });
+
+      // Cerrar modales con tecla Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDayModal();
+          closeSettings();
+        }
+      });
+    }
+
+    // Inicialización al cargar el documento
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateHeaderInfo();
+      updateProgress(false);
+      renderCalendarGrid(true);
+      initAmbientBackground();
+      bindEvents();
+
+      // Animación suave de entrada del encabezado con Anime.js
+      if (typeof anime !== 'undefined') {
+        anime({
+          targets: '.header-animate',
+          opacity: [0, 1],
+          translateY: [-16, 0],
+          duration: 750,
+          easing: 'easeOutCubic'
+        });
+      } else {
+        document.querySelector('.header-animate').style.opacity = '1';
+      }
+    });
+  </script>
+</body>
+</html>

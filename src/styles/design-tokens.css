@@ -1,0 +1,35 @@
+:root {
+  /* Superficies base Light & Pastel Editorial */
+  --bg-canvas: #FFFDF9;
+  --bg-paper: #FFF8F2;
+  --bg-surface: #FFFFFF;
+
+  /* Tintas de alta legibilidad WCAG AA */
+  --ink-primary: #3B2E38;
+  --ink-secondary: #6E5B68;
+
+  /* Los 5 tonos pastel armónicos */
+  --pastel-rose: #F9D8E6;
+  --pastel-lavender: #E5DCFA;
+  --pastel-peach: #FDE2CF;
+  --pastel-mint: #D7F2E8;
+  --pastel-vanilla: #FDF2C8;
+
+  /* Acentos profundos para sellos, iconos y bordes */
+  --accent-rose: #C86D88;
+  --accent-lavender: #7D69AC;
+  --accent-peach: #C47A53;
+  --accent-mint: #4A8B74;
+  --accent-vanilla: #A68436;
+
+  /* Bordes y sombras cálidas */
+  --border-subtle: rgba(110, 91, 104, 0.16);
+  --border-dashed: rgba(110, 91, 104, 0.28);
+  --shadow-soft: 0 10px 28px -10px rgba(92, 61, 82, 0.1), 0 2px 8px -2px rgba(92, 61, 82, 0.05);
+  --shadow-elevated: 0 18px 40px -12px rgba(92, 61, 82, 0.16), 0 4px 12px -2px rgba(92, 61, 82, 0.07);
+
+  /* Radios consistentes */
+  --radius-card: 20px;
+  --radius-modal: 28px;
+  --radius-pill: 999px;
+}
