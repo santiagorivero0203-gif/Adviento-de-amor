@@ -91,7 +91,7 @@ export const LetterPhotoCard: React.FC<LetterPhotoCardProps> = ({ photos, theme 
       <div
         ref={cardRef}
         style={{ borderColor: palette.border }}
-        className="relative w-full max-w-sm rounded-[18px] bg-white border p-2.5 pb-4 sm:p-3 sm:pb-5 shadow-elevated"
+        className="relative w-full max-w-sm rounded-[18px] bg-white border p-2.5 sm:p-3 shadow-elevated"
       >
         {/* Cinta washi pastel decorativa */}
         <span
@@ -104,7 +104,7 @@ export const LetterPhotoCard: React.FC<LetterPhotoCardProps> = ({ photos, theme 
           type="button"
           onClick={() => setLightboxOpen(true)}
           className="group relative block w-full rounded-[12px] overflow-hidden bg-paper cursor-zoom-in focus-visible:outline-none"
-          aria-label={`Ver foto completa: ${current.caption ?? current.alt}`}
+          aria-label={`Ver foto completa: ${current.alt}`}
         >
           <img
             src={current.src}
@@ -113,28 +113,10 @@ export const LetterPhotoCard: React.FC<LetterPhotoCardProps> = ({ photos, theme 
             decoding="async"
             className="w-full max-h-[320px] sm:max-h-[380px] object-cover rounded-[12px] transition-transform duration-300 group-hover:scale-[1.015]"
           />
-          <span
-            style={{ backgroundColor: 'rgba(255, 253, 249, 0.92)' }}
-            className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full border border-[var(--border-subtle)] text-[11px] font-semibold text-ink-primary shadow-soft"
-          >
-            Toca para ver completa
-          </span>
         </button>
 
-        <div className="mt-3 px-1.5 flex items-center justify-between gap-2">
-          <p className="font-serif italic text-sm sm:text-[15px] text-ink-primary leading-snug text-left">
-            {current.caption ?? current.alt}
-          </p>
-
-          {hasMultiple && (
-            <span className="font-pixel text-xs font-bold text-ink-secondary shrink-0">
-              {activeIndex + 1}/{photos.length}
-            </span>
-          )}
-        </div>
-
         {hasMultiple && (
-          <div className="mt-2.5 flex items-center justify-center gap-2">
+          <div className="mt-2.5 flex items-center justify-between gap-2 px-1">
             <button
               type="button"
               onClick={handlePrev}
@@ -144,6 +126,9 @@ export const LetterPhotoCard: React.FC<LetterPhotoCardProps> = ({ photos, theme 
             >
               Anterior
             </button>
+            <span className="font-pixel text-xs font-bold text-ink-secondary">
+              {activeIndex + 1}/{photos.length}
+            </span>
             <button
               type="button"
               onClick={handleNext}
@@ -193,16 +178,8 @@ export const LetterPhotoCard: React.FC<LetterPhotoCardProps> = ({ photos, theme 
             <img
               src={current.src}
               alt={current.alt}
-              className="max-h-[76dvh] max-w-[94vw] object-contain rounded-[16px] shadow-elevated bg-canvas"
+              className="max-h-[82dvh] max-w-[94vw] object-contain rounded-[16px] shadow-elevated bg-canvas"
             />
-
-            {(current.caption || current.alt) && (
-              <div className="px-4 py-2 rounded-full bg-canvas border border-[var(--border-subtle)] shadow-soft max-w-[90vw]">
-                <p className="font-serif italic text-sm text-ink-primary text-center">
-                  {current.caption ?? current.alt}
-                </p>
-              </div>
-            )}
           </div>
         </div>
       )}
