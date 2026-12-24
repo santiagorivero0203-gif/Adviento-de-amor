@@ -1,15 +1,18 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import anime from 'animejs';
 import { AdventGrid } from './components/calendar/AdventGrid';
 import { CreatorDrawer } from './components/creator/CreatorDrawer';
 import { FloatingBackdrop } from './components/layout/FloatingBackdrop';
 import { Header } from './components/layout/Header';
 import { ProgressRibbon } from './components/layout/ProgressRibbon';
+import { CozyArcadeModal } from './components/modal/CozyArcadeModal';
 import { DayExperienceModal, type ModalStage } from './components/modal/DayExperienceModal';
+import { KeepsakeVaultModal } from './components/modal/KeepsakeVaultModal';
 import { ADVENT_DAYS, CALENDAR_CONFIG } from './data/adventContent';
 import { useAdventProgress } from './hooks/useAdventProgress';
 import { useCreatorMode } from './hooks/useCreatorMode';
 import { useReducedMotion } from './hooks/useReducedMotion';
+import { isCozySoundEnabled, setCozySoundEnabled } from './utils/cozyAudio';
 import type { AdventDay, DayBoxStatus } from './types/advent';
 
 export const App: React.FC = () => {
@@ -32,9 +35,31 @@ export const App: React.FC = () => {
   const [activeDay, setActiveDay] = useState<AdventDay | null>(null);
   const [modalStage, setModalStage] = useState<ModalStage>('game');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [isSoundOn, setIsSoundOn] = useState<boolean>(() => isCozySoundEnabled());
+  const [isVaultOpen, setIsVaultOpen] = useState<boolean>(false);
+  const [isArcadeOpen, setIsArcadeOpen] = useState<boolean>(false);
 
   const toastRef = useRef<HTMLDivElement | null>(null);
   const toastTimerRef = useRef<number | null>(null);
+
+  const handleToggleSound = useCallback(() => {
+    setIsSoundOn((prev) => {
+      const next = !prev;
+      setCozySoundEnabled(next);
+      return next;
+    });
+  }, []);
+
+  const unlockedTreasuresCount = useMemo(() => {
+    return ADVENT_DAYS.reduce((acc, day) => {
+      if (getDayStatus(day.day) !== 'opened') return acc;
+      let count = 0;
+      if (day.letter.photos && day.letter.photos.length > 0) count += 1;
+      if (day.letter.coupon) count += 1;
+      if (day.letter.song) count += 1;
+      return acc + count;
+    }, 0);
+  }, [getDayStatus]);
 
   const showToast = useCallback(
     (message: string) => {
@@ -120,6 +145,8 @@ export const App: React.FC = () => {
 
       <Header
         isCreatorActive={creator.isCreatorActive}
+        isSoundOn={isSoundOn}
+        onToggleSound={handleToggleSound}
         onSecretTap={creator.registerSecretTap}
         onOpenCreatorDrawer={creator.openDrawer}
       />
@@ -127,8 +154,11 @@ export const App: React.FC = () => {
       <ProgressRibbon
         openedCount={openedCount}
         totalCount={ADVENT_DAYS.length}
+        unlockedTreasuresCount={unlockedTreasuresCount}
         nextUnlockTarget={nextUnlockTarget}
         unlockAllDays={creator.unlockAllDays}
+        onOpenVault={() => setIsVaultOpen(true)}
+        onOpenArcade={() => setIsArcadeOpen(true)}
       />
 
       <AdventGrid
@@ -147,11 +177,28 @@ export const App: React.FC = () => {
         day={activeDay}
         stage={modalStage}
         alreadyOpened={activeDayAlreadyOpened}
+        isSoundOn={isSoundOn}
+        onToggleSound={handleToggleSound}
         onStageChange={setModalStage}
         onMarkDayOpened={(dayNumber) => markDayOpened(dayNumber)}
         isCouponRedeemed={isCouponRedeemed}
         onToggleCoupon={toggleCouponRedeemed}
         onClose={() => setActiveDay(null)}
+      />
+
+      <KeepsakeVaultModal
+        isOpen={isVaultOpen}
+        days={ADVENT_DAYS}
+        getDayStatus={getDayStatus}
+        isCouponRedeemed={isCouponRedeemed}
+        onToggleCoupon={toggleCouponRedeemed}
+        onOpenLetter={(day) => handleInspectDay(day, 'letter')}
+        onClose={() => setIsVaultOpen(false)}
+      />
+
+      <CozyArcadeModal
+        isOpen={isArcadeOpen}
+        onClose={() => setIsArcadeOpen(false)}
       />
 
       <CreatorDrawer

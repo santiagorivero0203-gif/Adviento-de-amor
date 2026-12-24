@@ -8,6 +8,7 @@ import { triggerParticleBurst } from '../../animations/particleBurst';
 import { THEME_PALETTE } from '../../data/themePalette';
 import { getDayLetterObjects, PixelSprite } from '../../games/pixelSprites';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { playWaxSealOpen } from '../../utils/cozyAudio';
 import type { AdventDay } from '../../types/advent';
 
 interface EnvelopeStageProps {
@@ -25,6 +26,8 @@ export const EnvelopeStage: React.FC<EnvelopeStageProps> = ({ day, onOpened }) =
   const sealRef = useRef<HTMLButtonElement | null>(null);
   const flapRef = useRef<HTMLDivElement | null>(null);
   const letterPreviewRef = useRef<HTMLDivElement | null>(null);
+  const ribbonLeftRef = useRef<HTMLDivElement | null>(null);
+  const ribbonRightRef = useRef<HTMLDivElement | null>(null);
   const timelineCleanupRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
@@ -51,12 +54,18 @@ export const EnvelopeStage: React.FC<EnvelopeStageProps> = ({ day, onOpened }) =
       flapEl: flapRef.current,
       letterPreviewEl: letterPreviewRef.current,
       stageEl: stageRef.current,
+      ribbonLeftEl: ribbonLeftRef.current,
+      ribbonRightEl: ribbonRightRef.current,
       reducedMotion,
+      onSealBreak: () => {
+        playWaxSealOpen();
+      },
       onMidpointBurst: () => {
         triggerParticleBurst({
           originEl: stageRef.current,
-          count: 24,
+          count: 30,
           reducedMotion,
+          mode: 'fountain',
         });
       },
       onComplete: onOpened,
@@ -188,7 +197,43 @@ export const EnvelopeStage: React.FC<EnvelopeStageProps> = ({ day, onOpened }) =
             </svg>
           </div>
 
-          {/* Capa 6: Sello de lacre centrado porcentualmente */}
+          {/* Cintas de raso pastel SVG asomando bajo el sello */}
+          <div
+            ref={ribbonLeftRef}
+            style={{ zIndex: 22 }}
+            className="absolute left-[38%] top-[56%] pointer-events-none"
+            aria-hidden="true"
+          >
+            <svg width="34" height="44" viewBox="0 0 34 44" fill="none">
+              <path
+                d="M26 0 L6 38 L15 34 L21 43 L32 4 Z"
+                fill={palette.bg}
+                stroke={palette.sealAccent}
+                strokeOpacity="0.65"
+                strokeWidth="1.2"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+          <div
+            ref={ribbonRightRef}
+            style={{ zIndex: 22 }}
+            className="absolute right-[38%] top-[56%] pointer-events-none"
+            aria-hidden="true"
+          >
+            <svg width="34" height="44" viewBox="0 0 34 44" fill="none">
+              <path
+                d="M8 0 L28 38 L19 34 L13 43 L2 4 Z"
+                fill={palette.bg}
+                stroke={palette.sealAccent}
+                strokeOpacity="0.65"
+                strokeWidth="1.2"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+
+          {/* Capa 6: Sello de lacre grabado centrado porcentualmente */}
           <div
             style={{ zIndex: 25 }}
             className="absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2"
@@ -202,12 +247,17 @@ export const EnvelopeStage: React.FC<EnvelopeStageProps> = ({ day, onOpened }) =
                 backgroundColor: palette.bgSoft,
                 borderColor: palette.sealAccent,
               }}
-              className="relative w-[58px] h-[58px] sm:w-[64px] sm:h-[64px] rounded-full border-2 shadow-elevated flex items-center justify-center cursor-pointer hover:scale-105 transition-transform focus-visible:outline-none"
+              className="relative w-[60px] h-[60px] sm:w-[66px] sm:h-[66px] rounded-full border-2 shadow-elevated flex items-center justify-center cursor-pointer hover:scale-105 transition-transform focus-visible:outline-none"
               aria-label="Abrir sobre con el sello de corazón"
             >
               <span
                 style={{ borderColor: palette.border }}
-                className="absolute inset-1 rounded-full border pointer-events-none opacity-75"
+                className="absolute inset-1 rounded-full border border-dashed pointer-events-none opacity-85"
+                aria-hidden="true"
+              />
+              <span
+                style={{ borderColor: palette.sealAccent }}
+                className="absolute inset-2 rounded-full border pointer-events-none opacity-35"
                 aria-hidden="true"
               />
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">

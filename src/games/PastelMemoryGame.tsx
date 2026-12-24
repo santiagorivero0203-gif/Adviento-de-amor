@@ -6,6 +6,8 @@ import {
   PixelSprite,
   type PixelSpriteKind,
 } from './pixelSprites';
+import { triggerParticleBurst } from '../animations/particleBurst';
+import { playMusicBoxNote, playSoftTap } from '../utils/cozyAudio';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 type MemoryConfig = SpecificMiniGameConfig<'memory'>;
@@ -87,6 +89,7 @@ export const PastelMemoryGame: React.FC<MiniGameProps<MemoryConfig>> = ({
   const [isChecking, setIsChecking] = useState<boolean>(false);
   const completedRef = useRef<boolean>(false);
   const timerRef = useRef<number | null>(null);
+  const finishTimerRef = useRef<number | null>(null);
   const cardRefs = useRef<Record<number, HTMLButtonElement | null>>({});
 
   const totalPairs = useMemo(() => Math.min(Math.max(config.pairs, 3), 4), [config.pairs]);
@@ -95,9 +98,9 @@ export const PastelMemoryGame: React.FC<MiniGameProps<MemoryConfig>> = ({
     if (completedRef.current) return;
     completedRef.current = true;
     setCards((prev) => prev.map((c) => ({ ...c, matched: true })));
-    window.setTimeout(() => {
+    finishTimerRef.current = window.setTimeout(() => {
       onComplete();
-    }, reducedMotion ? 140 : 500);
+    }, reducedMotion ? 140 : 540);
   }, [onComplete, reducedMotion]);
 
   useEffect(() => {
@@ -108,33 +111,49 @@ export const PastelMemoryGame: React.FC<MiniGameProps<MemoryConfig>> = ({
 
   useEffect(() => {
     return () => {
-      if (timerRef.current !== null) {
-        window.clearTimeout(timerRef.current);
-      }
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+      if (finishTimerRef.current !== null) window.clearTimeout(finishTimerRef.current);
       Object.values(cardRefs.current).forEach((el) => {
         if (el) anime.remove(el);
       });
     };
   }, []);
 
+  const animateCardFlip = (uid: number, onMidFlip: () => void) => {
+    const el = cardRefs.current[uid];
+    if (!el || reducedMotion) {
+      onMidFlip();
+      return;
+    }
+
+    anime.remove(el);
+    anime({
+      targets: el,
+      scaleX: [1, 0],
+      duration: 120,
+      easing: 'easeInQuad',
+      complete: () => {
+        onMidFlip();
+        anime({
+          targets: el,
+          scaleX: [0, 1],
+          duration: 180,
+          easing: 'easeOutBack',
+        });
+      },
+    });
+  };
+
   const handleFlip = (card: MemoryCard) => {
     if (isChecking || completedRef.current || card.matched || flippedIds.includes(card.uid)) {
       return;
     }
 
-    const el = cardRefs.current[card.uid];
-    if (el && !reducedMotion) {
-      anime.remove(el);
-      anime({
-        targets: el,
-        scale: [0.94, 1.05, 1],
-        duration: 240,
-        easing: 'easeOutQuad',
-      });
-    }
-
+    playSoftTap();
     const nextFlipped = [...flippedIds, card.uid];
-    setFlippedIds(nextFlipped);
+    animateCardFlip(card.uid, () => {
+      setFlippedIds(nextFlipped);
+    });
 
     if (nextFlipped.length < 2) return;
 
@@ -145,6 +164,29 @@ export const PastelMemoryGame: React.FC<MiniGameProps<MemoryConfig>> = ({
 
     if (first && second && first.pairId === second.pairId) {
       timerRef.current = window.setTimeout(() => {
+        const pairCountDone = cards.filter((c) => c.matched).length / 2 + 1;
+        playMusicBoxNote(pairCountDone + 1);
+
+        [firstUid, secondUid].forEach((uid) => {
+          const cardEl = cardRefs.current[uid];
+          if (cardEl && !reducedMotion) {
+            anime.remove(cardEl);
+            anime({
+              targets: cardEl,
+              translateY: [0, -8, 0],
+              scale: [1, 1.08, 1],
+              duration: 400,
+              easing: 'spring(1, 80, 12, 0)',
+            });
+            triggerParticleBurst({
+              originEl: cardEl,
+              count: 7,
+              reducedMotion,
+              variant: 'pixel',
+            });
+          }
+        });
+
         setCards((prev) => {
           const updated = prev.map((c) =>
             c.uid === firstUid || c.uid === secondUid ? { ...c, matched: true } : c
@@ -156,12 +198,12 @@ export const PastelMemoryGame: React.FC<MiniGameProps<MemoryConfig>> = ({
         });
         setFlippedIds([]);
         setIsChecking(false);
-      }, 260);
+      }, 320);
     } else {
       timerRef.current = window.setTimeout(() => {
         setFlippedIds([]);
         setIsChecking(false);
-      }, 640);
+      }, 720);
     }
   };
 
@@ -193,16 +235,24 @@ export const PastelMemoryGame: React.FC<MiniGameProps<MemoryConfig>> = ({
               type="button"
               onClick={() => handleFlip(card)}
               style={{
-                backgroundColor: isOpen ? card.bg : '#FFFFFF',
+                backgroundColor: isOpen ? card.bg : '#FFFDF9',
                 borderColor: card.matched ? accentColor : undefined,
               }}
-              className="pixel-btn min-h-[70px] sm:min-h-[80px] rounded-[14px] flex flex-col items-center justify-center gap-1 cursor-pointer"
+              className={`pixel-btn relative min-h-[70px] sm:min-h-[80px] rounded-[14px] flex flex-col items-center justify-center gap-1 cursor-pointer ${
+                !isOpen ? 'border-dashed' : ''
+              }`}
               aria-label={isOpen ? card.label : 'Estampilla cubierta'}
             >
               {isOpen ? (
                 <PixelSprite kind={card.kind} size={32} accentColor={accentColor} />
               ) : (
-                <PixelSprite kind="pixel-star" size={20} accentColor={accentColor} />
+                <>
+                  <span
+                    className="absolute inset-1.5 rounded-[9px] border border-dashed border-[var(--border-dashed)] pointer-events-none opacity-60"
+                    aria-hidden="true"
+                  />
+                  <PixelSprite kind="pixel-star" size={20} accentColor={accentColor} />
+                </>
               )}
             </button>
           );

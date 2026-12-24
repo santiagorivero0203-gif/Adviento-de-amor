@@ -21,5 +21,9 @@ export const MINI_GAME_LABELS: Record<MiniGameConfig['type'], string> = {
   trivia: 'Diálogo Cozy',
   unscramble: 'Teclas Secretas',
   lovemeter: 'Medidor 8-Bit',
+  sweetstack: 'Copa de Helado',
+  melody: 'Caja Musical',
+  pixelpaint: 'Lienzo Pixel',
+  claw: 'Garra Pastel',
   finale: 'Diorama Final · Día 24',
 };

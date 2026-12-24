@@ -6,6 +6,8 @@ import {
   PixelSprite,
   type PixelSpriteKind,
 } from './pixelSprites';
+import { triggerParticleBurst } from '../animations/particleBurst';
+import { playMusicBoxNote } from '../utils/cozyAudio';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 type CatchConfig = SpecificMiniGameConfig<'catch'>;
@@ -15,6 +17,7 @@ interface FallingItem {
   x: number; // % 10..84
   y: number; // % 6..84
   vy: number;
+  swayPhase: number;
   kind: PixelSpriteKind;
   bg: string;
 }
@@ -36,9 +39,12 @@ export const CatchCharmsGame: React.FC<MiniGameProps<CatchConfig>> = ({
 }) => {
   const reducedMotion = useReducedMotion();
   const stageRef = useRef<HTMLDivElement | null>(null);
+  const mailboxRef = useRef<HTMLDivElement | null>(null);
+  const plusOneRef = useRef<HTMLSpanElement | null>(null);
   const completedRef = useRef<boolean>(false);
   const nextIdRef = useRef<number>(20);
   const collectorXRef = useRef<number>(50);
+  const timersRef = useRef<number[]>([]);
 
   const spritePool = useMemo<PixelSpriteKind[]>(() => {
     const base = charmToPixelKind(config.charm);
@@ -49,12 +55,14 @@ export const CatchCharmsGame: React.FC<MiniGameProps<CatchConfig>> = ({
 
   const [caughtCount, setCaughtCount] = useState<number>(0);
   const [collectorX, setCollectorX] = useState<number>(50);
+  const [plusOneKey, setPlusOneKey] = useState<number>(0);
   const [items, setItems] = useState<FallingItem[]>(() =>
     Array.from({ length: 4 }, (_, idx) => ({
       id: idx + 1,
       x: 14 + idx * 21,
       y: 12 + (idx % 2) * 18,
       vy: 0.24 + (idx % 3) * 0.06,
+      swayPhase: idx * 1.4,
       kind: spritePool[idx % spritePool.length],
       bg: CHARM_COLORS[idx % CHARM_COLORS.length],
     }))
@@ -64,9 +72,10 @@ export const CatchCharmsGame: React.FC<MiniGameProps<CatchConfig>> = ({
     if (completedRef.current) return;
     completedRef.current = true;
     setCaughtCount(config.targetCount);
-    window.setTimeout(() => {
+    const t = window.setTimeout(() => {
       onComplete();
-    }, reducedMotion ? 120 : 460);
+    }, reducedMotion ? 120 : 480);
+    timersRef.current.push(t);
   }, [config.targetCount, onComplete, reducedMotion]);
 
   useEffect(() => {
@@ -75,15 +84,53 @@ export const CatchCharmsGame: React.FC<MiniGameProps<CatchConfig>> = ({
     }
   }, [assistRequested, completeGame]);
 
+  useEffect(() => {
+    const mailbox = mailboxRef.current;
+    const plus = plusOneRef.current;
+    return () => {
+      timersRef.current.forEach((t) => window.clearTimeout(t));
+      timersRef.current = [];
+      if (mailbox) anime.remove(mailbox);
+      if (plus) anime.remove(plus);
+    };
+  }, []);
+
   const registerCatch = useCallback(() => {
+    if (mailboxRef.current && !reducedMotion) {
+      anime.remove(mailboxRef.current);
+      anime({
+        targets: mailboxRef.current,
+        scaleX: [1.2, 1],
+        scaleY: [0.8, 1],
+        duration: 280,
+        easing: 'spring(1, 80, 12, 0)',
+      });
+    }
+
+    setPlusOneKey((k) => k + 1);
+    window.requestAnimationFrame(() => {
+      if (plusOneRef.current && !reducedMotion) {
+        anime.remove(plusOneRef.current);
+        anime({
+          targets: plusOneRef.current,
+          opacity: [1, 0],
+          translateY: [0, -24],
+          scale: [0.85, 1.15],
+          duration: 520,
+          easing: 'easeOutExpo',
+        });
+      }
+    });
+
     setCaughtCount((prev) => {
       const next = prev + 1;
+      playMusicBoxNote(next - 1);
       if (next >= config.targetCount) {
         completeGame();
       }
       return Math.min(config.targetCount, next);
     });
-  }, [completeGame, config.targetCount]);
+  }, [completeGame, config.targetCount, reducedMotion]);
 
   useEffect(() => {
     if (reducedMotion) return;
@@ -101,8 +148,10 @@ export const CatchCharmsGame: React.FC<MiniGameProps<CatchConfig>> = ({
 
       setItems((prev) =>
         prev.map((item) => {
+          const nextPhase = item.swayPhase + 0.045 * dt;
+          const nextX = Math.max(8, Math.min(82, item.x + Math.sin(nextPhase) * 0.14));
           let nextY = item.y + item.vy * dt;
-          const hitTray = nextY >= 72 && nextY <= 88 && Math.abs(item.x + 6 - trayX) <= 16;
+          const hitTray = nextY >= 72 && nextY <= 88 && Math.abs(nextX + 6 - trayX) <= 16;
 
           if (hitTray) {
             caughtInFrame += 1;
@@ -113,6 +162,7 @@ export const CatchCharmsGame: React.FC<MiniGameProps<CatchConfig>> = ({
               x: 10 + Math.random() * 72,
               y: 6,
               vy: 0.24 + Math.random() * 0.14,
+              swayPhase: Math.random() * Math.PI * 2,
               kind: spritePool[spawned % spritePool.length],
               bg: CHARM_COLORS[spawned % CHARM_COLORS.length],
             };
@@ -124,10 +174,11 @@ export const CatchCharmsGame: React.FC<MiniGameProps<CatchConfig>> = ({
               ...item,
               x: 10 + Math.random() * 72,
               y: nextY,
+              swayPhase: nextPhase,
             };
           }
 
-          return { ...item, y: nextY };
+          return { ...item, x: nextX, y: nextY, swayPhase: nextPhase };
         })
       );
 
@@ -135,6 +186,12 @@ export const CatchCharmsGame: React.FC<MiniGameProps<CatchConfig>> = ({
         for (let i = 0; i < caughtInFrame; i += 1) {
           registerCatch();
         }
+        triggerParticleBurst({
+          originEl: mailboxRef.current,
+          count: 7,
+          reducedMotion,
+          variant: 'pixel',
+        });
       }
 
       rafId = window.requestAnimationFrame(tick);
@@ -159,11 +216,18 @@ export const CatchCharmsGame: React.FC<MiniGameProps<CatchConfig>> = ({
       });
     }
 
+    triggerParticleBurst({
+      originEl: btn,
+      count: 6,
+      reducedMotion,
+      variant: 'pixel',
+    });
+
     registerCatch();
 
     const spawned = nextIdRef.current;
     nextIdRef.current += 1;
-    window.setTimeout(() => {
+    const t = window.setTimeout(() => {
       setItems((prev) =>
         prev.map((it) =>
           it.id === itemId
@@ -172,6 +236,7 @@ export const CatchCharmsGame: React.FC<MiniGameProps<CatchConfig>> = ({
                 x: 10 + Math.random() * 72,
                 y: 8 + Math.random() * 22,
                 vy: 0.24 + Math.random() * 0.14,
+                swayPhase: Math.random() * Math.PI * 2,
                 kind: spritePool[spawned % spritePool.length],
                 bg: CHARM_COLORS[spawned % CHARM_COLORS.length],
               }
@@ -179,6 +244,7 @@ export const CatchCharmsGame: React.FC<MiniGameProps<CatchConfig>> = ({
         )
       );
     }, 150);
+    timersRef.current.push(t);
   };
 
   const updateTrayFromPointer = (clientX: number) => {
@@ -242,11 +308,26 @@ export const CatchCharmsGame: React.FC<MiniGameProps<CatchConfig>> = ({
             left: `${collectorX}%`,
             transform: 'translateX(-50%)',
           }}
-          className="absolute bottom-2 px-3 py-1 rounded-[12px] bg-white border-2 border-[rgba(59,46,56,0.3)] shadow-soft flex items-center gap-1.5 pointer-events-none"
+          className="absolute bottom-2 pointer-events-none flex flex-col items-center"
           aria-hidden="true"
         >
-          <PixelSprite kind="pixel-envelope" size={22} accentColor={accentColor} />
-          <span className="font-pixel text-[11px] font-bold text-ink-primary">BUZÓN</span>
+          {plusOneKey > 0 && (
+            <span
+              key={plusOneKey}
+              ref={plusOneRef}
+              className="font-pixel text-xs font-bold text-ink-primary bg-white/95 px-1.5 rounded-full border border-[var(--border-subtle)] mb-0.5"
+            >
+              +1
+            </span>
+          )}
+          <div
+            ref={mailboxRef}
+            style={{ transformOrigin: 'center bottom' }}
+            className="px-3 py-1 rounded-[12px] bg-white border-2 border-[rgba(59,46,56,0.3)] shadow-soft flex items-center gap-1.5"
+          >
+            <PixelSprite kind="pixel-envelope" size={22} accentColor={accentColor} />
+            <span className="font-pixel text-[11px] font-bold text-ink-primary">BUZÓN</span>
+          </div>
         </div>
       </div>
     </div>

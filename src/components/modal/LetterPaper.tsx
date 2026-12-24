@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import anime from 'animejs';
-import { animateSvgScene } from '../../animations/svgScenes';
+import { triggerParticleBurst } from '../../animations/particleBurst';
+import { animateSceneReplayBounce, animateSvgScene } from '../../animations/svgScenes';
 import { CALENDAR_CONFIG } from '../../data/adventContent';
 import { THEME_PALETTE } from '../../data/themePalette';
 import {
@@ -8,6 +9,7 @@ import {
   InteractivePixelProp,
   type LetterObjectProp,
 } from '../../games/pixelSprites';
+import { playSoftTap } from '../../utils/cozyAudio';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import type { AdventDay, SvgSceneType } from '../../types/advent';
 import { LetterPhotoCard } from './LetterPhotoCard';
@@ -273,6 +275,8 @@ export const LetterPaper: React.FC<LetterPaperProps> = ({
   const palette = THEME_PALETTE[day.theme];
   const paperRef = useRef<HTMLDivElement | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
+  const vinylRef = useRef<SVGSVGElement | null>(null);
+  const eqBarRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const quoteRef = useRef<HTMLQuoteElement | null>(null);
   const photoRef = useRef<HTMLDivElement | null>(null);
   const songRef = useRef<HTMLDivElement | null>(null);
@@ -284,6 +288,10 @@ export const LetterPaper: React.FC<LetterPaperProps> = ({
   useEffect(() => {
     setSelectedProp(null);
     const paper = paperRef.current;
+    const staggerBlocks = paper
+      ? Array.from(paper.querySelectorAll<HTMLElement>('.letter-stagger-block'))
+      : [];
+
     if (paper) {
       anime.remove(paper);
       anime({
@@ -295,17 +303,76 @@ export const LetterPaper: React.FC<LetterPaperProps> = ({
       });
     }
 
+    if (staggerBlocks.length > 0 && !reducedMotion) {
+      anime.remove(staggerBlocks);
+      anime({
+        targets: staggerBlocks,
+        opacity: [0, 1],
+        translateY: [12, 0],
+        duration: 500,
+        delay: anime.stagger(65, { start: 120 }),
+        easing: 'easeOutExpo',
+      });
+    }
+
     const cleanupScene = animateSvgScene(day.svgScene, svgRef.current, reducedMotion);
 
+    const runningLoops: anime.AnimeInstance[] = [];
+    if (day.letter.song && !reducedMotion) {
+      if (vinylRef.current) {
+        anime.remove(vinylRef.current);
+        runningLoops.push(
+          anime({
+            targets: vinylRef.current,
+            rotate: [0, 360],
+            duration: 9000,
+            loop: true,
+            easing: 'linear',
+          })
+        );
+      }
+      const validBars = eqBarRefs.current.filter((b): b is HTMLSpanElement => b !== null);
+      if (validBars.length > 0) {
+        anime.remove(validBars);
+        runningLoops.push(
+          anime({
+            targets: validBars,
+            scaleY: [0.35, 1, 0.45],
+            duration: 820,
+            delay: anime.stagger(180),
+            direction: 'alternate',
+            loop: true,
+            easing: 'easeInOutSine',
+          })
+        );
+      }
+    }
+
     return () => {
+      runningLoops.forEach((inst) => inst.pause());
       if (paper) anime.remove(paper);
+      if (staggerBlocks.length > 0) anime.remove(staggerBlocks);
+      if (vinylRef.current) anime.remove(vinylRef.current);
+      eqBarRefs.current.forEach((b) => {
+        if (b) anime.remove(b);
+      });
       if (quoteRef.current) anime.remove(quoteRef.current);
       if (photoRef.current) anime.remove(photoRef.current);
       if (songRef.current) anime.remove(songRef.current);
       if (couponRef.current) anime.remove(couponRef.current);
       cleanupScene();
     };
-  }, [day.day, day.svgScene, reducedMotion]);
+  }, [day.day, day.svgScene, day.letter.song, reducedMotion]);
+
+  const handleIllustrationTap = (e: React.MouseEvent<HTMLButtonElement>) => {
+    playSoftTap();
+    animateSceneReplayBounce(svgRef.current, reducedMotion);
+    triggerParticleBurst({
+      originEl: e.currentTarget,
+      count: 10,
+      reducedMotion,
+    });
+  };
 
   const handleInspectProp = (prop: LetterObjectProp) => {
     setSelectedProp(prop);
@@ -336,8 +403,8 @@ export const LetterPaper: React.FC<LetterPaperProps> = ({
       ref={paperRef}
       className="paper-texture relative rounded-[22px] sm:rounded-[24px] border border-[var(--border-subtle)] p-4 sm:p-8 shadow-soft space-y-5 sm:space-y-6"
     >
-      {/* Cabecera editorial + ilustración SVG */}
-      <div className="text-center space-y-3">
+      {/* Cabecera editorial + ilustración SVG interactiva */}
+      <div className="letter-stagger-block text-center space-y-3">
         <div className="flex items-center justify-center gap-2">
           <span
             style={{ backgroundColor: palette.badgeBg, color: palette.badgeText }}
@@ -347,12 +414,20 @@ export const LetterPaper: React.FC<LetterPaperProps> = ({
           </span>
         </div>
 
-        <SceneIllustration
-          sceneType={day.svgScene}
-          accentColor={palette.sealAccent}
-          fillPastel={palette.bg}
-          svgRef={svgRef}
-        />
+        <button
+          type="button"
+          onClick={handleIllustrationTap}
+          className="inline-flex items-center justify-center rounded-[20px] p-1.5 hover:bg-white/60 transition-colors cursor-pointer"
+          aria-label="Tocar ilustración para animar"
+          title="Tócame"
+        >
+          <SceneIllustration
+            sceneType={day.svgScene}
+            accentColor={palette.sealAccent}
+            fillPastel={palette.bg}
+            svgRef={svgRef}
+          />
+        </button>
 
         <h2 className="font-serif type-letter-title font-semibold text-ink-primary">
           {day.letter.title}
@@ -363,7 +438,7 @@ export const LetterPaper: React.FC<LetterPaperProps> = ({
       <section
         aria-label="Objetos interactivos de la carta"
         style={{ backgroundColor: palette.bgSoft, borderColor: palette.border }}
-        className="rounded-[18px] border p-3 sm:p-4 space-y-2.5"
+        className="letter-stagger-block rounded-[18px] border p-3 sm:p-4 space-y-2.5"
       >
         <div className="flex items-center justify-between gap-2">
           <span className="font-pixel text-[11px] font-bold uppercase tracking-wider text-ink-secondary">
@@ -398,10 +473,12 @@ export const LetterPaper: React.FC<LetterPaperProps> = ({
 
       {/* Cuerpo de la carta */}
       <div className="space-y-4 type-letter-body text-ink-primary">
-        <p className="font-serif italic text-ink-secondary">{day.letter.greeting}</p>
+        <p className="letter-stagger-block font-serif italic text-ink-secondary">
+          {day.letter.greeting}
+        </p>
 
         {day.letter.paragraphs.map((paragraph, idx) => (
-          <p key={idx} className="text-ink-primary">
+          <p key={idx} className="letter-stagger-block text-ink-primary">
             {paragraph}
           </p>
         ))}
@@ -413,50 +490,69 @@ export const LetterPaper: React.FC<LetterPaperProps> = ({
               backgroundColor: palette.bgSoft,
               borderLeftColor: palette.sealAccent,
             }}
-            className="rounded-r-[16px] border-l-4 px-4 py-3.5 font-serif italic text-ink-primary text-base"
+            className="letter-stagger-block rounded-r-[16px] border-l-4 px-4 py-3.5 font-serif italic text-ink-primary text-base"
           >
             “{day.letter.highlightQuote}”
           </blockquote>
         )}
       </div>
 
-      {/* Recuerdo fotográfico estilo Polaroid */}
+      {/* Recuerdo fotográfico estilo Polaroid (sin textos sobre la foto) */}
       {day.letter.photos && day.letter.photos.length > 0 && (
-        <div ref={photoRef}>
+        <div ref={photoRef} className="letter-stagger-block">
           <LetterPhotoCard photos={day.letter.photos} theme={day.theme} />
         </div>
       )}
 
-      {/* Canción dedicada opcional */}
+      {/* Canción dedicada con vinilo pastel giratorio */}
       {day.letter.song && (
         <div
           ref={songRef}
           style={{ backgroundColor: '#FFFFFF', borderColor: palette.border }}
-          className="rounded-[20px] border p-4 sm:p-5 flex items-start gap-3.5 shadow-soft"
+          className="letter-stagger-block rounded-[20px] border p-4 sm:p-5 flex items-center gap-4 shadow-soft"
         >
-          <span
-            style={{ backgroundColor: palette.bg }}
-            className="w-11 h-11 rounded-full flex items-center justify-center shrink-0 border border-[var(--border-subtle)]"
-            aria-hidden="true"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <div className="relative w-16 h-16 shrink-0 flex items-center justify-center" aria-hidden="true">
+            <svg ref={vinylRef} width="64" height="64" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="30" fill="#3B2E38" fillOpacity="0.9" />
+              <circle cx="32" cy="32" r="24" stroke="#FFFDF9" strokeOpacity="0.16" strokeWidth="1.2" />
+              <circle cx="32" cy="32" r="19" stroke="#FFFDF9" strokeOpacity="0.12" strokeWidth="1.2" />
+              <circle cx="32" cy="32" r="13" fill={palette.bg} stroke={palette.sealAccent} strokeWidth="2" />
               <path
-                d="M9 18V6L20 4V16"
-                stroke="#3B2E38"
-                strokeWidth="1.8"
+                d="M27 32C27 29.2 29.2 27 32 27"
+                stroke="#FFFFFF"
+                strokeOpacity="0.65"
+                strokeWidth="1.5"
                 strokeLinecap="round"
-                strokeLinejoin="round"
               />
-              <circle cx="6.5" cy="18" r="2.5" fill={palette.sealAccent} />
-              <circle cx="17.5" cy="16" r="2.5" fill={palette.sealAccent} />
+              <circle cx="32" cy="32" r="3.5" fill="#FFFDF9" stroke="#3B2E38" strokeWidth="1.4" />
             </svg>
-          </span>
-          <div className="space-y-1 min-w-0">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-ink-secondary">
-              Canción dedicada de hoy
-            </p>
+          </div>
+          <div className="space-y-1 min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-ink-secondary">
+                Canción dedicada de hoy
+              </p>
+              <div className="flex items-end gap-0.5 h-3.5" aria-hidden="true">
+                {[0, 1, 2, 3].map((barIdx) => (
+                  <span
+                    key={barIdx}
+                    ref={(el) => {
+                      eqBarRefs.current[barIdx] = el;
+                    }}
+                    style={{
+                      backgroundColor: palette.sealAccent,
+                      transformOrigin: 'center bottom',
+                    }}
+                    className="w-1 h-full rounded-full opacity-75"
+                  />
+                ))}
+              </div>
+            </div>
             <p className="font-serif text-base font-bold text-ink-primary">
-              {day.letter.song.title} — <span className="font-sans font-semibold text-sm text-ink-secondary">{day.letter.song.artist}</span>
+              {day.letter.song.title} —{' '}
+              <span className="font-sans font-semibold text-sm text-ink-secondary">
+                {day.letter.song.artist}
+              </span>
             </p>
             <p className="text-xs sm:text-sm text-ink-secondary">{day.letter.song.note}</p>
             {day.letter.song.url && (
@@ -475,7 +571,7 @@ export const LetterPaper: React.FC<LetterPaperProps> = ({
 
       {/* Vale canjeable opcional */}
       {day.letter.coupon && (
-        <div ref={couponRef}>
+        <div ref={couponRef} className="letter-stagger-block">
           <RomanticCoupon
             coupon={day.letter.coupon}
             theme={day.theme}
@@ -486,7 +582,7 @@ export const LetterPaper: React.FC<LetterPaperProps> = ({
       )}
 
       {/* Posdata y firma */}
-      <div className="pt-2 border-t border-[var(--border-subtle)] space-y-2">
+      <div className="letter-stagger-block pt-2 border-t border-[var(--border-subtle)] space-y-2">
         {day.letter.postscript && (
           <p className="text-sm text-ink-secondary italic">{day.letter.postscript}</p>
         )}
@@ -499,7 +595,7 @@ export const LetterPaper: React.FC<LetterPaperProps> = ({
       </div>
 
       {/* Acciones inferiores */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2">
+      <div className="letter-stagger-block flex flex-wrap items-center justify-between gap-2.5 pt-2">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"

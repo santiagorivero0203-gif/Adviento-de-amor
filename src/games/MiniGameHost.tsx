@@ -8,8 +8,10 @@ import { MINI_GAME_LABELS } from './types';
 import {
   getDayLetterObjects,
   InteractivePixelProp,
+  PixelSprite,
   type LetterObjectProp,
 } from './pixelSprites';
+import { playCozyVictory } from '../utils/cozyAudio';
 import { ScratchHeartGame } from './ScratchHeartGame';
 import { CatchCharmsGame } from './CatchCharmsGame';
 import { PastelMemoryGame } from './PastelMemoryGame';
@@ -17,6 +19,10 @@ import { ConstellationGame } from './ConstellationGame';
 import { SweetTriviaGame } from './SweetTriviaGame';
 import { WordUnscrambleGame } from './WordUnscrambleGame';
 import { LoveMeterTapGame } from './LoveMeterTapGame';
+import { SweetStackGame } from './SweetStackGame';
+import { MelodyBoxGame } from './MelodyBoxGame';
+import { PixelPaintGame } from './PixelPaintGame';
+import { PlushieClawGame } from './PlushieClawGame';
 import { FinaleKeepsakeGame } from './FinaleKeepsakeGame';
 
 interface MiniGameHostProps {
@@ -42,7 +48,9 @@ export const MiniGameHost: React.FC<MiniGameHostProps> = ({
   const [inspectedProp, setInspectedProp] = useState<LetterObjectProp | null>(null);
 
   const hostRef = useRef<HTMLDivElement | null>(null);
+  const deskRef = useRef<HTMLDivElement | null>(null);
   const wonBannerRef = useRef<HTMLDivElement | null>(null);
+  const wonSpriteRef = useRef<HTMLDivElement | null>(null);
   const transitionTimerRef = useRef<number | null>(null);
 
   const dayObjects = useMemo(() => getDayLetterObjects(day), [day]);
@@ -53,6 +61,19 @@ export const MiniGameHost: React.FC<MiniGameHostProps> = ({
     setAssistRequested(false);
     setInspectedProp(null);
 
+    const desk = deskRef.current;
+    if (desk) {
+      anime.remove(desk);
+      anime({
+        targets: desk,
+        opacity: [0, 1],
+        translateY: reducedMotion ? [0, 0] : [12, 0],
+        scale: reducedMotion ? [1, 1] : [0.97, 1],
+        duration: reducedMotion ? 130 : 420,
+        easing: 'spring(1, 80, 12, 0)',
+      });
+    }
+
     const helpTimer = window.setTimeout(() => {
       setHelpAvailable(true);
     }, 20000);
@@ -62,35 +83,50 @@ export const MiniGameHost: React.FC<MiniGameHostProps> = ({
       if (transitionTimerRef.current !== null) {
         window.clearTimeout(transitionTimerRef.current);
       }
-      if (wonBannerRef.current) {
-        anime.remove(wonBannerRef.current);
-      }
+      if (desk) anime.remove(desk);
+      if (wonBannerRef.current) anime.remove(wonBannerRef.current);
+      if (wonSpriteRef.current) anime.remove(wonSpriteRef.current);
     };
-  }, [day.day]);
+  }, [day.day, reducedMotion]);
 
   const handleComplete = useCallback(() => {
     setPhase('won');
+    playCozyVictory();
 
     triggerParticleBurst({
       originEl: hostRef.current,
-      count: 24,
+      count: 28,
       reducedMotion,
       variant: 'pixel',
+      mode: 'fountain',
     });
 
-    if (wonBannerRef.current && !reducedMotion) {
-      anime.remove(wonBannerRef.current);
-      anime({
-        targets: wonBannerRef.current,
-        scale: [0.92, 1],
-        opacity: [0, 1],
-        easing: 'spring(1, 80, 12, 0)',
-      });
-    }
+    window.requestAnimationFrame(() => {
+      if (wonBannerRef.current && !reducedMotion) {
+        anime.remove(wonBannerRef.current);
+        anime({
+          targets: wonBannerRef.current,
+          scale: [0.9, 1],
+          opacity: [0, 1],
+          easing: 'spring(1, 80, 12, 0)',
+        });
+      }
+      if (wonSpriteRef.current && !reducedMotion) {
+        anime.remove(wonSpriteRef.current);
+        anime({
+          targets: wonSpriteRef.current,
+          translateY: [0, -10, 0],
+          rotate: [-8, 8, 0],
+          duration: 620,
+          loop: true,
+          easing: 'easeInOutSine',
+        });
+      }
+    });
 
     transitionTimerRef.current = window.setTimeout(() => {
       onUnlockEnvelope();
-    }, reducedMotion ? 220 : 950);
+    }, reducedMotion ? 220 : 1050);
   }, [onUnlockEnvelope, reducedMotion]);
 
   const renderGame = () => {
@@ -166,6 +202,46 @@ export const MiniGameHost: React.FC<MiniGameHostProps> = ({
             day={day}
           />
         );
+      case 'sweetstack':
+        return (
+          <SweetStackGame
+            config={miniGame}
+            accentColor={palette.sealAccent}
+            onComplete={handleComplete}
+            assistRequested={assistRequested}
+            day={day}
+          />
+        );
+      case 'melody':
+        return (
+          <MelodyBoxGame
+            config={miniGame}
+            accentColor={palette.sealAccent}
+            onComplete={handleComplete}
+            assistRequested={assistRequested}
+            day={day}
+          />
+        );
+      case 'pixelpaint':
+        return (
+          <PixelPaintGame
+            config={miniGame}
+            accentColor={palette.sealAccent}
+            onComplete={handleComplete}
+            assistRequested={assistRequested}
+            day={day}
+          />
+        );
+      case 'claw':
+        return (
+          <PlushieClawGame
+            config={miniGame}
+            accentColor={palette.sealAccent}
+            onComplete={handleComplete}
+            assistRequested={assistRequested}
+            day={day}
+          />
+        );
       case 'finale':
         return (
           <FinaleKeepsakeGame
@@ -196,14 +272,22 @@ export const MiniGameHost: React.FC<MiniGameHostProps> = ({
 
       {/* Marco Cozy Pocket Pixel Desk */}
       <div
+        ref={deskRef}
         style={{ backgroundColor: palette.bgSoft }}
         className="w-full rounded-[20px] border-2 border-[rgba(59,46,56,0.18)] p-3 sm:p-4 shadow-soft space-y-3"
       >
         {phase === 'won' ? (
           <div
             ref={wonBannerRef}
-            className="pixel-stage w-full rounded-[16px] p-5 text-center space-y-1.5"
+            className="pixel-stage w-full rounded-[16px] p-5 text-center space-y-2 flex flex-col items-center"
           >
+            <div ref={wonSpriteRef} aria-hidden="true">
+              <PixelSprite
+                kind={dayObjects[0]?.kind ?? 'pixel-heart'}
+                size={42}
+                accentColor={palette.sealAccent}
+              />
+            </div>
             <p className="font-pixel text-lg sm:text-xl font-bold text-ink-primary">
               ¡Desbloqueaste la carta de hoy!
             </p>

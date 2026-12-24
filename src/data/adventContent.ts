@@ -58,10 +58,9 @@ export const ADVENT_DAYS: AdventDay[] = [
     theme: 'peach',
     svgScene: 'steaming-mug',
     miniGame: {
-      type: 'catch',
-      prompt: 'Atrapa 8 amuletos para desbloquear tu vale dulce de hoy.',
-      targetCount: 8,
-      charm: 'heart',
+      type: 'sweetstack',
+      targetScoops: 5,
+      prompt: 'Arma una copa de 5 bolas de helado pastel bien dulces (¡y esquiva el café!).',
     },
     letter: {
       greeting: 'Hola, mi niña linda,',
@@ -94,9 +93,9 @@ export const ADVENT_DAYS: AdventDay[] = [
     theme: 'lavender',
     svgScene: 'music-notes',
     miniGame: {
-      type: 'memory',
-      prompt: 'Encuentra los 3 pares pastel para abrir la canción de hoy.',
-      pairs: 3,
+      type: 'melody',
+      rounds: 3,
+      prompt: 'Sigue las notas de la cajita musical pastel para desbloquear la canción de hoy.',
     },
     letter: {
       greeting: 'Para mi fan número uno,',
@@ -165,14 +164,14 @@ export const ADVENT_DAYS: AdventDay[] = [
     svgScene: 'spinning-snowflake',
     miniGame: {
       type: 'trivia',
-      question: '¿Qué pasó aquella noche cuando te pregunté "Sabes cuál es mi jugo favorito?"?',
+      question: '¿Qué suena mejor para una tarde tranquila en diciembre?',
       options: [
-        'Quería preguntar por mi videojuego favorito (Uncharted 3 y 4), pero terminé hablando de jugo de verdad',
-        'Estábamos preparando un experimento de química con naranja y limón',
-        'Era una contraseña secreta para entrar al cine',
+        'Ver una peli buena, reírse un rato y comer algo dulce',
+        'Hacer una lista de tareas aburridas durante tres horas',
+        'Quedarse mirando una pared en silencio total',
       ],
       correctIndex: 0,
-      hint: 'Pista: me respondiste "The Last of Us?" antes de darnos cuenta del error.',
+      hint: 'Pista: el plan favorito siempre lleva algo rico y cero aburrimiento.',
     },
     letter: {
       greeting: 'Riéndome todavía de esa noche,',
@@ -329,10 +328,9 @@ export const ADVENT_DAYS: AdventDay[] = [
     theme: 'vanilla',
     svgScene: 'drawing-heart',
     miniGame: {
-      type: 'catch',
-      prompt: 'Atrapa 8 estrellitas doradas para abrir el sobre número diez.',
-      targetCount: 8,
-      charm: 'star',
+      type: 'pixelpaint',
+      pattern: 'heart',
+      prompt: 'Pinta este cuadrito pixel-art deslizando tu dedo en honor a tus dibujos tan lindos.',
     },
     letter: {
       greeting: 'Para la artista de la relación,',
@@ -360,14 +358,14 @@ export const ADVENT_DAYS: AdventDay[] = [
     svgScene: 'blooming-flower',
     miniGame: {
       type: 'trivia',
-      question: 'En algo sí somos completamente distintos frente a la pantalla: ¿qué haces tú que a mí me sorprende siempre?',
+      question: 'Cuando llega el momento de elegir una película o serie nueva, ¿cuál es el mejor truco?',
       options: [
-        'Ver resúmenes de películas y spoilearte series enteras por diversión antes de verlas',
-        'Ver únicamente documentales de tres horas sin pausar',
-        'Poner los créditos finales antes de empezar la película',
+        'Ver un adelanto rápido o elegir juntos lo que más nos llame la atención',
+        'Leer un diccionario completo antes de darle play',
+        'Poner los créditos finales antes de empezar',
       ],
       correctIndex: 0,
-      hint: 'Pista: tú misma dices que "es divertido spoilearse" hasta decidir verla.',
+      hint: 'Pista: lo más divertido siempre es compartir la emoción de verla.',
     },
     letter: {
       greeting: 'Entre risas y cero spoilers,',
@@ -588,14 +586,14 @@ export const ADVENT_DAYS: AdventDay[] = [
     svgScene: 'floating-stars',
     miniGame: {
       type: 'trivia',
-      question: 'En nuestro clásico debate "¿Gato o perro?", ¿cómo se reparten nuestros corazones?',
+      question: 'En el clásico debate de internet "¿Gato o perro?", ¿cuál es la respuesta más tierna?',
       options: [
-        'Tú te derrites por cada gatito chiquito o dormido, y yo siempre sueño con un perrito',
-        'A ninguno de los dos nos gustan los animales',
-        'Solo nos gustan los dinosaurios de juguete',
+        'Un gatito dormilón y un perrito juguetón: ¡los dos ganan!',
+        'Ninguno, solo los calcetines sin pareja',
+        'Un teclado mecánico sin teclas',
       ],
       correctIndex: 0,
-      hint: 'Pista: siempre me mandas fotos de gatitos que ves dormidos en la calle.',
+      hint: 'Pista: cuando hay ternura de por medio, no hace falta elegir solo uno.',
     },
     letter: {
       greeting: 'Hablando de peluditos,',
@@ -622,9 +620,9 @@ export const ADVENT_DAYS: AdventDay[] = [
     theme: 'mint',
     svgScene: 'bouncing-gift',
     miniGame: {
-      type: 'memory',
-      prompt: 'Encuentra los 4 pares retro de nuestra historia gamer.',
-      pairs: 4,
+      type: 'claw',
+      targetPrizes: 3,
+      prompt: 'Mueve la garra arcade pastel y atrapa 3 peluches pixelados de nuestra historia.',
     },
     letter: {
       greeting: 'En modo juego,',
@@ -685,9 +683,9 @@ export const ADVENT_DAYS: AdventDay[] = [
     theme: 'rose',
     svgScene: 'music-notes',
     miniGame: {
-      type: 'lovemeter',
-      prompt: 'Llena el corazón 8-bit celebrando lo bonito que nos complementamos.',
-      targetTaps: 18,
+      type: 'melody',
+      rounds: 3,
+      prompt: 'Toca la melodía romántica en la caja musical para abrir el sobre veintiuno.',
     },
     letter: {
       greeting: 'Pensando en nosotros,',

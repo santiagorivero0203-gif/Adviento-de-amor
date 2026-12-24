@@ -17,11 +17,8 @@ export const AdventGrid: React.FC<AdventGridProps> = ({
 }) => {
   const reducedMotion = useReducedMotion();
   const cardRefs = useRef<Array<HTMLElement | null>>([]);
-  const hasAnimatedRef = useRef<boolean>(false);
 
   useEffect(() => {
-    if (hasAnimatedRef.current) return;
-    hasAnimatedRef.current = true;
     const validElements = cardRefs.current.filter((el): el is HTMLElement => el !== null);
     return animateGridEntrance(validElements, reducedMotion);
   }, [reducedMotion]);

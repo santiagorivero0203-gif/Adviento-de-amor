@@ -2,6 +2,8 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import anime from 'animejs';
 import type { MiniGameProps, SpecificMiniGameConfig } from './types';
 import { getDayLetterObjects, PixelSprite } from './pixelSprites';
+import { triggerParticleBurst } from '../animations/particleBurst';
+import { playGentleNudge, playMusicBoxNote } from '../utils/cozyAudio';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 type ConstellationConfig = SpecificMiniGameConfig<'constellation'>;
@@ -55,17 +57,26 @@ export const ConstellationGame: React.FC<MiniGameProps<ConstellationConfig>> = (
   const [completedShape, setCompletedShape] = useState<boolean>(false);
 
   const svgRef = useRef<SVGSVGElement | null>(null);
+  const haloRef = useRef<SVGCircleElement | null>(null);
   const lineRefs = useRef<Array<SVGLineElement | null>>([]);
+  const isDraggingRef = useRef<boolean>(false);
   const completedRef = useRef<boolean>(false);
+  const finishTimerRef = useRef<number | null>(null);
 
   const finishConstellation = useCallback(() => {
     if (completedRef.current) return;
     completedRef.current = true;
     setConnectedCount(points.length + 1);
     setCompletedShape(true);
-    window.setTimeout(() => {
+    triggerParticleBurst({
+      originEl: svgRef.current as unknown as HTMLElement | null,
+      count: 16,
+      reducedMotion,
+      variant: 'pixel',
+    });
+    finishTimerRef.current = window.setTimeout(() => {
       onComplete();
-    }, reducedMotion ? 160 : 720);
+    }, reducedMotion ? 160 : 760);
   }, [onComplete, points.length, reducedMotion]);
 
   useEffect(() => {
@@ -75,8 +86,30 @@ export const ConstellationGame: React.FC<MiniGameProps<ConstellationConfig>> = (
   }, [assistRequested, finishConstellation]);
 
   useEffect(() => {
+    const halo = haloRef.current;
+    if (!halo || reducedMotion || completedShape) return;
+
+    anime.remove(halo);
+    const pulse = anime({
+      targets: halo,
+      scale: [0.95, 1.38, 0.95],
+      opacity: [0.85, 0.25, 0.85],
+      duration: 1500,
+      loop: true,
+      easing: 'easeInOutSine',
+    });
+
     return () => {
+      pulse.pause();
+      anime.remove(halo);
+    };
+  }, [completedShape, connectedCount, reducedMotion]);
+
+  useEffect(() => {
+    return () => {
+      if (finishTimerRef.current !== null) window.clearTimeout(finishTimerRef.current);
       if (svgRef.current) anime.remove(svgRef.current);
+      if (haloRef.current) anime.remove(haloRef.current);
       lineRefs.current.forEach((line) => {
         if (line) anime.remove(line);
       });
@@ -90,12 +123,16 @@ export const ConstellationGame: React.FC<MiniGameProps<ConstellationConfig>> = (
     anime({
       targets: line,
       strokeDashoffset: [anime.setDashoffset, 0],
-      duration: 400,
+      duration: 380,
       easing: 'easeOutExpo',
     });
   };
 
-  const handleStarTap = (index: number) => {
+  const nextTargetIndex =
+    config.shape !== 'moon' && connectedCount === points.length ? 0 : connectedCount;
+  const nextTargetPt = !completedShape ? points[nextTargetIndex] : undefined;
+
+  const connectIfNext = (index: number, fromDrag = false) => {
     if (completedRef.current) return;
 
     const isClosingTap =
@@ -106,6 +143,7 @@ export const ConstellationGame: React.FC<MiniGameProps<ConstellationConfig>> = (
       setGentleTip('');
       const segmentIdx = connectedCount - 1;
       const nextCount = connectedCount + 1;
+      playMusicBoxNote(segmentIdx);
       setConnectedCount(nextCount);
 
       window.requestAnimationFrame(() => {
@@ -119,7 +157,10 @@ export const ConstellationGame: React.FC<MiniGameProps<ConstellationConfig>> = (
       return;
     }
 
-    setGentleTip(`Toca el punto ${connectedCount === points.length ? 1 : connectedCount + 1}`);
+    if (fromDrag) return;
+
+    playGentleNudge();
+    setGentleTip(`Toca o desliza hasta el punto ${nextTargetIndex + 1}`);
     if (svgRef.current && !reducedMotion) {
       anime.remove(svgRef.current);
       anime({
@@ -131,7 +172,19 @@ export const ConstellationGame: React.FC<MiniGameProps<ConstellationConfig>> = (
     }
   };
 
-  const segmentsToRender = Math.max(0, connectedCount - 1);
+  const checkDragPointer = (clientX: number, clientY: number) => {
+    const svg = svgRef.current;
+    if (!svg || !nextTargetPt || completedRef.current) return;
+    const rect = svg.getBoundingClientRect();
+    const vx = ((clientX - rect.left) / rect.width) * 300;
+    const vy = ((clientY - rect.top) / rect.height) * 212;
+    if (Math.hypot(vx - nextTargetPt.x, vy - nextTargetPt.y) <= 28) {
+      connectIfNext(nextTargetIndex, true);
+    }
+  };
+
+  const segmentsToRender = Math.max(0, Math.min(connectedCount - 1, config.shape === 'moon' ? points.length - 1 : points.length));
+  const polygonPoints = points.map((p) => `${p.x},${p.y}`).join(' ');
 
   return (
     <div className="flex flex-col items-center gap-2.5 w-full">
@@ -144,10 +197,35 @@ export const ConstellationGame: React.FC<MiniGameProps<ConstellationConfig>> = (
           ref={svgRef}
           viewBox="0 0 300 212"
           shapeRendering="crispEdges"
+          style={{ touchAction: 'none' }}
+          onPointerDown={(e) => {
+            isDraggingRef.current = true;
+            checkDragPointer(e.clientX, e.clientY);
+          }}
+          onPointerMove={(e) => {
+            if (!isDraggingRef.current) return;
+            checkDragPointer(e.clientX, e.clientY);
+          }}
+          onPointerUp={() => {
+            isDraggingRef.current = false;
+          }}
+          onPointerCancel={() => {
+            isDraggingRef.current = false;
+          }}
           className="w-full h-48 sm:h-52 select-none"
           role="img"
           aria-label="Tablero de constelación pixelada"
         >
+          {/* Silueta luminosa pastel al completar */}
+          {completedShape && config.shape !== 'moon' && (
+            <polygon
+              points={polygonPoints}
+              fill="#F9D8E6"
+              fillOpacity="0.45"
+              stroke="none"
+            />
+          )}
+
           {/* Estrellitas decorativas pixeladas */}
           <rect x="34" y="28" width="4" height="4" fill="#E5DCFA" />
           <rect x="262" y="34" width="4" height="4" fill="#F9D8E6" />
@@ -171,6 +249,20 @@ export const ConstellationGame: React.FC<MiniGameProps<ConstellationConfig>> = (
               />
             );
           })}
+
+          {/* Halo pulsante sobre el siguiente punto objetivo */}
+          {nextTargetPt && (
+            <circle
+              ref={haloRef}
+              cx={nextTargetPt.x}
+              cy={nextTargetPt.y}
+              r="19"
+              fill="none"
+              stroke={accentColor}
+              strokeWidth="2.2"
+              style={{ transformOrigin: `${nextTargetPt.x}px ${nextTargetPt.y}px` }}
+            />
+          )}
 
           {/* Líneas conectadas */}
           {Array.from({ length: segmentsToRender }, (_, segIdx) => {
@@ -196,21 +288,22 @@ export const ConstellationGame: React.FC<MiniGameProps<ConstellationConfig>> = (
           {/* Nodos pixelados táctiles */}
           {points.map((pt, idx) => {
             const isVisited = idx < connectedCount;
-            const isNext =
-              idx === connectedCount ||
-              (config.shape !== 'moon' && connectedCount === points.length && idx === 0);
+            const isNext = idx === nextTargetIndex && !completedShape;
 
             return (
               <g
                 key={`star-${idx}`}
-                onClick={() => handleStarTap(idx)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  connectIfNext(idx);
+                }}
                 className="cursor-pointer"
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    handleStarTap(idx);
+                    connectIfNext(idx);
                   }
                 }}
                 aria-label={`Estrella ${idx + 1}`}
@@ -222,7 +315,7 @@ export const ConstellationGame: React.FC<MiniGameProps<ConstellationConfig>> = (
                   width="26"
                   height="26"
                   rx="4"
-                  fill={isVisited ? '#F9D8E6' : '#FFFFFF'}
+                  fill={isVisited ? '#F9D8E6' : isNext ? '#FDF2C8' : '#FFFFFF'}
                   stroke={isVisited || isNext ? accentColor : '#3B2E38'}
                   strokeWidth={isVisited || isNext ? 2.5 : 1.6}
                 />
@@ -255,7 +348,7 @@ export const ConstellationGame: React.FC<MiniGameProps<ConstellationConfig>> = (
       </div>
 
       <p className="font-pixel text-xs font-semibold text-ink-secondary min-h-[16px]">
-        {gentleTip || 'Conecta las estrellas en orden numérico.'}
+        {gentleTip || 'Toca o desliza el dedo por las estrellas en orden.'}
       </p>
     </div>
   );

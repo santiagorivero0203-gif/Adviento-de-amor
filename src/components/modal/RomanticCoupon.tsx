@@ -1,8 +1,10 @@
 import React, { useEffect, useRef } from 'react';
 import anime from 'animejs';
 import type { PastelTheme, RomanticCoupon as RomanticCouponData } from '../../types/advent';
+import { triggerParticleBurst } from '../../animations/particleBurst';
 import { THEME_PALETTE } from '../../data/themePalette';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { playCozyVictory, playSoftTap } from '../../utils/cozyAudio';
 
 interface RomanticCouponProps {
   coupon: RomanticCouponData;
@@ -20,6 +22,7 @@ export const RomanticCoupon: React.FC<RomanticCouponProps> = ({
   const reducedMotion = useReducedMotion();
   const palette = THEME_PALETTE[theme];
   const stampRef = useRef<HTMLSpanElement | null>(null);
+  const cardRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const el = stampRef.current;
@@ -28,9 +31,10 @@ export const RomanticCoupon: React.FC<RomanticCouponProps> = ({
     anime.remove(el);
     anime({
       targets: el,
-      scale: [1.35, 1],
-      rotate: [-10, -4],
+      scale: [1.9, 0.92, 1],
+      rotate: [-14, -3],
       opacity: [0, 1],
+      duration: 460,
       easing: 'spring(1, 80, 12, 0)',
     });
 
@@ -39,8 +43,24 @@ export const RomanticCoupon: React.FC<RomanticCouponProps> = ({
     };
   }, [isRedeemed, reducedMotion]);
 
+  const handleToggle = () => {
+    if (!isRedeemed) {
+      playCozyVictory();
+      triggerParticleBurst({
+        originEl: cardRef.current,
+        count: 18,
+        reducedMotion,
+        mode: 'fountain',
+      });
+    } else {
+      playSoftTap();
+    }
+    onToggleRedeem(coupon.code);
+  };
+
   return (
     <div
+      ref={cardRef}
       style={{
         backgroundColor: palette.bgSoft,
         borderColor: palette.border,
@@ -66,7 +86,7 @@ export const RomanticCoupon: React.FC<RomanticCouponProps> = ({
           <span
             ref={stampRef}
             style={{ backgroundColor: '#D7F2E8', borderColor: '#4A8B74' }}
-            className="inline-flex items-center px-3 py-0.5 rounded-full border text-[11px] font-bold text-ink-primary -rotate-3"
+            className="inline-flex items-center px-3 py-0.5 rounded-full border-2 text-[11px] font-bold text-ink-primary -rotate-3"
           >
             Canjeado
           </span>
@@ -82,7 +102,7 @@ export const RomanticCoupon: React.FC<RomanticCouponProps> = ({
         <span className="text-xs font-medium text-ink-secondary">{coupon.validUntil}</span>
         <button
           type="button"
-          onClick={() => onToggleRedeem(coupon.code)}
+          onClick={handleToggle}
           style={{
             backgroundColor: isRedeemed ? '#FFFFFF' : palette.bg,
             borderColor: palette.border,

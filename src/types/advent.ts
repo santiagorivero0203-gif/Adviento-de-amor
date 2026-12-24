@@ -18,6 +18,10 @@ export type MiniGameConfig =
   | { type: 'trivia'; question: string; options: string[]; correctIndex: number; hint: string }
   | { type: 'unscramble'; word: string; clue: string }
   | { type: 'lovemeter'; targetTaps: number; prompt: string }
+  | { type: 'sweetstack'; targetScoops: number; prompt: string }
+  | { type: 'melody'; rounds: number; prompt: string }
+  | { type: 'pixelpaint'; pattern: 'heart' | 'flower'; prompt: string }
+  | { type: 'claw'; targetPrizes: number; prompt: string }
   | { type: 'finale'; finalBadgeTitle: string; prompt: string };
 
 export interface RomanticCoupon {

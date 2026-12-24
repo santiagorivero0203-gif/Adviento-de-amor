@@ -184,3 +184,21 @@ export function animateSvgScene(
     anime.remove(allTargets);
   };
 }
+
+/**
+ * Reacción alegre cuando se toca la ilustración SVG de la carta.
+ */
+export function animateSceneReplayBounce(
+  svgElement: SVGSVGElement | null,
+  reducedMotion: boolean
+): void {
+  if (!svgElement || reducedMotion) return;
+  anime.remove(svgElement);
+  anime({
+    targets: svgElement,
+    scale: [1, 1.12, 0.96, 1.04, 1],
+    rotate: [0, -5, 5, -2, 0],
+    duration: 540,
+    easing: 'spring(1, 80, 12, 0)',
+  });
+}

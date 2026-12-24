@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import anime from 'animejs';
 import type { MiniGameProps, SpecificMiniGameConfig } from './types';
 import { getDayLetterObjects, PixelSprite } from './pixelSprites';
+import { playGentleNudge, playSoftTap } from '../utils/cozyAudio';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 type UnscrambleConfig = SpecificMiniGameConfig<'unscramble'>;
@@ -51,16 +52,34 @@ export const WordUnscrambleGame: React.FC<MiniGameProps<UnscrambleConfig>> = ({
   const [pickedIds, setPickedIds] = useState<number[]>([]);
   const [feedback, setFeedback] = useState<string>('');
   const slotsRef = useRef<HTMLDivElement | null>(null);
+  const slotBtnRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const mascotRef = useRef<HTMLDivElement | null>(null);
   const completedRef = useRef<boolean>(false);
+  const finishTimerRef = useRef<number | null>(null);
+
+  const runWinWave = useCallback(() => {
+    const slotEls = slotBtnRefs.current.filter((b): b is HTMLButtonElement => b !== null);
+    if (slotEls.length > 0 && !reducedMotion) {
+      anime.remove(slotEls);
+      anime({
+        targets: slotEls,
+        translateY: [0, -10, 0],
+        scale: [1, 1.08, 1],
+        duration: 460,
+        delay: anime.stagger(55),
+        easing: 'spring(1, 80, 12, 0)',
+      });
+    }
+  }, [reducedMotion]);
 
   const finishUnscramble = useCallback(() => {
     if (completedRef.current) return;
     completedRef.current = true;
-    window.setTimeout(() => {
+    window.requestAnimationFrame(runWinWave);
+    finishTimerRef.current = window.setTimeout(() => {
       onComplete();
-    }, reducedMotion ? 140 : 560);
-  }, [onComplete, reducedMotion]);
+    }, reducedMotion ? 140 : 680);
+  }, [onComplete, reducedMotion, runWinWave]);
 
   useEffect(() => {
     if (assistRequested && !completedRef.current) {
@@ -83,8 +102,12 @@ export const WordUnscrambleGame: React.FC<MiniGameProps<UnscrambleConfig>> = ({
     const el = slotsRef.current;
     const mascot = mascotRef.current;
     return () => {
+      if (finishTimerRef.current !== null) window.clearTimeout(finishTimerRef.current);
       if (el) anime.remove(el);
       if (mascot) anime.remove(mascot);
+      slotBtnRefs.current.forEach((b) => {
+        if (b) anime.remove(b);
+      });
     };
   }, []);
 
@@ -92,59 +115,89 @@ export const WordUnscrambleGame: React.FC<MiniGameProps<UnscrambleConfig>> = ({
     .map((id) => tiles.find((t) => t.id === id)?.char ?? '')
     .join('');
 
-  const handlePickTile = (tileId: number) => {
-    if (completedRef.current || pickedIds.includes(tileId)) return;
+  const handlePickTile = useCallback(
+    (tileId: number) => {
+      if (completedRef.current) return;
+      setPickedIds((prev) => {
+        if (prev.includes(tileId)) return prev;
+        playSoftTap();
+        const next = [...prev, tileId];
+        setFeedback('');
 
-    const next = [...pickedIds, tileId];
-    setPickedIds(next);
-    setFeedback('');
-
-    if (mascotRef.current && !reducedMotion) {
-      anime.remove(mascotRef.current);
-      anime({
-        targets: mascotRef.current,
-        translateY: [0, -5, 0],
-        duration: 240,
-        easing: 'easeOutQuad',
-      });
-    }
-
-    if (next.length === targetWord.length) {
-      const attempt = next.map((id) => tiles.find((t) => t.id === id)?.char ?? '').join('');
-      if (attempt === targetWord) {
-        setFeedback('¡La encontraste!');
-        if (slotsRef.current && !reducedMotion) {
-          anime.remove(slotsRef.current);
+        if (mascotRef.current && !reducedMotion) {
+          anime.remove(mascotRef.current);
           anime({
-            targets: slotsRef.current,
-            scale: [1, 1.04, 1],
-            easing: 'spring(1, 80, 12, 0)',
+            targets: mascotRef.current,
+            translateY: [0, -5, 0],
+            duration: 240,
+            easing: 'easeOutQuad',
           });
         }
-        finishUnscramble();
-      } else {
-        setFeedback('Casi... toca una tecla arriba para quitarla.');
-        if (slotsRef.current && !reducedMotion) {
-          anime.remove(slotsRef.current);
-          anime({
-            targets: slotsRef.current,
-            translateX: [0, -6, 6, -4, 0],
-            duration: 360,
-            easing: 'easeOutElastic(1, .6)',
-          });
+
+        if (next.length === targetWord.length) {
+          const attempt = next.map((id) => tiles.find((t) => t.id === id)?.char ?? '').join('');
+          if (attempt === targetWord) {
+            setFeedback('¡La encontraste!');
+            finishUnscramble();
+          } else {
+            playGentleNudge();
+            setFeedback('Casi... toca una tecla arriba o pulsa borrar.');
+            if (slotsRef.current && !reducedMotion) {
+              anime.remove(slotsRef.current);
+              anime({
+                targets: slotsRef.current,
+                translateX: [0, -6, 6, -4, 0],
+                duration: 360,
+                easing: 'easeOutElastic(1, .6)',
+              });
+            }
+          }
+        }
+        return next;
+      });
+    },
+    [finishUnscramble, reducedMotion, targetWord, tiles]
+  );
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (completedRef.current) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+      if (e.key === 'Backspace') {
+        e.preventDefault();
+        setPickedIds((prev) => {
+          if (prev.length === 0) return prev;
+          playSoftTap();
+          setFeedback('');
+          return prev.slice(0, -1);
+        });
+        return;
+      }
+
+      const letter = e.key.toUpperCase();
+      if (/^[A-ZÑ]$/.test(letter)) {
+        const available = tiles.find((t) => t.char === letter && !pickedIds.includes(t.id));
+        if (available) {
+          handlePickTile(available.id);
         }
       }
-    }
-  };
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [handlePickTile, pickedIds, tiles]);
 
   const handleRemoveSlot = (slotIndex: number) => {
     if (completedRef.current) return;
+    playSoftTap();
     setPickedIds((prev) => prev.filter((_, idx) => idx !== slotIndex));
     setFeedback('');
   };
 
   const handleClear = () => {
     if (completedRef.current) return;
+    playSoftTap();
     setPickedIds([]);
     setFeedback('');
   };
@@ -176,6 +229,9 @@ export const WordUnscrambleGame: React.FC<MiniGameProps<UnscrambleConfig>> = ({
           return (
             <button
               key={`slot-${idx}`}
+              ref={(el) => {
+                slotBtnRefs.current[idx] = el;
+              }}
               type="button"
               onClick={() => (tile ? handleRemoveSlot(idx) : undefined)}
               disabled={!tile}

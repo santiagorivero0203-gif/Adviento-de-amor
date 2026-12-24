@@ -2,6 +2,8 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import anime from 'animejs';
 import type { MiniGameProps, SpecificMiniGameConfig } from './types';
 import { getDayLetterObjects, PixelSprite } from './pixelSprites';
+import { triggerParticleBurst } from '../animations/particleBurst';
+import { playGentleNudge, playSoftTap } from '../utils/cozyAudio';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 type TriviaConfig = SpecificMiniGameConfig<'trivia'>;
@@ -18,21 +20,88 @@ export const SweetTriviaGame: React.FC<MiniGameProps<TriviaConfig>> = ({
   const [solved, setSolved] = useState<boolean>(false);
   const [showHint, setShowHint] = useState<boolean>(false);
   const [companionText, setCompanionText] = useState<string>('');
+  const [typedQuestion, setTypedQuestion] = useState<string>(
+    reducedMotion ? config.question : ''
+  );
 
   const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const companionRef = useRef<HTMLButtonElement | null>(null);
   const completedRef = useRef<boolean>(false);
+  const finishTimerRef = useRef<number | null>(null);
 
   const primaryObj = useMemo(() => (day ? getDayLetterObjects(day)[0] : null), [day]);
+
+  useEffect(() => {
+    if (reducedMotion) {
+      setTypedQuestion(config.question);
+      return;
+    }
+
+    setTypedQuestion('');
+    let idx = 0;
+    const step = config.question.length > 75 ? 2 : 1;
+    const intervalId = window.setInterval(() => {
+      idx += step;
+      if (idx >= config.question.length) {
+        setTypedQuestion(config.question);
+        window.clearInterval(intervalId);
+      } else {
+        setTypedQuestion(config.question.slice(0, idx));
+      }
+    }, 22);
+
+    return () => window.clearInterval(intervalId);
+  }, [config.question, reducedMotion]);
+
+  useEffect(() => {
+    const validOpts = optionRefs.current.filter((b): b is HTMLButtonElement => b !== null);
+    if (validOpts.length > 0 && !reducedMotion) {
+      anime.remove(validOpts);
+      anime({
+        targets: validOpts,
+        opacity: [0, 1],
+        translateY: [10, 0],
+        duration: 420,
+        delay: anime.stagger(55, { start: 80 }),
+        easing: 'easeOutExpo',
+      });
+    }
+
+    const companion = companionRef.current;
+    let breathAnim: anime.AnimeInstance | null = null;
+    if (companion && !reducedMotion) {
+      breathAnim = anime({
+        targets: companion,
+        translateY: [0, -3, 0],
+        duration: 2100,
+        loop: true,
+        easing: 'easeInOutSine',
+      });
+    }
+
+    return () => {
+      breathAnim?.pause();
+      if (companion) anime.remove(companion);
+      optionRefs.current.forEach((btn) => {
+        if (btn) anime.remove(btn);
+      });
+    };
+  }, [config.question, reducedMotion]);
 
   const finishTrivia = useCallback(() => {
     if (completedRef.current) return;
     completedRef.current = true;
     setSolved(true);
     setCompanionText('¡Sí! Sabía que la ibas a acertar.');
-    window.setTimeout(() => {
+    triggerParticleBurst({
+      originEl: companionRef.current,
+      count: 14,
+      reducedMotion,
+      variant: 'pixel',
+    });
+    finishTimerRef.current = window.setTimeout(() => {
       onComplete();
-    }, reducedMotion ? 140 : 620);
+    }, reducedMotion ? 140 : 660);
   }, [onComplete, reducedMotion]);
 
   useEffect(() => {
@@ -42,16 +111,13 @@ export const SweetTriviaGame: React.FC<MiniGameProps<TriviaConfig>> = ({
   }, [assistRequested]);
 
   useEffect(() => {
-    const companion = companionRef.current;
     return () => {
-      if (companion) anime.remove(companion);
-      optionRefs.current.forEach((btn) => {
-        if (btn) anime.remove(btn);
-      });
+      if (finishTimerRef.current !== null) window.clearTimeout(finishTimerRef.current);
     };
   }, []);
 
   const handleTapCompanion = () => {
+    playSoftTap();
     setShowHint(true);
     setCompanionText(config.hint);
     const companion = companionRef.current;
@@ -59,7 +125,9 @@ export const SweetTriviaGame: React.FC<MiniGameProps<TriviaConfig>> = ({
       anime.remove(companion);
       anime({
         targets: companion,
-        translateY: [0, -6, 0],
+        translateY: [0, -8, 0],
+        rotate: [0, -6, 6, 0],
+        duration: 380,
         easing: 'spring(1, 80, 12, 0)',
       });
     }
@@ -70,11 +138,12 @@ export const SweetTriviaGame: React.FC<MiniGameProps<TriviaConfig>> = ({
     const btn = optionRefs.current[index];
 
     if (index === config.correctIndex) {
+      playSoftTap();
       if (btn && !reducedMotion) {
         anime.remove(btn);
         anime({
           targets: btn,
-          scale: [1, 1.03, 1],
+          scale: [1, 1.035, 1],
           easing: 'spring(1, 80, 12, 0)',
         });
       }
@@ -82,6 +151,7 @@ export const SweetTriviaGame: React.FC<MiniGameProps<TriviaConfig>> = ({
       return;
     }
 
+    playGentleNudge();
     setShowHint(true);
     setCompanionText(config.hint);
     setSelectedWrong((prev) => (prev.includes(index) ? prev : [...prev, index]));
@@ -119,8 +189,8 @@ export const SweetTriviaGame: React.FC<MiniGameProps<TriviaConfig>> = ({
           <p className="font-pixel text-[11px] font-bold uppercase tracking-wide text-ink-secondary">
             {primaryObj?.label ?? 'Pregunta'} · Toca el icono si quieres pista
           </p>
-          <p className="font-serif text-base sm:text-lg font-semibold text-ink-primary leading-snug">
-            {config.question}
+          <p className="font-serif text-base sm:text-lg font-semibold text-ink-primary leading-snug min-h-[2.6rem]">
+            {typedQuestion || config.question}
           </p>
         </div>
       </div>

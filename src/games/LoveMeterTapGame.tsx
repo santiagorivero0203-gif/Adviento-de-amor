@@ -3,6 +3,7 @@ import anime from 'animejs';
 import type { MiniGameProps, SpecificMiniGameConfig } from './types';
 import { getDayLetterObjects, PixelSprite } from './pixelSprites';
 import { triggerParticleBurst } from '../animations/particleBurst';
+import { playMusicBoxNote } from '../utils/cozyAudio';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 type LoveMeterConfig = SpecificMiniGameConfig<'lovemeter'>;
@@ -28,8 +29,12 @@ export const LoveMeterTapGame: React.FC<MiniGameProps<LoveMeterConfig>> = ({
 }) => {
   const reducedMotion = useReducedMotion();
   const [taps, setTaps] = useState<number>(0);
+  const [floatingHearts, setFloatingHearts] = useState<Array<{ id: number; dx: number }>>([]);
   const heartBtnRef = useRef<HTMLButtonElement | null>(null);
   const completedRef = useRef<boolean>(false);
+  const finishTimerRef = useRef<number | null>(null);
+  const nextHeartIdRef = useRef<number>(1);
+  const heartTimersRef = useRef<number[]>([]);
 
   const dayObjects = useMemo(() => (day ? getDayLetterObjects(day).slice(0, 2) : []), [day]);
 
@@ -37,9 +42,9 @@ export const LoveMeterTapGame: React.FC<MiniGameProps<LoveMeterConfig>> = ({
     if (completedRef.current) return;
     completedRef.current = true;
     setTaps(config.targetTaps);
-    window.setTimeout(() => {
+    finishTimerRef.current = window.setTimeout(() => {
       onComplete();
-    }, reducedMotion ? 140 : 540);
+    }, reducedMotion ? 140 : 580);
   }, [config.targetTaps, onComplete, reducedMotion]);
 
   useEffect(() => {
@@ -51,6 +56,9 @@ export const LoveMeterTapGame: React.FC<MiniGameProps<LoveMeterConfig>> = ({
   useEffect(() => {
     const btn = heartBtnRef.current;
     return () => {
+      if (finishTimerRef.current !== null) window.clearTimeout(finishTimerRef.current);
+      heartTimersRef.current.forEach((t) => window.clearTimeout(t));
+      heartTimersRef.current = [];
       if (btn) anime.remove(btn);
     };
   }, []);
@@ -62,9 +70,20 @@ export const LoveMeterTapGame: React.FC<MiniGameProps<LoveMeterConfig>> = ({
       anime.remove(heartBtnRef.current);
       anime({
         targets: heartBtnRef.current,
-        scale: [0.92, 1.1, 1],
+        scale: [0.92, 1.12, 1],
         easing: 'spring(1, 80, 12, 0)',
       });
+    }
+
+    if (!reducedMotion) {
+      const hid = nextHeartIdRef.current;
+      nextHeartIdRef.current += 1;
+      const dx = (Math.random() - 0.5) * 64;
+      setFloatingHearts((prev) => [...prev.slice(-4), { id: hid, dx }]);
+      const rmTimer = window.setTimeout(() => {
+        setFloatingHearts((prev) => prev.filter((h) => h.id !== hid));
+      }, 650);
+      heartTimersRef.current.push(rmTimer);
     }
 
     if (originEl) {
@@ -78,6 +97,8 @@ export const LoveMeterTapGame: React.FC<MiniGameProps<LoveMeterConfig>> = ({
 
     setTaps((prev) => {
       const next = prev + 1;
+      const noteStep = Math.floor((next / config.targetTaps) * 7);
+      playMusicBoxNote(noteStep);
       if (next >= config.targetTaps) {
         finishMeter();
       }
@@ -88,11 +109,40 @@ export const LoveMeterTapGame: React.FC<MiniGameProps<LoveMeterConfig>> = ({
   const ratio = Math.min(1, taps / config.targetTaps);
   const litRows = Math.round(ratio * HEART_ROWS.length);
 
+  const sweetStatus =
+    ratio >= 1
+      ? '¡Amor al máximo!'
+      : ratio >= 0.5
+      ? '¡Mitad llena de cariño!'
+      : ratio > 0
+      ? 'Calentando el corazón...'
+      : 'Toca para empezar a cargar';
+
   return (
     <div className="flex flex-col items-center gap-3 w-full max-w-sm mx-auto">
       <p className="text-xs sm:text-sm text-ink-secondary text-center">{config.prompt}</p>
 
-      <div className="flex items-center justify-center gap-3 w-full">
+      <div className="relative flex items-center justify-center gap-3 w-full pt-2">
+        {/* Mini corazoncitos SVG flotantes */}
+        {floatingHearts.map((fh) => (
+          <svg
+            key={fh.id}
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            style={{
+              transform: `translate(${fh.dx}px, -46px)`,
+            }}
+            className="absolute top-0 left-1/2 pointer-events-none opacity-85 animate-pulse"
+            aria-hidden="true"
+          >
+            <path
+              d="M8 13.8C8 13.8 2 9.9 2 6.1C2 4.3 3.4 3 5.1 3C6.2 3 7.3 3.6 8 4.6C8.7 3.6 9.8 3 10.9 3C12.6 3 14 4.3 14 6.1C14 9.9 8 13.8 8 13.8Z"
+              fill={accentColor}
+            />
+          </svg>
+        ))}
+
         {dayObjects[0] && (
           <button
             type="button"
@@ -134,7 +184,6 @@ export const LoveMeterTapGame: React.FC<MiniGameProps<LoveMeterConfig>> = ({
                 />
               ));
             })}
-            {/* Contorno píxel superior sutil */}
             <rect x="2" y="0" width="3" height="1" fill="#3B2E38" />
             <rect x="6" y="0" width="3" height="1" fill="#3B2E38" />
             <rect x="5" y="9" width="1" height="1" fill="#3B2E38" />
@@ -152,6 +201,8 @@ export const LoveMeterTapGame: React.FC<MiniGameProps<LoveMeterConfig>> = ({
           </button>
         )}
       </div>
+
+      <p className="font-pixel text-xs font-bold text-ink-primary">{sweetStatus}</p>
 
       <div className="w-full flex items-center gap-2.5">
         <div className="flex-1 h-3 rounded-[6px] bg-white border border-[rgba(59,46,56,0.22)] overflow-hidden p-0.5">

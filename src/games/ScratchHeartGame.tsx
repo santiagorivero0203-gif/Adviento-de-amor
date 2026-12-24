@@ -2,6 +2,8 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import anime from 'animejs';
 import type { MiniGameProps, SpecificMiniGameConfig } from './types';
 import { getDayLetterObjects, PixelSprite } from './pixelSprites';
+import { triggerParticleBurst } from '../animations/particleBurst';
+import { playSoftTap } from '../utils/cozyAudio';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 type ScratchConfig = SpecificMiniGameConfig<'scratch'>;
@@ -23,6 +25,7 @@ export const ScratchHeartGame: React.FC<MiniGameProps<ScratchConfig>> = ({
   const lastPointRef = useRef<{ x: number; y: number } | null>(null);
   const completedRef = useRef<boolean>(false);
   const moveCounterRef = useRef<number>(0);
+  const finishTimerRef = useRef<number | null>(null);
 
   const [progress, setProgress] = useState<number>(0);
   const [revealed, setRevealed] = useState<boolean>(false);
@@ -63,8 +66,30 @@ export const ScratchHeartGame: React.FC<MiniGameProps<ScratchConfig>> = ({
       }
     }
 
+    // Corazones pixel decorativos sutiles en esquinas del sello
+    const miniHeart = [
+      [0, 1, 0, 1, 0],
+      [1, 1, 1, 1, 1],
+      [0, 1, 1, 1, 0],
+      [0, 0, 1, 0, 0],
+    ];
+    const stamps: Array<[number, number]> = [
+      [18, 16],
+      [width - 42, 16],
+      [18, height - 34],
+      [width - 42, height - 34],
+    ];
+    ctx.fillStyle = accentColor;
+    stamps.forEach(([ox, oy]) => {
+      miniHeart.forEach((row, ry) => {
+        row.forEach((cell, rx) => {
+          if (cell) ctx.fillRect(ox + rx * 4, oy + ry * 4, 4, 4);
+        });
+      });
+    });
+
     // Etiqueta legible
-    ctx.fillStyle = 'rgba(255, 253, 249, 0.9)';
+    ctx.fillStyle = 'rgba(255, 253, 249, 0.92)';
     ctx.fillRect(width / 2 - 108, height / 2 - 22, 216, 44);
     ctx.strokeStyle = 'rgba(59, 46, 56, 0.28)';
     ctx.lineWidth = 2;
@@ -78,7 +103,7 @@ export const ScratchHeartGame: React.FC<MiniGameProps<ScratchConfig>> = ({
     ctx.fillStyle = '#6E5B68';
     ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
     ctx.fillText('Desliza tu dedo para descubrir', width / 2, height / 2 + 11);
-  }, []);
+  }, [accentColor]);
 
   useEffect(() => {
     paintCover();
@@ -105,12 +130,19 @@ export const ScratchHeartGame: React.FC<MiniGameProps<ScratchConfig>> = ({
       anime.remove(cardRef.current);
       anime({
         targets: cardRef.current,
-        scale: [1, 1.03, 1],
+        scale: [1, 1.035, 1],
         easing: 'spring(1, 80, 12, 0)',
       });
     }
 
-    window.setTimeout(() => {
+    triggerParticleBurst({
+      originEl: cardRef.current,
+      count: 14,
+      reducedMotion,
+      variant: 'pixel',
+    });
+
+    finishTimerRef.current = window.setTimeout(() => {
       onComplete();
     }, reducedMotion ? 180 : 620);
   }, [onComplete, reducedMotion]);
@@ -125,6 +157,7 @@ export const ScratchHeartGame: React.FC<MiniGameProps<ScratchConfig>> = ({
     const canvas = canvasRef.current;
     const card = cardRef.current;
     return () => {
+      if (finishTimerRef.current !== null) window.clearTimeout(finishTimerRef.current);
       if (canvas) anime.remove(canvas);
       if (card) anime.remove(card);
     };
@@ -188,6 +221,17 @@ export const ScratchHeartGame: React.FC<MiniGameProps<ScratchConfig>> = ({
       lastPointRef.current = { x, y };
       moveCounterRef.current += 1;
 
+      if (moveCounterRef.current % 9 === 0 && !reducedMotion) {
+        playSoftTap();
+        triggerParticleBurst({
+          x: clientX,
+          y: clientY,
+          count: 4,
+          reducedMotion,
+          variant: 'pixel',
+        });
+      }
+
       if (moveCounterRef.current % 5 === 0) {
         const ratio = calculateClearedRatio();
         const pct = Math.min(100, Math.round((ratio / REVEAL_THRESHOLD) * 100));
@@ -197,7 +241,7 @@ export const ScratchHeartGame: React.FC<MiniGameProps<ScratchConfig>> = ({
         }
       }
     },
-    [calculateClearedRatio, finishScratch]
+    [calculateClearedRatio, finishScratch, reducedMotion]
   );
 
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
@@ -205,6 +249,7 @@ export const ScratchHeartGame: React.FC<MiniGameProps<ScratchConfig>> = ({
     e.currentTarget.setPointerCapture(e.pointerId);
     isDrawingRef.current = true;
     lastPointRef.current = null;
+    playSoftTap();
     scratchAt(e.clientX, e.clientY);
   };
 

@@ -86,17 +86,81 @@ export const LetterPhotoCard: React.FC<LetterPhotoCardProps> = ({ photos, theme 
     setActiveIndex((prev) => (prev + 1) % photos.length);
   };
 
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (reducedMotion || e.pointerType !== 'mouse') return;
+    const card = cardRef.current;
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    anime.remove(card);
+    anime({
+      targets: card,
+      rotateX: -ny * 7,
+      rotateY: nx * 7,
+      rotate: 0,
+      scale: 1.015,
+      duration: 180,
+      easing: 'easeOutQuad',
+    });
+  };
+
+  const handlePointerLeave = () => {
+    if (reducedMotion) return;
+    const card = cardRef.current;
+    if (!card) return;
+    anime.remove(card);
+    anime({
+      targets: card,
+      rotateX: 0,
+      rotateY: 0,
+      rotate: -0.5,
+      scale: 1,
+      duration: 380,
+      easing: 'spring(1, 80, 12, 0)',
+    });
+  };
+
   return (
-    <div className="py-2 flex flex-col items-center">
+    <div className="py-2 flex flex-col items-center perspective-1000">
       <div
         ref={cardRef}
-        style={{ borderColor: palette.border }}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+        style={{ borderColor: palette.border, transformStyle: 'preserve-3d' }}
         className="relative w-full max-w-sm rounded-[18px] bg-white border p-2.5 sm:p-3 shadow-elevated"
       >
-        {/* Cinta washi pastel decorativa */}
+        {/* Cinta washi pastel con trama diagonal sutil */}
         <span
-          style={{ backgroundColor: palette.bg, borderColor: palette.border }}
-          className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-20 h-5 rounded-[4px] border opacity-90 -rotate-2 pointer-events-none"
+          style={{
+            backgroundColor: palette.bg,
+            borderColor: palette.border,
+            backgroundImage:
+              'repeating-linear-gradient(45deg, rgba(255,255,255,0.45) 0px, rgba(255,255,255,0.45) 4px, transparent 4px, transparent 8px)',
+          }}
+          className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-24 h-5 rounded-[4px] border opacity-95 -rotate-2 pointer-events-none z-10"
+          aria-hidden="true"
+        />
+
+        {/* Esquineros fotográficos pastel discretos en el marco blanco */}
+        <span
+          style={{ borderColor: palette.sealAccent }}
+          className="absolute top-1.5 left-1.5 w-3.5 h-3.5 border-t-2 border-l-2 rounded-tl-[5px] opacity-40 pointer-events-none"
+          aria-hidden="true"
+        />
+        <span
+          style={{ borderColor: palette.sealAccent }}
+          className="absolute top-1.5 right-1.5 w-3.5 h-3.5 border-t-2 border-r-2 rounded-tr-[5px] opacity-40 pointer-events-none"
+          aria-hidden="true"
+        />
+        <span
+          style={{ borderColor: palette.sealAccent }}
+          className="absolute bottom-1.5 left-1.5 w-3.5 h-3.5 border-b-2 border-l-2 rounded-bl-[5px] opacity-40 pointer-events-none"
+          aria-hidden="true"
+        />
+        <span
+          style={{ borderColor: palette.sealAccent }}
+          className="absolute bottom-1.5 right-1.5 w-3.5 h-3.5 border-b-2 border-r-2 rounded-br-[5px] opacity-40 pointer-events-none"
           aria-hidden="true"
         />
 
@@ -142,7 +206,7 @@ export const LetterPhotoCard: React.FC<LetterPhotoCardProps> = ({ photos, theme 
         )}
       </div>
 
-      {/* Lightbox a pantalla completa */}
+      {/* Lightbox a pantalla completa (sin texto superpuesto) */}
       {lightboxOpen && (
         <div
           className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-6 bg-[#3B2E38]/80 backdrop-blur-sm"
