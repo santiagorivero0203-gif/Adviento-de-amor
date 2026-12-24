@@ -23,6 +23,12 @@ import { SweetStackGame } from './SweetStackGame';
 import { MelodyBoxGame } from './MelodyBoxGame';
 import { PixelPaintGame } from './PixelPaintGame';
 import { PlushieClawGame } from './PlushieClawGame';
+import { RhythmTapGame } from './RhythmTapGame';
+import { BubblePopGame } from './BubblePopGame';
+import { SlidingTileGame } from './SlidingTileGame';
+import { PeekABooGame } from './PeekABooGame';
+import { BloomGardenGame } from './BloomGardenGame';
+import { SweetOrderGame } from './SweetOrderGame';
 import { FinaleKeepsakeGame } from './FinaleKeepsakeGame';
 
 interface MiniGameHostProps {
@@ -235,6 +241,66 @@ export const MiniGameHost: React.FC<MiniGameHostProps> = ({
       case 'claw':
         return (
           <PlushieClawGame
+            config={miniGame}
+            accentColor={palette.sealAccent}
+            onComplete={handleComplete}
+            assistRequested={assistRequested}
+            day={day}
+          />
+        );
+      case 'rhythm':
+        return (
+          <RhythmTapGame
+            config={miniGame}
+            accentColor={palette.sealAccent}
+            onComplete={handleComplete}
+            assistRequested={assistRequested}
+            day={day}
+          />
+        );
+      case 'pop':
+        return (
+          <BubblePopGame
+            config={miniGame}
+            accentColor={palette.sealAccent}
+            onComplete={handleComplete}
+            assistRequested={assistRequested}
+            day={day}
+          />
+        );
+      case 'slidepuzzle':
+        return (
+          <SlidingTileGame
+            config={miniGame}
+            accentColor={palette.sealAccent}
+            onComplete={handleComplete}
+            assistRequested={assistRequested}
+            day={day}
+          />
+        );
+      case 'peekaboo':
+        return (
+          <PeekABooGame
+            config={miniGame}
+            accentColor={palette.sealAccent}
+            onComplete={handleComplete}
+            assistRequested={assistRequested}
+            day={day}
+          />
+        );
+      case 'bloom':
+        return (
+          <BloomGardenGame
+            config={miniGame}
+            accentColor={palette.sealAccent}
+            onComplete={handleComplete}
+            assistRequested={assistRequested}
+            day={day}
+          />
+        );
+      case 'order':
+        return (
+          <SweetOrderGame
             config={miniGame}
             accentColor={palette.sealAccent}
             onComplete={handleComplete}

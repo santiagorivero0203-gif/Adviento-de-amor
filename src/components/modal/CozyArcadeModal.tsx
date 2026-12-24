@@ -1,14 +1,20 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import anime from 'animejs';
 import { triggerParticleBurst } from '../../animations/particleBurst';
+import { BloomGardenGame } from '../../games/BloomGardenGame';
+import { BubblePopGame } from '../../games/BubblePopGame';
 import { CatchCharmsGame } from '../../games/CatchCharmsGame';
 import { ConstellationGame } from '../../games/ConstellationGame';
 import { LoveMeterTapGame } from '../../games/LoveMeterTapGame';
 import { MelodyBoxGame } from '../../games/MelodyBoxGame';
 import { PastelMemoryGame } from '../../games/PastelMemoryGame';
+import { PeekABooGame } from '../../games/PeekABooGame';
 import { PixelPaintGame } from '../../games/PixelPaintGame';
 import { PixelSprite, type PixelSpriteKind } from '../../games/pixelSprites';
 import { PlushieClawGame } from '../../games/PlushieClawGame';
+import { RhythmTapGame } from '../../games/RhythmTapGame';
+import { SlidingTileGame } from '../../games/SlidingTileGame';
+import { SweetOrderGame } from '../../games/SweetOrderGame';
 import { SweetStackGame } from '../../games/SweetStackGame';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { playCozyVictory, playSoftTap } from '../../utils/cozyAudio';
@@ -18,6 +24,12 @@ type ArcadeGameId =
   | 'claw'
   | 'pixelpaint'
   | 'melody'
+  | 'rhythm'
+  | 'pop'
+  | 'peekaboo'
+  | 'bloom'
+  | 'order'
+  | 'slidepuzzle'
   | 'memory'
   | 'catch'
   | 'constellation'
@@ -50,6 +62,54 @@ const ARCADE_GAMES: ArcadeEntry[] = [
     accent: '#7D69AC',
   },
   {
+    id: 'rhythm',
+    title: 'Ritmo Pastel',
+    subtitle: 'Toca las notas en su banda',
+    kind: 'pixel-cassette',
+    bg: '#FDF1F6',
+    accent: '#C86D88',
+  },
+  {
+    id: 'pop',
+    title: 'Burbujas de Amor',
+    subtitle: 'Explota burbujitas flotantes',
+    kind: 'pixel-star',
+    bg: '#EFFBF6',
+    accent: '#4A8B74',
+  },
+  {
+    id: 'peekaboo',
+    title: 'Gatitos y Perritos',
+    subtitle: 'Mima a los peluditos',
+    kind: 'pixel-cat',
+    bg: '#FDF1F6',
+    accent: '#C86D88',
+  },
+  {
+    id: 'bloom',
+    title: 'Jardín Secreto',
+    subtitle: 'Haz florecer 6 macetitas',
+    kind: 'pixel-sprout',
+    bg: '#EFFBF6',
+    accent: '#4A8B74',
+  },
+  {
+    id: 'order',
+    title: 'Bandeja de Antojos',
+    subtitle: 'Sirve los pedidos en orden',
+    kind: 'pixel-gift',
+    bg: '#FFF4EC',
+    accent: '#C47A53',
+  },
+  {
+    id: 'slidepuzzle',
+    title: 'Rompecabezas 3x3',
+    subtitle: 'Ordena las fichas del 1 al 8',
+    kind: 'pixel-puzzle',
+    bg: '#F5F1FD',
+    accent: '#7D69AC',
+  },
+  {
     id: 'pixelpaint',
     title: 'Lienzo Pixel',
     subtitle: 'Pinta una flor por números',
@@ -62,8 +122,8 @@ const ARCADE_GAMES: ArcadeEntry[] = [
     title: 'Caja Musical',
     subtitle: 'Sigue las notas pastel',
     kind: 'pixel-cassette',
-    bg: '#FDF1F6',
-    accent: '#C86D88',
+    bg: '#F5F1FD',
+    accent: '#7D69AC',
   },
   {
     id: 'memory',
@@ -77,7 +137,7 @@ const ARCADE_GAMES: ArcadeEntry[] = [
     id: 'catch',
     title: 'Atrapa Amuletos',
     subtitle: 'Llena el buzón de estrellitas',
-    kind: 'pixel-star',
+    kind: 'pixel-envelope',
     bg: '#FFFBE9',
     accent: '#A68436',
   },
@@ -214,6 +274,83 @@ export const CozyArcadeModal: React.FC<CozyArcadeModalProps> = ({ isOpen, onClos
             onComplete={handleWin}
           />
         );
+      case 'rhythm':
+        return (
+          <RhythmTapGame
+            key={key}
+            config={{
+              type: 'rhythm',
+              targetHits: 8,
+              prompt: 'Toca cada carril cuando la nota pastel pase por la banda dorada.',
+            }}
+            accentColor={activeEntry.accent}
+            onComplete={handleWin}
+          />
+        );
+      case 'pop':
+        return (
+          <BubblePopGame
+            key={key}
+            config={{
+              type: 'pop',
+              targetPops: 10,
+              prompt: 'Explota 10 burbujitas pastel flotantes antes de que se escapen.',
+            }}
+            accentColor={activeEntry.accent}
+            onComplete={handleWin}
+          />
+        );
+      case 'peekaboo':
+        return (
+          <PeekABooGame
+            key={key}
+            config={{
+              type: 'peekaboo',
+              targetPets: 8,
+              prompt: 'Acaricia 8 gatitos y perritos cuando se asomen por los cojines.',
+            }}
+            accentColor={activeEntry.accent}
+            onComplete={handleWin}
+          />
+        );
+      case 'bloom':
+        return (
+          <BloomGardenGame
+            key={key}
+            config={{
+              type: 'bloom',
+              targetBlooms: 6,
+              prompt: 'Riega cada macetita hasta llenar el jardín de flores pastel.',
+            }}
+            accentColor={activeEntry.accent}
+            onComplete={handleWin}
+          />
+        );
+      case 'order':
+        return (
+          <SweetOrderGame
+            key={key}
+            config={{
+              type: 'order',
+              rounds: 3,
+              prompt: 'Arma 3 bandejas dulces tocando los detalles en el orden del ticket.',
+            }}
+            accentColor={activeEntry.accent}
+            onComplete={handleWin}
+          />
+        );
+      case 'slidepuzzle':
+        return (
+          <SlidingTileGame
+            key={key}
+            config={{
+              type: 'slidepuzzle',
+              prompt: 'Desliza las fichas junto al espacio libre hasta ordenarlas del 1 al 8.',
+            }}
+            accentColor={activeEntry.accent}
+            onComplete={handleWin}
+          />
+        );
       case 'pixelpaint':
         return (
           <PixelPaintGame
@@ -310,14 +447,14 @@ export const CozyArcadeModal: React.FC<CozyArcadeModalProps> = ({ isOpen, onClos
     >
       <div
         ref={dialogRef}
-        className="relative w-full sm:max-w-2xl max-h-[92dvh] overflow-y-auto rounded-t-[26px] sm:rounded-[28px] bg-white border border-[var(--border-subtle)] shadow-elevated px-4 pt-4 pb-safe sm:p-7 space-y-4"
+        className="relative w-full sm:max-w-3xl max-h-[92dvh] overflow-y-auto rounded-t-[26px] sm:rounded-[28px] bg-white border border-[var(--border-subtle)] shadow-elevated px-4 pt-4 pb-safe sm:p-7 space-y-4"
       >
         <div className="flex items-start justify-between gap-3">
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-1">
               <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-pastel-lavender/75 font-pixel text-[11px] font-bold text-ink-primary">
                 <PixelSprite kind="pixel-controller" size={16} accentColor="#7D69AC" />
-                Pocket Arcade
+                Pocket Arcade · 14 juegos
               </span>
               <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-pastel-vanilla/85 font-pixel text-[11px] font-bold text-ink-primary">
                 Partidas ganadas: {wins}
@@ -346,7 +483,7 @@ export const CozyArcadeModal: React.FC<CozyArcadeModalProps> = ({ isOpen, onClos
         </div>
 
         {!activeEntry ? (
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-3">
             {ARCADE_GAMES.map((game) => (
               <button
                 key={game.id}
@@ -358,9 +495,9 @@ export const CozyArcadeModal: React.FC<CozyArcadeModalProps> = ({ isOpen, onClos
                   setSelectedId(game.id);
                 }}
                 style={{ backgroundColor: game.bg, borderColor: game.accent }}
-                className="pixel-btn min-h-[118px] p-3 rounded-[16px] flex flex-col items-center justify-center gap-2 text-center cursor-pointer"
+                className="pixel-btn min-h-[112px] p-2.5 sm:p-3 rounded-[16px] flex flex-col items-center justify-center gap-1.5 text-center cursor-pointer"
               >
-                <PixelSprite kind={game.kind} size={32} accentColor={game.accent} />
+                <PixelSprite kind={game.kind} size={30} accentColor={game.accent} />
                 <div className="space-y-0.5">
                   <p className="font-pixel text-xs font-bold text-ink-primary leading-tight">
                     {game.title}

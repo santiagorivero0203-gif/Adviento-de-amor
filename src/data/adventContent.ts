@@ -198,9 +198,9 @@ export const ADVENT_DAYS: AdventDay[] = [
     theme: 'rose',
     svgScene: 'blooming-flower',
     miniGame: {
-      type: 'unscramble',
-      word: 'RACHA',
-      clue: 'Lo que nos recordamos todos los días en TikTok antes de irnos a dormir.',
+      type: 'rhythm',
+      targetHits: 8,
+      prompt: 'Toca cada carril cuando la nota pastel pase por la banda dorada.',
     },
     letter: {
       greeting: 'Amor, no se te olvide,',
@@ -260,9 +260,9 @@ export const ADVENT_DAYS: AdventDay[] = [
     theme: 'peach',
     svgScene: 'bouncing-gift',
     miniGame: {
-      type: 'scratch',
-      prompt: 'Raspa la tarjeta pastel para revelar el antojo salado de hoy.',
-      hiddenPhrase: 'Sushi o hamburguesa',
+      type: 'order',
+      rounds: 3,
+      prompt: 'Arma 3 bandejas en orden siguiendo el ticket para descubrir tu vale de hoy.',
     },
     letter: {
       greeting: 'Para cuando tengamos hambre,',
@@ -461,9 +461,9 @@ export const ADVENT_DAYS: AdventDay[] = [
     theme: 'mint',
     svgScene: 'orbiting-hearts',
     miniGame: {
-      type: 'lovemeter',
-      prompt: 'Carga el medidor para celebrar todo lo que lograste este año estudiando.',
-      targetTaps: 16,
+      type: 'pixelpaint',
+      pattern: 'flower',
+      prompt: 'Pinta esta florecita pixel-art para celebrar todo lo que lograste este año.',
     },
     letter: {
       greeting: 'Orgulloso de ti,',
@@ -518,10 +518,9 @@ export const ADVENT_DAYS: AdventDay[] = [
     theme: 'rose',
     svgScene: 'blooming-flower',
     miniGame: {
-      type: 'catch',
-      prompt: 'Atrapa 8 florecitas pastel antes de leer la carta dieciséis.',
-      targetCount: 8,
-      charm: 'flower',
+      type: 'bloom',
+      targetBlooms: 6,
+      prompt: 'Riega las 6 macetitas pastel para hacer florecer tu jardín secreto.',
     },
     letter: {
       greeting: 'Para la dueña de mis flores,',
@@ -552,9 +551,9 @@ export const ADVENT_DAYS: AdventDay[] = [
     theme: 'peach',
     svgScene: 'drawing-heart',
     miniGame: {
-      type: 'constellation',
-      prompt: 'Dibuja el corazón estrella por estrella para recordar nuestros días de sol.',
-      shape: 'heart',
+      type: 'pop',
+      targetPops: 10,
+      prompt: 'Explota 10 burbujitas pastel flotantes para recordar nuestros días de sol.',
     },
     letter: {
       greeting: 'Soñando con el agua,',
@@ -586,15 +585,9 @@ export const ADVENT_DAYS: AdventDay[] = [
     theme: 'lavender',
     svgScene: 'floating-stars',
     miniGame: {
-      type: 'trivia',
-      question: 'En el clásico debate de internet "¿Gato o perro?", ¿cuál es la respuesta más tierna?',
-      options: [
-        'Un gatito dormilón y un perrito juguetón: ¡los dos ganan!',
-        'Ninguno, solo los calcetines sin pareja',
-        'Un teclado mecánico sin teclas',
-      ],
-      correctIndex: 0,
-      hint: 'Pista: cuando hay ternura de por medio, no hace falta elegir solo uno.',
+      type: 'peekaboo',
+      targetPets: 8,
+      prompt: 'Acaricia 8 gatitos y perritos cuando se asomen por los cojincitos pastel.',
     },
     letter: {
       greeting: 'Hablando de peluditos,',
@@ -717,10 +710,8 @@ export const ADVENT_DAYS: AdventDay[] = [
     theme: 'peach',
     svgScene: 'orbiting-hearts',
     miniGame: {
-      type: 'catch',
-      prompt: 'Atrapa 10 corazones pixelados antes de abrir la carta veintidós.',
-      targetCount: 10,
-      charm: 'heart',
+      type: 'slidepuzzle',
+      prompt: 'Ordena las fichas pastel del 1 al 8 para armar el recuerdo del día veintidós.',
     },
     letter: {
       greeting: 'Guardando recuerdos,',
@@ -747,9 +738,10 @@ export const ADVENT_DAYS: AdventDay[] = [
     theme: 'lavender',
     svgScene: 'spinning-snowflake',
     miniGame: {
-      type: 'scratch',
-      prompt: 'Raspa la penúltima tarjeta antes del gran cierre de mañana.',
-      hiddenPhrase: 'Te amo demasiado',
+      type: 'catch',
+      prompt: 'Atrapa 8 corazones pixelados en la víspera del gran cierre de mañana.',
+      targetCount: 8,
+      charm: 'heart',
     },
     letter: {
       greeting: 'Víspera de Nochebuena,',

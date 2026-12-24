@@ -23,7 +23,9 @@ export type PixelSpriteKind =
   | 'pixel-palette'
   | 'pixel-cat'
   | 'pixel-dog'
-  | 'pixel-controller';
+  | 'pixel-controller'
+  | 'pixel-sprout'
+  | 'pixel-puzzle';
 
 export interface LetterObjectProp {
   id: string;
@@ -467,6 +469,54 @@ export const PixelSprite: React.FC<PixelSpriteProps> = ({
             <rect x="11" y="8" width="1" height="1" fill="#7D69AC" />
             {/* Start/Select */}
             <rect x="7" y="8" width="2" height="1" fill={INK} fillOpacity="0.6" />
+          </>
+        );
+
+      case 'pixel-sprout':
+        return (
+          <>
+            {/* Hojitas tiernas */}
+            <rect x="3" y="3" width="4" height="1" fill={INK} />
+            <rect x="9" y="3" width="4" height="1" fill={INK} />
+            <rect x="2" y="4" width="1" height="2" fill={INK} />
+            <rect x="13" y="4" width="1" height="2" fill={INK} />
+            <rect x="3" y="6" width="4" height="1" fill={INK} />
+            <rect x="9" y="6" width="4" height="1" fill={INK} />
+            <rect x="3" y="4" width="4" height="2" fill="#D7F2E8" />
+            <rect x="9" y="4" width="4" height="2" fill="#D7F2E8" />
+            <rect x="4" y="4" width="1" height="1" fill="#FFFFFF" />
+            <rect x="10" y="4" width="1" height="1" fill="#FFFFFF" />
+            {/* Tallo */}
+            <rect x="7" y="5" width="2" height="4" fill="#4A8B74" />
+            {/* Macetita pastel */}
+            <rect x="3" y="9" width="10" height="1" fill={INK} />
+            <rect x="4" y="10" width="8" height="4" fill="#FDE2CF" />
+            <rect x="3" y="10" width="1" height="4" fill={INK} />
+            <rect x="12" y="10" width="1" height="4" fill={INK} />
+            <rect x="4" y="14" width="8" height="1" fill={INK} />
+            <rect x="5" y="11" width="6" height="1" fill={accentColor} fillOpacity="0.45" />
+          </>
+        );
+
+      case 'pixel-puzzle':
+        return (
+          <>
+            <rect x="2" y="2" width="12" height="1" fill={INK} />
+            <rect x="2" y="13" width="12" height="1" fill={INK} />
+            <rect x="2" y="3" width="1" height="10" fill={INK} />
+            <rect x="13" y="3" width="1" height="10" fill={INK} />
+            {/* 4 cuadrantes pastel */}
+            <rect x="3" y="3" width="5" height="5" fill="#F9D8E6" />
+            <rect x="8" y="3" width="5" height="5" fill="#E5DCFA" />
+            <rect x="3" y="8" width="5" height="5" fill="#FDF2C8" />
+            <rect x="8" y="8" width="5" height="5" fill="#D7F2E8" />
+            {/* Divisiones y muescas */}
+            <rect x="7" y="3" width="1" height="10" fill={INK} fillOpacity="0.45" />
+            <rect x="3" y="7" width="10" height="1" fill={INK} fillOpacity="0.45" />
+            <rect x="7" y="5" width="2" height="2" fill="#F9D8E6" />
+            <rect x="5" y="7" width="2" height="2" fill="#FDF2C8" />
+            <rect x="4" y="4" width="1" height="1" fill="#FFFFFF" />
+            <rect x="10" y="9" width="2" height="2" fill={accentColor} fillOpacity="0.6" />
           </>
         );
     }

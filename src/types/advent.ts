@@ -22,6 +22,12 @@ export type MiniGameConfig =
   | { type: 'melody'; rounds: number; prompt: string }
   | { type: 'pixelpaint'; pattern: 'heart' | 'flower'; prompt: string }
   | { type: 'claw'; targetPrizes: number; prompt: string }
+  | { type: 'rhythm'; targetHits: number; prompt: string }
+  | { type: 'pop'; targetPops: number; prompt: string }
+  | { type: 'slidepuzzle'; prompt: string }
+  | { type: 'peekaboo'; targetPets: number; prompt: string }
+  | { type: 'bloom'; targetBlooms: number; prompt: string }
+  | { type: 'order'; rounds: number; prompt: string }
   | { type: 'finale'; finalBadgeTitle: string; prompt: string };
 
 export interface RomanticCoupon {
