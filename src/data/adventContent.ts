@@ -397,13 +397,14 @@ export const ADVENT_DAYS: AdventDay[] = [
       pairs: 4,
     },
     letter: {
-      greeting: 'Para la reina de las arepas,',
-      title: 'Arepa con mantequilla, queso y un jugo bien frío',
+      greeting: 'Para la fan número uno de las arepas (guiño, guiño),',
+      title: 'La famosa arepa con mantequilla, queso y jugo bien frío',
       paragraphs: [
-        'Sé perfectamente cuál es tu comida favorita sin tener que pensarlo dos veces: unas buenas arepas calientitas, con bastante mantequilla y queso, hechas en casa con cariño.',
-        'Y para acompañarlas, nada de café: un jugo natural bien frío o una bebida dulce, y yo feliz viéndote disfrutar mientras te preparo otra ronda.',
+        'Según los archivos oficiales y súper confiables de nuestra historia, todos sabemos "sin dudarlo" cuál es tu comida favorita: unas buenas arepas calientitas con bastante mantequilla y queso... porque obvio es tu obsesión número uno y jamás dirías lo contrario.',
+        'Eso sí, lo del café no es chiste: aquí el café sigue vetado de por vida. Mejor un jugo natural bien frío o algo dulce, aunque sea para reírnos un rato de este "antojo" tan legendario que nos inventamos.',
       ],
-      signature: 'Con el budare listo,',
+      postscript: 'P.D. Prometo fingir sorpresa cuando me digas que era broma (y conseguir algo que sí te encante).',
+      signature: 'Con el budare en modo chiste,',
       photos: [
         {
           src: '/photos/day-12.jpg',
@@ -413,9 +414,9 @@ export const ADVENT_DAYS: AdventDay[] = [
       ],
       coupon: {
         code: 'AREPA-DIC-12',
-        title: 'Vale por arepas hechas con amor',
-        description: 'Desayuno o cena de arepas recién hechas con mantequilla, queso y tu jugo favorito (jamás café).',
-        validUntil: 'Canjeable cuando tú digas',
+        title: 'Vale oficial por "arepas" (o lo que sí se te antoje)',
+        description: 'Válido por un desayuno o cena de arepas con mantequilla y queso... o, siendo realistas, por tu comida favorita de verdad y tu jugo frío (jamás café).',
+        validUntil: 'Canjeable con derecho a cambiar el menú',
       },
     },
   },

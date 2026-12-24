@@ -136,9 +136,9 @@ export const EnvelopeStage: React.FC<EnvelopeStageProps> = ({ day, onOpened }) =
 
             <g clipPath={`url(#${clipId})`}>
               {/* Pliegue izquierdo */}
-              <path d="M0 0 L170 122 L0 226 Z" fill={palette.bgSoft} />
+              <path d="M0 0 L170 124 L0 226 Z" fill={palette.bgSoft} />
               {/* Pliegue derecho */}
-              <path d="M340 0 L170 122 L340 226 Z" fill={palette.bgSoft} />
+              <path d="M340 0 L170 124 L340 226 Z" fill={palette.bgSoft} />
               {/* Pliegue inferior */}
               <path
                 d="M0 226 L152 114 Q170 102 188 114 L340 226 Z"
@@ -173,24 +173,40 @@ export const EnvelopeStage: React.FC<EnvelopeStageProps> = ({ day, onOpened }) =
             </div>
           )}
 
-          {/* Capa 5: Solapa superior 3D con esquinas superiores curvas exactas */}
+          {/* Capa 5: Solapa superior 3D con clipPath exacto al cuerpo del sobre */}
           <div
             ref={flapRef}
             style={{
               zIndex: 15,
               transformOrigin: 'top center',
+              height: '58.4%',
             }}
-            className="preserve-3d absolute inset-x-0 top-0 h-[58%] pointer-events-none"
+            className="preserve-3d absolute inset-x-0 top-0 pointer-events-none"
           >
             <svg
-              viewBox="0 0 340 131"
-              preserveAspectRatio="xMidYMid meet"
-              className="w-full h-full drop-shadow-sm"
+              viewBox="0 0 340 132"
+              preserveAspectRatio="xMidYMin meet"
+              className="w-full h-full"
               aria-hidden="true"
             >
+              <defs>
+                <clipPath id={`flap-clip-${day.day}`}>
+                  <rect x="0" y="0" width="340" height="226" rx="20" ry="20" />
+                </clipPath>
+              </defs>
+              <g clipPath={`url(#flap-clip-${day.day})`}>
+                <path
+                  d="M0 0 L340 0 L185 117 Q170 128 155 117 Z"
+                  fill={palette.bg}
+                  stroke={palette.border}
+                  strokeWidth="1.5"
+                  strokeLinejoin="round"
+                />
+              </g>
+              {/* Borde superior redondeado exacto para cerrar el contorno */}
               <path
-                d="M0.75 20 Q0.75 0.75 20 0.75 L320 0.75 Q339.25 0.75 339.25 20 L339.25 21 L186 121 Q170 130 154 121 L0.75 21 Z"
-                fill={palette.bg}
+                d="M0.75 20 Q0.75 0.75 20 0.75 L320 0.75 Q339.25 0.75 339.25 20"
+                fill="none"
                 stroke={palette.border}
                 strokeWidth="1.5"
               />
