@@ -496,9 +496,9 @@ export const ADVENT_DAYS: AdventDay[] = [
     },
     letter: {
       greeting: 'Feliz día quince, mi amor,',
-      title: 'Más de dos años y medio eligiéndonos',
+      title: 'Tres años eligiéndonos',
       paragraphs: [
-        'Cada día 15 tiene un peso distinto en nuestro calendario. Mirar atrás y contar todos los meses que llevamos juntos —con más de dos años y medio sumando historias, paciencia y cariño— me hace sonreír muchísimo.',
+        'Cada día 15 tiene un peso distinto en nuestro calendario. Mirar atrás y contar todos los meses que llevamos juntos —con tres años sumando historias, paciencia y cariño— me hace sonreír muchísimo.',
         'Gracias por aguantarme tanto, por crecer conmigo y por hacer que cada cumplemes siga sintiéndose tan especial como los primeros.',
       ],
       signature: 'Por muchísimos quinces más,',
