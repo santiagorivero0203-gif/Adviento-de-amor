@@ -580,6 +580,106 @@ const SCENE_TO_PRIMARY_OBJECT: Record<
     label: 'Cinta',
     reactionText: 'Reproduce nuestra melodía favorita en bucle.',
   },
+  'icecream-swirl': {
+    kind: 'pixel-icecream',
+    label: 'Helado',
+    reactionText: 'Cero café aquí: puro helado dulce bien frío para compartir.',
+  },
+  'vinyl-turntable': {
+    kind: 'pixel-cassette',
+    label: 'Vinilo',
+    reactionText: 'Gira suave reproduciendo tus canciones favoritas.',
+  },
+  'cinema-clapper': {
+    kind: 'pixel-star',
+    label: 'Cine',
+    reactionText: 'Dos entradas listas para nuestra próxima función juntos.',
+  },
+  'tropical-juice': {
+    kind: 'pixel-mug',
+    label: 'Juguito',
+    reactionText: 'Jugo bien frío de cambur, mango o fresa... y cero café.',
+  },
+  'streak-flame': {
+    kind: 'pixel-heart',
+    label: 'Racha',
+    reactionText: 'Llama diaria encendida para no perder nunca la racha.',
+  },
+  'crescent-cradle': {
+    kind: 'pixel-moon',
+    label: 'Lunita',
+    reactionText: 'Cuida tus sueños después de cada llamada de buenas noches.',
+  },
+  'sushi-bento': {
+    kind: 'pixel-gift',
+    label: 'Antojo',
+    reactionText: 'Menú oficial listo para nuestra próxima salida a comer.',
+  },
+  'open-storybook': {
+    kind: 'pixel-moon',
+    label: 'Libro',
+    reactionText: 'Guarda estrellas e historias mágicas en cada página.',
+  },
+  'artist-easel': {
+    kind: 'pixel-palette',
+    label: 'Dibujos',
+    reactionText: 'Cada trazo tuyo tiene paciencia, detalle y mucho talento.',
+  },
+  'retro-tv': {
+    kind: 'pixel-star',
+    label: 'Series',
+    reactionText: 'Listos para compartir el mismo sillón viendo algo bueno.',
+  },
+  'golden-arepa': {
+    kind: 'pixel-mug',
+    label: 'Arepa',
+    reactionText: 'El antojo oficial en modo chiste (con jugo frío, jamás café).',
+  },
+  'soundwave-envelope': {
+    kind: 'pixel-cassette',
+    label: 'Audios',
+    reactionText: 'Tu voz y mil stickers alegrando cualquier momento del día.',
+  },
+  'grad-planet': {
+    kind: 'pixel-star',
+    label: 'Meta',
+    reactionText: 'Celebrando cada paso gigante y cada meta que conquistas.',
+  },
+  'crystal-prism': {
+    kind: 'pixel-heart',
+    label: 'Día 15',
+    reactionText: 'Tres años sumando historias, paciencia y cariño juntos.',
+  },
+  'beach-sunwave': {
+    kind: 'pixel-star',
+    label: 'Playa',
+    reactionText: 'Sol, agua y risas esperando nuestra próxima escapada.',
+  },
+  'pet-duo': {
+    kind: 'pixel-cat',
+    label: 'Peluditos',
+    reactionText: 'Team gatitos dormidos y team perrito juguetón en armonía.',
+  },
+  'arcade-cube': {
+    kind: 'pixel-controller',
+    label: 'Gamer',
+    reactionText: 'Jugador 1 y Jugador 2 siempre listos para otra partida.',
+  },
+  'polaroid-camera': {
+    kind: 'pixel-camera',
+    label: 'Cámara',
+    reactionText: 'Guardando nuestras sonrisas favoritas para el álbum.',
+  },
+  'snow-globe': {
+    kind: 'pixel-snowflake',
+    label: 'Víspera',
+    reactionText: 'Una bolita de nieve tibia esperando la Nochebuena.',
+  },
+  'christmas-carousel': {
+    kind: 'pixel-chest',
+    label: 'Final 24',
+    reactionText: 'Veinticuatro sobres después, el mejor regalo sigues siendo tú.',
+  },
 };
 
 /**

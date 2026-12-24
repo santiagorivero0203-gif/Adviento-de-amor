@@ -56,7 +56,7 @@ export const ADVENT_DAYS: AdventDay[] = [
     dateLabel: '2 de Diciembre',
     boxHint: 'Cero café, puro dulce',
     theme: 'peach',
-    svgScene: 'steaming-mug',
+    svgScene: 'icecream-swirl',
     miniGame: {
       type: 'sweetstack',
       targetScoops: 5,
@@ -91,7 +91,7 @@ export const ADVENT_DAYS: AdventDay[] = [
     dateLabel: '3 de Diciembre',
     boxHint: 'Tu mundo de BTS',
     theme: 'lavender',
-    svgScene: 'music-notes',
+    svgScene: 'vinyl-turntable',
     miniGame: {
       type: 'melody',
       rounds: 3,
@@ -126,7 +126,7 @@ export const ADVENT_DAYS: AdventDay[] = [
     dateLabel: '4 de Diciembre',
     boxHint: 'Tarde de cine juntos',
     theme: 'vanilla',
-    svgScene: 'floating-stars',
+    svgScene: 'cinema-clapper',
     miniGame: {
       type: 'constellation',
       prompt: 'Une las 5 estrellas en orden para iluminar nuestra entrada al cine.',
@@ -161,7 +161,7 @@ export const ADVENT_DAYS: AdventDay[] = [
     dateLabel: '5 de Diciembre',
     boxHint: '¿Jugo o juego?',
     theme: 'mint',
-    svgScene: 'spinning-snowflake',
+    svgScene: 'tropical-juice',
     miniGame: {
       type: 'trivia',
       question: '¿Qué suena mejor para una tarde tranquila en diciembre?',
@@ -196,7 +196,7 @@ export const ADVENT_DAYS: AdventDay[] = [
     dateLabel: '6 de Diciembre',
     boxHint: 'Activa la racha',
     theme: 'rose',
-    svgScene: 'blooming-flower',
+    svgScene: 'streak-flame',
     miniGame: {
       type: 'rhythm',
       targetHits: 8,
@@ -229,7 +229,7 @@ export const ADVENT_DAYS: AdventDay[] = [
     dateLabel: '7 de Diciembre',
     boxHint: 'Buenas noches linda',
     theme: 'lavender',
-    svgScene: 'orbiting-hearts',
+    svgScene: 'crescent-cradle',
     miniGame: {
       type: 'lovemeter',
       prompt: 'Toca el corazón pixelado para cargar todo el cariño de nuestras llamadas.',
@@ -258,7 +258,7 @@ export const ADVENT_DAYS: AdventDay[] = [
     dateLabel: '8 de Diciembre',
     boxHint: 'Sushi o hamburguesa',
     theme: 'peach',
-    svgScene: 'bouncing-gift',
+    svgScene: 'sushi-bento',
     miniGame: {
       type: 'order',
       rounds: 3,
@@ -293,7 +293,7 @@ export const ADVENT_DAYS: AdventDay[] = [
     dateLabel: '9 de Diciembre',
     boxHint: 'Libros y estrellas',
     theme: 'mint',
-    svgScene: 'floating-stars',
+    svgScene: 'open-storybook',
     miniGame: {
       type: 'constellation',
       prompt: 'Conecta los 6 puntos para trazar la luna de tus lecturas nocturnas.',
@@ -326,7 +326,7 @@ export const ADVENT_DAYS: AdventDay[] = [
     dateLabel: '10 de Diciembre',
     boxHint: 'Tus dibujos bonitos',
     theme: 'vanilla',
-    svgScene: 'drawing-heart',
+    svgScene: 'artist-easel',
     miniGame: {
       type: 'pixelpaint',
       pattern: 'heart',
@@ -355,7 +355,7 @@ export const ADVENT_DAYS: AdventDay[] = [
     dateLabel: '11 de Diciembre',
     boxHint: 'Spoilers y resúmenes',
     theme: 'rose',
-    svgScene: 'blooming-flower',
+    svgScene: 'retro-tv',
     miniGame: {
       type: 'trivia',
       question: 'Cuando llega el momento de elegir una película o serie nueva, ¿cuál es el mejor truco?',
@@ -390,7 +390,7 @@ export const ADVENT_DAYS: AdventDay[] = [
     dateLabel: '12 de Diciembre',
     boxHint: 'Arepas con queso',
     theme: 'peach',
-    svgScene: 'steaming-mug',
+    svgScene: 'golden-arepa',
     miniGame: {
       type: 'memory',
       prompt: 'Empareja los 4 motivos pastel para desbloquear tu comida favorita.',
@@ -425,7 +425,7 @@ export const ADVENT_DAYS: AdventDay[] = [
     dateLabel: '13 de Diciembre',
     boxHint: 'Stickers y audios',
     theme: 'lavender',
-    svgScene: 'music-notes',
+    svgScene: 'soundwave-envelope',
     miniGame: {
       type: 'unscramble',
       word: 'STICKERS',
@@ -459,7 +459,7 @@ export const ADVENT_DAYS: AdventDay[] = [
     dateLabel: '14 de Diciembre',
     boxHint: 'Meta universitaria',
     theme: 'mint',
-    svgScene: 'orbiting-hearts',
+    svgScene: 'grad-planet',
     miniGame: {
       type: 'pixelpaint',
       pattern: 'flower',
@@ -488,7 +488,7 @@ export const ADVENT_DAYS: AdventDay[] = [
     dateLabel: '15 de Diciembre',
     boxHint: 'Nuestro día quince',
     theme: 'vanilla',
-    svgScene: 'spinning-snowflake',
+    svgScene: 'crystal-prism',
     miniGame: {
       type: 'scratch',
       prompt: 'Raspa este sello especial del día quince para revelar tu mensaje.',
@@ -549,7 +549,7 @@ export const ADVENT_DAYS: AdventDay[] = [
     dateLabel: '17 de Diciembre',
     boxHint: 'Playa y piscina',
     theme: 'peach',
-    svgScene: 'drawing-heart',
+    svgScene: 'beach-sunwave',
     miniGame: {
       type: 'pop',
       targetPops: 10,
@@ -583,7 +583,7 @@ export const ADVENT_DAYS: AdventDay[] = [
     dateLabel: '18 de Diciembre',
     boxHint: '¿Gato o perro?',
     theme: 'lavender',
-    svgScene: 'floating-stars',
+    svgScene: 'pet-duo',
     miniGame: {
       type: 'peekaboo',
       targetPets: 8,
@@ -612,7 +612,7 @@ export const ADVENT_DAYS: AdventDay[] = [
     dateLabel: '19 de Diciembre',
     boxHint: 'Dos mundos gamer',
     theme: 'mint',
-    svgScene: 'bouncing-gift',
+    svgScene: 'arcade-cube',
     miniGame: {
       type: 'claw',
       targetPrizes: 3,
@@ -641,7 +641,7 @@ export const ADVENT_DAYS: AdventDay[] = [
     dateLabel: '20 de Diciembre',
     boxHint: 'Un día a tu medida',
     theme: 'vanilla',
-    svgScene: 'steaming-mug',
+    svgScene: 'bouncing-gift',
     miniGame: {
       type: 'unscramble',
       word: 'HELADOS',
@@ -675,7 +675,7 @@ export const ADVENT_DAYS: AdventDay[] = [
     dateLabel: '21 de Diciembre',
     boxHint: 'Comunes y opuestos',
     theme: 'rose',
-    svgScene: 'music-notes',
+    svgScene: 'orbiting-hearts',
     miniGame: {
       type: 'melody',
       rounds: 3,
@@ -708,7 +708,7 @@ export const ADVENT_DAYS: AdventDay[] = [
     dateLabel: '22 de Diciembre',
     boxHint: 'Mi foto favorita',
     theme: 'peach',
-    svgScene: 'orbiting-hearts',
+    svgScene: 'polaroid-camera',
     miniGame: {
       type: 'slidepuzzle',
       prompt: 'Ordena las fichas pastel del 1 al 8 para armar el recuerdo del día veintidós.',
@@ -736,7 +736,7 @@ export const ADVENT_DAYS: AdventDay[] = [
     dateLabel: '23 de Diciembre',
     boxHint: 'Víspera contigo',
     theme: 'lavender',
-    svgScene: 'spinning-snowflake',
+    svgScene: 'snow-globe',
     miniGame: {
       type: 'catch',
       prompt: 'Atrapa 8 corazones pixelados en la víspera del gran cierre de mañana.',
@@ -766,7 +766,7 @@ export const ADVENT_DAYS: AdventDay[] = [
     dateLabel: '24 de Diciembre',
     boxHint: 'El gran final',
     theme: 'rose',
-    svgScene: 'drawing-heart',
+    svgScene: 'christmas-carousel',
     miniGame: {
       type: 'finale',
       prompt: 'Enciende las cuatro reliquias de nuestra historia para revelar tu insignia final y el recuerdo descargable.',

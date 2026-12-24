@@ -9,10 +9,11 @@ import {
   InteractivePixelProp,
   type LetterObjectProp,
 } from '../../games/pixelSprites';
-import { playSoftTap } from '../../utils/cozyAudio';
+import { playMusicBoxNote } from '../../utils/cozyAudio';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
-import type { AdventDay, SvgSceneType } from '../../types/advent';
+import type { AdventDay } from '../../types/advent';
 import { LetterPhotoCard } from './LetterPhotoCard';
+import { LetterScene3D } from './LetterScene3D';
 import { RomanticCoupon } from './RomanticCoupon';
 
 interface LetterPaperProps {
@@ -22,245 +23,6 @@ interface LetterPaperProps {
   onReplayMiniGame: () => void;
   onViewEnvelope: () => void;
   onClose: () => void;
-}
-
-function SceneIllustration({
-  sceneType,
-  accentColor,
-  fillPastel,
-  svgRef,
-}: {
-  sceneType: SvgSceneType;
-  accentColor: string;
-  fillPastel: string;
-  svgRef: React.RefObject<SVGSVGElement>;
-}) {
-  switch (sceneType) {
-    case 'drawing-heart':
-      return (
-        <svg ref={svgRef} viewBox="0 0 120 96" className="w-28 h-24 mx-auto" aria-hidden="true">
-          <path
-            className="svg-draw-path svg-pulse-item"
-            d="M60 80C60 80 22 55 22 33C22 21.5 31 13 42.5 13C49.5 13 55.6 16.4 60 22.5C64.4 16.4 70.5 13 77.5 13C89 13 98 21.5 98 33C98 55 60 80 60 80Z"
-            fill={fillPastel}
-            fillOpacity="0.65"
-            stroke={accentColor}
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            className="svg-draw-path"
-            d="M60 68C60 68 33 50.5 33 34.5C33 27.5 38.6 22 45.5 22C50.6 22 55.8 25.2 60 30.8C64.2 25.2 69.4 22 74.5 22C81.4 22 87 27.5 87 34.5C87 50.5 60 68 60 68Z"
-            fill="none"
-            stroke="#3B2E38"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-        </svg>
-      );
-    case 'steaming-mug':
-      return (
-        <svg ref={svgRef} viewBox="0 0 120 96" className="w-28 h-24 mx-auto" aria-hidden="true">
-          <path
-            className="svg-float-item"
-            d="M42 26C39 21 44 16 41 11"
-            fill="none"
-            stroke={accentColor}
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-          <path
-            className="svg-float-item"
-            d="M58 24C55 18 61 13 57 8"
-            fill="none"
-            stroke={accentColor}
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-          <path
-            className="svg-float-item"
-            d="M74 26C71 21 76 16 73 11"
-            fill="none"
-            stroke={accentColor}
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-          <path
-            className="svg-draw-path"
-            d="M32 36H82V61C82 72 73 80 62 80H52C41 80 32 72 32 61V36Z"
-            fill={fillPastel}
-            stroke="#3B2E38"
-            strokeWidth="2.2"
-            strokeLinejoin="round"
-          />
-          <path
-            className="svg-draw-path"
-            d="M82 43H89C94 43 98 47 98 52C98 57 94 61 89 61H82"
-            fill="none"
-            stroke="#3B2E38"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-          <line
-            className="svg-draw-path"
-            x1="26"
-            y1="82"
-            x2="88"
-            y2="82"
-            stroke={accentColor}
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-        </svg>
-      );
-    case 'floating-stars':
-      return (
-        <svg ref={svgRef} viewBox="0 0 120 96" className="w-28 h-24 mx-auto" aria-hidden="true">
-          <path
-            className="svg-draw-path svg-float-item"
-            d="M60 14L65.5 31L83 33.2L69.8 44.8L73.5 62L60 53L46.5 62L50.2 44.8L37 33.2L54.5 31L60 14Z"
-            fill={fillPastel}
-            stroke={accentColor}
-            strokeWidth="2.2"
-            strokeLinejoin="round"
-          />
-          <path
-            className="svg-draw-path svg-float-item"
-            d="M27 48L29.8 55.2L37 58L29.8 60.8L27 68L24.2 60.8L17 58L24.2 55.2L27 48Z"
-            fill="#FDF2C8"
-            stroke="#3B2E38"
-            strokeWidth="1.6"
-            strokeLinejoin="round"
-          />
-          <path
-            className="svg-draw-path svg-float-item"
-            d="M93 48L95.8 55.2L103 58L95.8 60.8L93 68L90.2 60.8L83 58L90.2 55.2L93 48Z"
-            fill="#E5DCFA"
-            stroke="#3B2E38"
-            strokeWidth="1.6"
-            strokeLinejoin="round"
-          />
-        </svg>
-      );
-    case 'bouncing-gift':
-      return (
-        <svg ref={svgRef} viewBox="0 0 120 96" className="w-28 h-24 mx-auto" aria-hidden="true">
-          <g className="svg-pulse-item" style={{ transformOrigin: '60px 58px' }}>
-            <rect
-              className="svg-draw-path"
-              x="30"
-              y="38"
-              width="60"
-              height="42"
-              rx="8"
-              fill={fillPastel}
-              stroke="#3B2E38"
-              strokeWidth="2.2"
-            />
-            <rect
-              className="svg-draw-path"
-              x="25"
-              y="30"
-              width="70"
-              height="13"
-              rx="5"
-              fill="#FFFFFF"
-              stroke="#3B2E38"
-              strokeWidth="2.2"
-            />
-            <line
-              className="svg-draw-path"
-              x1="60"
-              y1="30"
-              x2="60"
-              y2="80"
-              stroke={accentColor}
-              strokeWidth="3"
-            />
-            <path
-              className="svg-draw-path"
-              d="M60 30C52 17 38 19 41 28C43 31 53 30 60 30ZM60 30C68 17 82 19 79 28C77 31 67 30 60 30Z"
-              fill={fillPastel}
-              stroke={accentColor}
-              strokeWidth="2"
-              strokeLinejoin="round"
-            />
-          </g>
-        </svg>
-      );
-    case 'spinning-snowflake':
-      return (
-        <svg ref={svgRef} viewBox="0 0 120 96" className="w-28 h-24 mx-auto" aria-hidden="true">
-          <g className="svg-spin-item" style={{ transformOrigin: '60px 48px' }}>
-            <line className="svg-draw-path" x1="60" y1="14" x2="60" y2="82" stroke={accentColor} strokeWidth="2.4" strokeLinecap="round" />
-            <line className="svg-draw-path" x1="26" y1="48" x2="94" y2="48" stroke={accentColor} strokeWidth="2.4" strokeLinecap="round" />
-            <line className="svg-draw-path" x1="36" y1="24" x2="84" y2="72" stroke="#3B2E38" strokeWidth="1.8" strokeLinecap="round" />
-            <line className="svg-draw-path" x1="84" y1="24" x2="36" y2="72" stroke="#3B2E38" strokeWidth="1.8" strokeLinecap="round" />
-            <circle className="svg-draw-path" cx="60" cy="48" r="8" fill={fillPastel} stroke={accentColor} strokeWidth="2" />
-          </g>
-        </svg>
-      );
-    case 'orbiting-hearts':
-      return (
-        <svg ref={svgRef} viewBox="0 0 120 96" className="w-28 h-24 mx-auto" aria-hidden="true">
-          <circle
-            className="svg-draw-path"
-            cx="60"
-            cy="48"
-            r="28"
-            fill="none"
-            stroke="rgba(110, 91, 104, 0.25)"
-            strokeDasharray="4 5"
-            strokeWidth="1.6"
-          />
-          <circle cx="60" cy="48" r="10" fill={fillPastel} stroke={accentColor} strokeWidth="2" />
-          <g className="svg-spin-item" style={{ transformOrigin: '60px 48px' }}>
-            <path
-              d="M60 25C60 25 53 20.5 53 16.5C53 14.5 54.6 13 56.5 13C57.8 13 59 13.7 60 14.8C61 13.7 62.2 13 63.5 13C65.4 13 67 14.5 67 16.5C67 20.5 60 25 60 25Z"
-              fill={accentColor}
-            />
-            <path
-              d="M60 85C60 85 53 80.5 53 76.5C53 74.5 54.6 73 56.5 73C57.8 73 59 73.7 60 74.8C61 73.7 62.2 73 63.5 73C65.4 73 67 74.5 67 76.5C67 80.5 60 85 60 85Z"
-              fill="#3B2E38"
-            />
-          </g>
-        </svg>
-      );
-    case 'blooming-flower':
-      return (
-        <svg ref={svgRef} viewBox="0 0 120 96" className="w-28 h-24 mx-auto" aria-hidden="true">
-          <circle className="svg-float-item" cx="60" cy="24" r="12" fill="#F9D8E6" stroke={accentColor} strokeWidth="1.8" />
-          <circle className="svg-float-item" cx="82" cy="40" r="12" fill="#E5DCFA" stroke={accentColor} strokeWidth="1.8" />
-          <circle className="svg-float-item" cx="74" cy="65" r="12" fill="#FDE2CF" stroke={accentColor} strokeWidth="1.8" />
-          <circle className="svg-float-item" cx="46" cy="65" r="12" fill="#D7F2E8" stroke={accentColor} strokeWidth="1.8" />
-          <circle className="svg-float-item" cx="38" cy="40" r="12" fill="#FDF2C8" stroke={accentColor} strokeWidth="1.8" />
-          <circle className="svg-draw-path" cx="60" cy="48" r="10" fill="#FFFFFF" stroke="#3B2E38" strokeWidth="2" />
-        </svg>
-      );
-    case 'music-notes':
-      return (
-        <svg ref={svgRef} viewBox="0 0 120 96" className="w-28 h-24 mx-auto" aria-hidden="true">
-          <path
-            className="svg-draw-path"
-            d="M20 68C42 58 78 76 100 62"
-            fill="none"
-            stroke="rgba(110, 91, 104, 0.35)"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-          />
-          <g className="svg-float-item">
-            <path className="svg-draw-path" d="M44 56V26L68 21V51" fill="none" stroke="#3B2E38" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-            <ellipse cx="38.5" cy="57" rx="6.5" ry="5" fill={fillPastel} stroke={accentColor} strokeWidth="2" />
-            <ellipse cx="62.5" cy="52" rx="6.5" ry="5" fill={fillPastel} stroke={accentColor} strokeWidth="2" />
-          </g>
-          <g className="svg-float-item">
-            <path className="svg-draw-path" d="M84 48V24L96 27" fill="none" stroke={accentColor} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-            <ellipse cx="79" cy="49" rx="5.5" ry="4.2" fill="#FDF2C8" stroke="#3B2E38" strokeWidth="1.8" />
-          </g>
-        </svg>
-      );
-  }
 }
 
 export const LetterPaper: React.FC<LetterPaperProps> = ({
@@ -274,7 +36,7 @@ export const LetterPaper: React.FC<LetterPaperProps> = ({
   const reducedMotion = useReducedMotion();
   const palette = THEME_PALETTE[day.theme];
   const paperRef = useRef<HTMLDivElement | null>(null);
-  const svgRef = useRef<SVGSVGElement | null>(null);
+  const sceneContainerRef = useRef<HTMLDivElement | null>(null);
   const vinylRef = useRef<SVGSVGElement | null>(null);
   const eqBarRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const quoteRef = useRef<HTMLQuoteElement | null>(null);
@@ -315,7 +77,7 @@ export const LetterPaper: React.FC<LetterPaperProps> = ({
       });
     }
 
-    const cleanupScene = animateSvgScene(day.svgScene, svgRef.current, reducedMotion);
+    const cleanupScene = animateSvgScene(day.svgScene, sceneContainerRef.current, reducedMotion);
 
     const runningLoops: anime.AnimeInstance[] = [];
     if (day.letter.song && !reducedMotion) {
@@ -365,11 +127,12 @@ export const LetterPaper: React.FC<LetterPaperProps> = ({
   }, [day.day, day.svgScene, day.letter.song, reducedMotion]);
 
   const handleIllustrationTap = (e: React.MouseEvent<HTMLButtonElement>) => {
-    playSoftTap();
-    animateSceneReplayBounce(svgRef.current, reducedMotion);
+    playMusicBoxNote(day.day % 8);
+    const body3d = sceneContainerRef.current?.querySelector('.scene-3d-body') ?? sceneContainerRef.current;
+    animateSceneReplayBounce(body3d, reducedMotion);
     triggerParticleBurst({
       originEl: e.currentTarget,
-      count: 10,
+      count: 14,
       reducedMotion,
     });
   };
@@ -403,8 +166,8 @@ export const LetterPaper: React.FC<LetterPaperProps> = ({
       ref={paperRef}
       className="paper-texture relative rounded-[22px] sm:rounded-[24px] border border-[var(--border-subtle)] p-4 sm:p-8 shadow-soft space-y-5 sm:space-y-6"
     >
-      {/* Cabecera editorial + ilustración SVG interactiva */}
-      <div className="letter-stagger-block text-center space-y-3">
+      {/* Cabecera editorial + figura 3D interactiva */}
+      <div className="letter-stagger-block text-center space-y-2.5">
         <div className="flex items-center justify-center gap-2">
           <span
             style={{ backgroundColor: palette.badgeBg, color: palette.badgeText }}
@@ -417,15 +180,15 @@ export const LetterPaper: React.FC<LetterPaperProps> = ({
         <button
           type="button"
           onClick={handleIllustrationTap}
-          className="inline-flex items-center justify-center rounded-[20px] p-1.5 hover:bg-white/60 transition-colors cursor-pointer"
-          aria-label="Tocar ilustración para animar"
+          className="inline-flex items-center justify-center rounded-[22px] px-3 py-1 hover:bg-white/60 transition-colors cursor-pointer"
+          aria-label="Tocar figura 3D para girar y celebrar"
           title="Tócame"
         >
-          <SceneIllustration
+          <LetterScene3D
             sceneType={day.svgScene}
             accentColor={palette.sealAccent}
             fillPastel={palette.bg}
-            svgRef={svgRef}
+            containerRef={sceneContainerRef}
           />
         </button>
 

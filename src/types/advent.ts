@@ -8,7 +8,27 @@ export type SvgSceneType =
   | 'spinning-snowflake'
   | 'orbiting-hearts'
   | 'blooming-flower'
-  | 'music-notes';
+  | 'music-notes'
+  | 'icecream-swirl'
+  | 'vinyl-turntable'
+  | 'cinema-clapper'
+  | 'tropical-juice'
+  | 'streak-flame'
+  | 'crescent-cradle'
+  | 'sushi-bento'
+  | 'open-storybook'
+  | 'artist-easel'
+  | 'retro-tv'
+  | 'golden-arepa'
+  | 'soundwave-envelope'
+  | 'grad-planet'
+  | 'crystal-prism'
+  | 'beach-sunwave'
+  | 'pet-duo'
+  | 'arcade-cube'
+  | 'polaroid-camera'
+  | 'snow-globe'
+  | 'christmas-carousel';
 
 export type MiniGameConfig =
   | { type: 'scratch'; hiddenPhrase: string; prompt: string }
