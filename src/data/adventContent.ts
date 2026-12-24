@@ -16,7 +16,7 @@ export const CALENDAR_CONFIG: CalendarConfig = {
   year: 2026,
   month: 11, // 0 = Enero ... 11 = Diciembre
   welcomeSubtitle:
-    'Veinticuatro sobres con pequeños juegos y cartas inspiradas en lo que compartimos, en nuestras diferencias más bonitas y en cada risa nuestra.',
+    'Veinticuatro sobres con jueguitos y cartas hechas pensando en nosotros, en nuestras risas y en todo lo que compartimos.',
 };
 
 // EDITA AQUÍ: Contenido completo de los 24 días (del 1 al 24 de diciembre).
@@ -36,10 +36,10 @@ export const ADVENT_DAYS: AdventDay[] = [
       greeting: 'Para Mi Niña Hermosa,',
       title: 'Veinticuatro sobres hechos con nuestra historia',
       paragraphs: [
-        'Quise empezar diciembre armando algo distinto para ti: veinticuatro sobres donde no caben las cosas genéricas, sino pedacitos reales de lo que somos, de lo que nos hace reír hasta tarde y hasta de esas manías distintas que nos hacen complemento.',
-        'Cada día tendrás un pequeño juego antes de abrir la carta. Tómalo con calma, toca los muñequitos de cada sobre y recuerda que incluso en los días más ocupados sigues siendo mi lugar favorito.',
+        'Quise empezar diciembre haciéndote algo distinto y bien nuestro. Son veinticuatro sobres con cositas reales de nosotros, de lo que nos hace reír hasta tarde y de todos esos detalles tuyos que me encantan.',
+        'Cada día vas a tener un jueguito antes de abrir la carta. Ábrelo con calma cuando tengas un ratico, y acuérdate que incluso en los días más ocupados siempre estás en mi mente.',
       ],
-      highlightQuote: 'Me encanta cada detalle que me das: tu sonrisa, tu mirada, tu voz y tu forma tan tuya de querer.',
+      highlightQuote: 'Me encanta todo de ti: tu sonrisa, tu mirada, tu voz y tu forma tan linda de querer.',
       postscript: 'P.D. Hoy toca empezar diciembre con abrazo largo y cero prisas.',
       signature: 'Te amo muchísimo,',
       photos: [
@@ -66,8 +66,8 @@ export const ADVENT_DAYS: AdventDay[] = [
       greeting: 'Hola, mi niña linda,',
       title: 'Cero café, puro helado o chocolate dulce',
       paragraphs: [
-        'Aclaremos algo desde el segundo día: aquí no vas a encontrar ni una sola invitación a tomar café, porque sabes que no me gusta para nada. Lo nuestro es mil veces mejor: salir por unos buenos helados, pedir una torta fría bien dulce o tomarnos algo de chocolate calientito.',
-        'Ya sea pasando por Mikonos, dando una vuelta por el Sambil o simplemente sentándonos a conversar de cualquier locura con algo rico en la mano, cualquier excusa dulce contigo se vuelve planazo.',
+        'Vamos a dejar algo claro desde el segundo día. Aquí no vas a ver ni una sola invitación a tomar café, porque tú sabes que no me gusta para nada. Lo nuestro es mil veces mejor, como salir por unos buenos helados, pedir una torta fría bien dulce o tomarnos un chocolate calientito.',
+        'Sea pasando por Mikonos, dando una vuelta por el Sambil o simplemente sentándonos a hablar de cualquier locura con algo rico en la mano, cualquier plan dulce contigo me encanta.',
       ],
       postscript: 'P.D. Cuando digamos "vamos por algo rico", ya sabes que el helado gana siempre.',
       signature: 'Tu cómplice de antojos,',
@@ -102,9 +102,9 @@ export const ADVENT_DAYS: AdventDay[] = [
       title: 'Aunque vengamos de playlists distintas, me encanta escucharte',
       paragraphs: [
         'Puede que BTS sea mucho más tu mundo que el mío, pero me da demasiada ternura verte emocionada a las siete por un live, contándome de Jin, Jimin, Jungkook, Taehyung, RM, Yoongi y J-Hope o preguntándome si ya escuché el estreno del álbum.',
-        'Lo bonito de nosotros es justo eso: no tenemos que tener exactamente los mismos gustos musicales para que a mí me encante verte brillar cada vez que me compartes una canción tuya.',
+        'No tenemos que escuchar exactamente la misma música para que a mí me haga feliz verte así de emocionada cada vez que me mandas una canción tuya.',
       ],
-      highlightQuote: 'Me basta escuchar tu emoción contándome de un video nuevo para que esa canción también me caiga bien.',
+      highlightQuote: 'Con solo ver lo emocionada que te pones contándome de un video nuevo, ya esa canción también me cae bien.',
       signature: 'Escuchándote siempre,',
       photos: [
         {
@@ -136,8 +136,8 @@ export const ADVENT_DAYS: AdventDay[] = [
       greeting: 'Para mi compañera de butaca,',
       title: 'De Mario y Marvel hasta maratón de Spider-Man',
       paragraphs: [
-        'Pocas cosas me gustan tanto como cuadrar una salida al cine contigo: revisar funciones en Cines Unidos, hacer cuentas para ir a ver Mario o Marvel y armarte la guía de películas de Spider-Man (Homecoming y Far From Home) para que llegues entendiendo toda la historia.',
-        'Da igual si la película es nueva o si terminamos repasando escenas en casa; lo mejor de la función siempre es sentarme a tu lado y comentar todo al salir.',
+        'Me encanta cuadrar salidas al cine contigo, desde revisar las funciones en Cines Unidos hasta hacer cuentas para ir a ver Mario o Marvel, o armarte la guía de las pelis de Spider-Man (Homecoming y Far From Home) para que llegues entendiendo toda la historia.',
+        'No importa si la película es nueva o si terminamos repasando escenas en casa. Lo mejor de la función siempre es sentarme a tu lado y comentar todo cuando salimos.',
       ],
       postscript: 'P.D. Así juntos somos Spider-Man.',
       signature: 'Reservando dos entradas,',
@@ -177,10 +177,10 @@ export const ADVENT_DAYS: AdventDay[] = [
       greeting: 'Riéndome todavía de esa noche,',
       title: 'Mi "jugo" favorito y mis juegos favoritos',
       paragraphs: [
-        'Todavía me da risa acordarme de cuando se me escapó escribirte "jugo" en vez de "juego" y tú toda seria trataste de adivinar The Last of Us mientras yo hablaba de Uncharted 3 y 4... o de un buen jugo de cambur, mango o fresa.',
-        'Entre tus partidas, mis juegos de aventura y los errores del teclado que terminan en carcajadas, nunca nos faltan anécdotas tontas para recordar.',
+        'Todavía me da risa acordarme de la noche que se me escapó escribirte "jugo" en vez de "juego" y tú toda seria trataste de adivinar The Last of Us mientras yo hablaba de Uncharted 3 y 4... o bueno, de un buen jugo de cambur, mango o fresa.',
+        'Entre tus partidas, mis juegos de aventura y los errores escribiendo rápido que terminan en carcajadas, nunca nos faltan anécdotas tontas para reírnos.',
       ],
-      highlightQuote: 'Hasta nuestros errores escribiendo rápido se convierten en chistes internos que solo nosotros entendemos.',
+      highlightQuote: 'Hasta cuando me equivoco escribiendo rápido terminamos sacando un chiste nuevo.',
       signature: 'El del jugo de cambur,',
       photos: [
         {
@@ -206,8 +206,8 @@ export const ADVENT_DAYS: AdventDay[] = [
       greeting: 'Amor, no se te olvide,',
       title: 'Nuestros TikToks, la racha y "esta va para nuestra boda"',
       paragraphs: [
-        'No importa si se fue la luz, si el internet está lento o si ya estamos cayéndonos de sueño: siempre aparece el mensaje sagrado de "amor, la racha" para no dejar morir nuestra cadenita diaria.',
-        'Pero mi parte favorita de todas esas horas mandándonos videos es cuando aparece una canción linda y me escribes sin dudar: "esta canción va para nuestra boda".',
+        'No importa si se fue la luz, si el internet está lento o si ya estamos cayéndonos de sueño, siempre aparece el mensaje sagrado de "amor, la racha" para no dejar morir nuestra cadenita diaria.',
+        'Pero mi parte favorita de pasar horas mandándonos videos es cuando sale una canción linda y me escribes sin dudarlo "esta canción va para nuestra boda".',
       ],
       signature: 'Cuidando nuestra racha,',
       photos: [
@@ -239,8 +239,8 @@ export const ADVENT_DAYS: AdventDay[] = [
       greeting: 'Para mi niña linda,',
       title: 'Los "ya llegué" y las llamadas antes de dormir',
       paragraphs: [
-        'Si alguien viera nuestro historial de mensajes pensaría que nuestros emojis favoritos son la luna de buenas noches y los avisos de "ya llegué bien a la casa". Y es que cuidarnos así, incluso a distancia durante el día, es nuestra forma diaria de decirnos te amo.',
-        'Ya sea en una llamada larga o en una videollamada rápida para vernos la cara antes de cerrar los ojos, hablar contigo es lo que cierra bien cualquier día pesado.',
+        'Si alguien viera nuestro chat pensaría que lo que más mandamos es la luna de buenas noches y los mensajes de "ya llegué bien a la casa". Cuidarnos así durante el día es una de las cosas más lindas que tenemos.',
+        'Sea una llamada larga o una videollamada rápida para vernos un ratico antes de dormir, hablar contigo siempre me arregla cualquier día pesado.',
       ],
       postscript: 'P.D. Descansa bonito siempre, amor mío.',
       signature: 'Cuidándote de cerca,',
@@ -268,10 +268,10 @@ export const ADVENT_DAYS: AdventDay[] = [
       greeting: 'Para cuando tengamos hambre,',
       title: 'Nuestro menú oficial de salidas',
       paragraphs: [
-        'Cuando nos toca elegir qué comer afuera, hay dos opciones que nunca fallan en nuestra historia: unos buenos roles de sushi o ir por hamburguesas después de caminar por el centro comercial.',
-        'No hace falta el restaurante más caro del mundo; contigo hasta sentarnos a comer tranquilos y hablar de cómo nos fue en la semana sabe mejor.',
+        'Cuando toca decidir qué comer afuera, hay dos opciones que nunca fallan con nosotros, unos buenos roles de sushi o ir por hamburguesas después de caminar por el centro comercial.',
+        'No hace falta el restaurante más caro del mundo. Contigo hasta sentarnos a comer tranquilos y hablar de cómo nos fue en la semana sabe mejor.',
       ],
-      highlightQuote: 'Cualquier salida sencilla contigo se vuelve mi plan favorito de la semana.',
+      highlightQuote: 'Cualquier salida sencilla contigo termina siendo mi plan favorito de la semana.',
       signature: 'Con hambre de salir contigo,',
       photos: [
         {
@@ -303,8 +303,8 @@ export const ADVENT_DAYS: AdventDay[] = [
       greeting: 'Para mi lectora nocturna,',
       title: 'Tus libros, tus colores pastel y tus estrellas',
       paragraphs: [
-        'Aunque a veces algún libro te saque de quicio o te tenga leyendo hasta tarde, me encanta esa curiosidad tuya por meterte de lleno en historias nuevas y encontrar detalles mágicos, como esas pegatinas de estrellas y luna que brillan en la oscuridad.',
-        'También guardo presente tu gusto por el azul pastel y el morado suave: colores tranquilos, bonitos y llenos de calma, exactamente como te sientes para mí.',
+        'Aunque a veces algún libro te saque de quicio o te tenga leyendo hasta tarde, me encanta cómo te metes de lleno en cada historia y los detallitos que te gustan, como esas pegatinas de estrellas y luna que brillan en la oscuridad.',
+        'También me acuerdo siempre de lo mucho que te gustan el azul pastel y el morado suave, colores tranquilos y bonitos que combinan demasiado contigo.',
       ],
       signature: 'Admirando tu mundo,',
       photos: [
@@ -314,11 +314,6 @@ export const ADVENT_DAYS: AdventDay[] = [
           caption: 'Como las estrellas que iluminan cada historia tuya.',
         },
       ],
-      song: {
-        title: 'Dionysus',
-        artist: 'BTS',
-        note: 'Con toda la energía de esas canciones que tanto disfrutas.',
-      },
     },
   },
   {
@@ -336,8 +331,8 @@ export const ADVENT_DAYS: AdventDay[] = [
       greeting: 'Para la artista de la relación,',
       title: 'Nunca vuelvas a dudar de cómo dibujas',
       paragraphs: [
-        'Cada vez que me muestras un dibujo tuyo y te pones exigente diciendo que no te quedó perfecto, me dan ganas de recordarte lo mucho que admiro tus trazos y tu paciencia para lograr cada detalle.',
-        'A mí también me encanta dibujar y hacer cosas creativas contigo, pero verte orgullosa de lo que creas con tus propias manos siempre va a ser de mis vistas favoritas.',
+        'Cada vez que me muestras un dibujo tuyo y te pones exigente diciendo que no te quedó perfecto, me dan ganas de recordarte lo mucho que me gustan tus trazos y la paciencia que le pones a cada detalle.',
+        'A mí también me encanta dibujar y hacer cosas creativas contigo, y verte orgullosa de lo que haces con tus propias manos siempre me hace sonreír.',
       ],
       postscript: 'P.D. Tus dibujos te quedan hermosos, y punto.',
       signature: 'Tu fan número uno,',
@@ -371,10 +366,10 @@ export const ADVENT_DAYS: AdventDay[] = [
       greeting: 'Entre risas y cero spoilers,',
       title: 'Lo divertido de ser distintos viendo series',
       paragraphs: [
-        'Siempre me da gracia ese contraste nuestro: tú disfrutando ver resúmenes de películas en YouTube y contando sin miedo el final para decidir si la ves, mientras yo trato de esquivar cualquier spoiler para llegar en blanco.',
-        'Pero al final siempre negociamos: tú me cuentas lo que te gustó con emoción y yo termino viendo tu serie o película solo para poder comentarla contigo.',
+        'Siempre me da risa esa diferencia nuestra. Tú disfrutas ver resúmenes de películas en YouTube y me cuentas el final sin miedo para decidir si la ves, mientras yo trato de esquivar cualquier spoiler para llegar en blanco.',
+        'Al final siempre terminamos negociando, tú me cuentas lo que te gustó toda emocionada y yo termino viendo tu serie o película solo para poder comentarla contigo.',
       ],
-      highlightQuote: 'Hasta en nuestras manías opuestas terminamos encontrando la forma de compartir el mismo sillón.',
+      highlightQuote: 'Aunque veamos las pelis al revés, siempre encontramos la forma de compartir el mismo sillón.',
       signature: 'Prometiendo ver tu próxima serie,',
       photos: [
         {
@@ -400,8 +395,8 @@ export const ADVENT_DAYS: AdventDay[] = [
       greeting: 'Para la fan número uno de las arepas (guiño, guiño),',
       title: 'La famosa arepa con mantequilla, queso y jugo bien frío',
       paragraphs: [
-        'Según los archivos oficiales y súper confiables de nuestra historia, todos sabemos "sin dudarlo" cuál es tu comida favorita: unas buenas arepas calientitas con bastante mantequilla y queso... porque obvio es tu obsesión número uno y jamás dirías lo contrario.',
-        'Eso sí, lo del café no es chiste: aquí el café sigue vetado de por vida. Mejor un jugo natural bien frío o algo dulce, aunque sea para reírnos un rato de este "antojo" tan legendario que nos inventamos.',
+        'Según los archivos oficiales y súper confiables de nuestra historia, todos sabemos "sin dudarlo" cuál es tu comida favorita, unas buenas arepas calientitas con bastante mantequilla y queso... porque obvio es tu obsesión número uno y jamás dirías lo contrario.',
+        'Eso sí, lo del café no es chiste, aquí el café sigue vetado de por vida. Mejor un jugo natural bien frío o algo dulce, aunque sea para reírnos un rato de este "antojo" tan legendario que nos inventamos.',
       ],
       postscript: 'P.D. Prometo fingir sorpresa cuando me digas que era broma (y conseguir algo que sí te encante).',
       signature: 'Con el budare en modo chiste,',
@@ -435,8 +430,8 @@ export const ADVENT_DAYS: AdventDay[] = [
       greeting: 'Conversando sin parar,',
       title: 'Nuestros audios largos y mil stickers por día',
       paragraphs: [
-        'Si algo define nuestro chat es que nunca nos quedamos sin tema: podemos pasar de mandarnos cinco stickers seguidos por una tontería a grabarnos audios larguísimos contándonos cada detalle del día como si fuera nuestro propio podcast.',
-        'Me encanta escuchar tus audios cuando voy por ahí o al terminar el día; tu voz siempre tiene el poder de alegrarme al instante.',
+        'Si algo describe nuestro chat es que nunca nos quedamos sin tema. Podemos pasar de mandarnos cinco stickers seguidos por una tontería a grabarnos audios larguísimos contándonos todo el día como si fuera nuestro propio podcast.',
+        'Me encanta escuchar tus audios cuando voy por ahí o al terminar el día. Escuchar tu voz siempre me alegra de una vez.',
       ],
       postscript: 'P.D. Nunca acortes tus audios, a mí me encantan así de largos.',
       signature: 'Mandando otro sticker,',
@@ -447,11 +442,6 @@ export const ADVENT_DAYS: AdventDay[] = [
           caption: 'Conversaciones interminables guardadas en una imagen.',
         },
       ],
-      song: {
-        title: 'Sunflower',
-        artist: 'Post Malone & Swae Lee',
-        note: 'Para darle banda sonora a nuestra vibra de Spider-Man y tardes alegres.',
-      },
     },
   },
   {
@@ -469,10 +459,10 @@ export const ADVENT_DAYS: AdventDay[] = [
       greeting: 'Orgulloso de ti,',
       title: 'De los informes y exposiciones hasta la universidad',
       paragraphs: [
-        'He estado a tu lado viendo cada examen de química, física y matemáticas, las láminas, las leyes de Mendel, los informes de laboratorio, los proyectos y hasta el salto gigante hacia tu etapa en la universidad.',
-        'Me llena de orgullo ver cuánto te esfuerzas, cómo resuelves hasta las materias más pesadas y cómo igual sacas tiempo para contarme si hubo karaoke en la universidad o una buena anécdota del día.',
+        'He estado ahí contigo viendo cada examen de química, física y matemáticas, las láminas, las leyes de Mendel, los informes de laboratorio, los proyectos y ahora tu etapa en la universidad.',
+        'Me da muchísimo orgullo ver todo lo que te esfuerzas, cómo resuelves hasta las materias más pesadas y cómo igual sacas tiempo para contarme si hubo karaoke en la universidad o alguna anécdota buena del día.',
       ],
-      highlightQuote: 'Verte crecer y conquistar tus metas académicas es uno de los regalos más bonitos que tengo.',
+      highlightQuote: 'Verte crecer y lograr todo lo que te propones me hace sentir demasiado orgulloso de ti.',
       signature: 'Tu compañero de estudio,',
       photos: [
         {
@@ -498,8 +488,8 @@ export const ADVENT_DAYS: AdventDay[] = [
       greeting: 'Feliz día quince, mi amor,',
       title: 'Tres años eligiéndonos',
       paragraphs: [
-        'Cada día 15 tiene un peso distinto en nuestro calendario. Mirar atrás y contar todos los meses que llevamos juntos —con tres años sumando historias, paciencia y cariño— me hace sonreír muchísimo.',
-        'Gracias por aguantarme tanto, por crecer conmigo y por hacer que cada cumplemes siga sintiéndose tan especial como los primeros.',
+        'Cada día 15 es especial para nosotros. Mirar atrás y pensar que ya son tres años juntos, sumando historias, paciencia y cariño, me hace sonreír muchísimo.',
+        'Gracias por aguantarme tanto, por crecer conmigo y por hacer que cada cumplemes se siga sintiendo tan bonito como los primeros.',
       ],
       signature: 'Por muchísimos quinces más,',
       photos: [
@@ -526,8 +516,8 @@ export const ADVENT_DAYS: AdventDay[] = [
       greeting: 'Para la dueña de mis flores,',
       title: 'Flores bonitas y Spotify en aleatorio',
       paragraphs: [
-        'Me acuerdo perfecto de lo feliz que te pones cuando te regalo flores (y lo hermosa que te ves cuando me mandas foto con ellas o con tu outfit de pantalón de flores). Tienen algo que siempre combina contigo.',
-        'Y también me río cuando me preguntas qué hago escuchando tal artista y te tengo que confesar que es Spotify en aleatorio... aunque casi siempre prefiero escuchar lo que tú me recomiendas.',
+        'Me acuerdo perfecto de lo feliz que te pones cuando te regalo flores, y lo hermosa que te ves cuando me mandas foto con ellas o con tu pantalón de flores. Te quedan demasiado bien.',
+        'Y también me da risa cuando me preguntas qué hago escuchando tal artista y te tengo que confesar que es Spotify en aleatorio... aunque casi siempre prefiero escuchar lo que tú me recomiendas.',
       ],
       signature: 'Con flores para ti,',
       photos: [
@@ -559,8 +549,8 @@ export const ADVENT_DAYS: AdventDay[] = [
       greeting: 'Soñando con el agua,',
       title: 'Días de playa, piscina y cero preocupaciones',
       paragraphs: [
-        'Entre el calor, el viaje en familia y las ganas de escaparnos del ruido, nuestros días de playa y piscina siempre dejan los mejores recuerdos: meternos al agua acompañados, reírnos de cómo nos queda el cabello y volver cansados pero felices.',
-        'Ojalá muy pronto nos toque otra escapada así de buena para desconectarnos del mundo un día entero.',
+        'Entre el calor, el viaje en familia y las ganas de despejarnos un rato, nuestros días de playa y piscina siempre dejan los mejores recuerdos. Meternos al agua juntos, reírnos de cómo nos queda el cabello y volver cansados pero felices.',
+        'Ojalá muy pronto nos toque otra escapada así de buena para desconectarnos un día entero.',
       ],
       signature: 'Con ganas de playa contigo,',
       photos: [
@@ -581,23 +571,23 @@ export const ADVENT_DAYS: AdventDay[] = [
   {
     day: 18,
     dateLabel: '18 de Diciembre',
-    boxHint: '¿Gato o perro?',
+    boxHint: 'Fotos de mi perrita',
     theme: 'lavender',
     svgScene: 'pet-duo',
     miniGame: {
       type: 'peekaboo',
       targetPets: 8,
-      prompt: 'Acaricia 8 gatitos y perritos cuando se asomen por los cojincitos pastel.',
+      prompt: 'Acaricia 8 perritos y gatitos cuando se asomen (prometo que no es otra tarea de gatos).',
     },
     letter: {
       greeting: 'Hablando de peluditos,',
-      title: 'Tu team gatitos y mi team perrito',
+      title: 'Las fotos de mi perrita y tu trauma con los gatos',
       paragraphs: [
-        'Me encanta que ni siquiera en eso pensemos igual y aun así lo compartamos tanto: tú me mandas foto de cada gatito chiquito o dormido que te encuentras en el camino, y yo sigo soñando con tener un perrito juguetón.',
-        'Al final siempre terminamos enamorados de cualquier foto de animalito tierno que nos aparece en el teléfono.',
+        'A los dos nos encantan los perros, por eso siempre te ando mandando fotos de mi perrita apenas hace cualquier cara graciosa o se acomoda a dormir. Me encanta ver cómo te derrites cada vez que te llegan sus fotos.',
+        'Con los gatos en cambio la historia es otra... todavía me da demasiada risa que quedaras traumada con ellos por aquel trabajo donde te tocó hacer un montón de composiciones de gatos sin parar. Ya con eso cumpliste tu cuota de gatos para toda la vida.',
       ],
-      highlightQuote: 'Si algún día tenemos que elegir mascota, ya sabemos que vamos a terminar consintiendo a los dos.',
-      signature: 'Team perrito (pero amando tus gatos),',
+      highlightQuote: 'Aquí somos team perritos de corazón, y prometo seguir llenándote el chat con fotos de mi perrita.',
+      signature: 'Mandándote otra foto de mi perrita,',
       photos: [
         {
           src: '/photos/day-18.jpg',
@@ -622,8 +612,8 @@ export const ADVENT_DAYS: AdventDay[] = [
       greeting: 'En modo juego,',
       title: 'De Mario Kart y libros de misterio al fútbol',
       paragraphs: [
-        'Tú con tu Mario Kart y tus historias de Into the Pit que te atrapan horas enteras; yo con mis partidos de fútbol, Uncharted y eventos en vivo donde hasta paso rabia si algo no sale.',
-        'Aunque juguemos cosas distintas, me encanta que ninguno juzga los gustos del otro y siempre nos contamos emocionados qué pasó en nuestra partida.',
+        'Tú con tu Mario Kart y tus historias de Into the Pit que te atrapan horas enteras, y yo con mis partidos de fútbol, Uncharted y eventos en vivo donde hasta paso rabia si algo no sale bien.',
+        'Aunque juguemos cosas distintas, me encanta que ninguno juzga los gustos del otro y siempre nos contamos emocionados qué pasó en cada partida.',
       ],
       postscript: 'P.D. La próxima revancha en Mario Kart te toca dejarme ganar al menos una.',
       signature: 'Jugador 2 listo,',
@@ -651,7 +641,7 @@ export const ADVENT_DAYS: AdventDay[] = [
       greeting: 'Para consentirte sin límites,',
       title: 'Un día entero diseñado por ti',
       paragraphs: [
-        'Faltan cuatro días para Nochebuena y quiero dejarte un comodín total: un día en el que tú decides absolutamente todo el itinerario, desde la hora de vernos hasta qué comemos, qué vemos y qué hacemos.',
+        'Faltan cuatro días para Nochebuena y quería dejarte un comodín total. Un día entero en el que tú decides absolutamente todo, desde la hora de vernos hasta qué comemos, qué vemos y qué hacemos.',
         'Puede ser salida a comer torta fría y helados, tarde de películas en casa o simplemente descansar juntos sin tareas encima.',
       ],
       signature: 'A tu entera orden,',
@@ -685,8 +675,8 @@ export const ADVENT_DAYS: AdventDay[] = [
       greeting: 'Pensando en nosotros,',
       title: 'Lo que nos une y lo que nos hace distintos',
       paragraphs: [
-        'A veces la gente cree que para quererse bien hay que ser idénticos en todo, pero contigo aprendí justo lo contrario: nos unen las ganas de cuidarnos, las risas, el cine, las arepas y la playa, y nos enriquecen nuestras diferencias en música, libros y manías.',
-        'Me encanta aprender de lo que te apasiona y sentir que contigo siempre puedo ser yo mismo sin máscaras.',
+        'A veces la gente cree que para quererse bien hay que ser idénticos en todo, pero contigo aprendí justo lo contrario. Nos unen las ganas de cuidarnos, las risas, el cine, la playa y nuestras salidas, y hasta nuestras diferencias en música, libros y manías terminan haciéndonos reír.',
+        'Me encanta conocer lo que te gusta y sentir que contigo siempre puedo ser yo mismo en confianza.',
       ],
       signature: 'Eligiéndote cada día,',
       photos: [
@@ -696,11 +686,6 @@ export const ADVENT_DAYS: AdventDay[] = [
           caption: 'Lo mucho que me gusta cómo nos complementamos.',
         },
       ],
-      song: {
-        title: 'Until I Found You',
-        artist: 'Stephen Sanchez',
-        note: 'Para recordarte lo bonito que ha sido coincidir y caminar juntos.',
-      },
     },
   },
   {
@@ -717,8 +702,8 @@ export const ADVENT_DAYS: AdventDay[] = [
       greeting: 'Guardando recuerdos,',
       title: 'Nuestras fotos favoritas y lo que viene',
       paragraphs: [
-        'Cada vez que me mandas una foto y dices "esta es mi foto favorita", o cuando repasamos las fotos en las que salimos riéndonos juntos, siento que estamos armando un álbum que vale oro.',
-        'Me emociona muchísimo todo lo que viene para nosotros el próximo año: nuevas metas en la universidad, más paseos entre Guatire y Caracas y muchísimas más fotos juntos.',
+        'Cada vez que me mandas una foto y dices "esta es mi foto favorita", o cuando vemos las fotos en las que salimos riéndonos juntos, siento que estamos armando el mejor álbum del mundo.',
+        'Me emociona muchísimo todo lo que viene para nosotros el próximo año, nuevas metas en la universidad, más paseos entre Guatire y Caracas y muchísimas más fotos juntos.',
       ],
       highlightQuote: 'Mis fotos favoritas siempre son en las que estás tú sonriendo a mi lado.',
       signature: 'Ilusionado contigo,',
@@ -748,9 +733,9 @@ export const ADVENT_DAYS: AdventDay[] = [
       title: 'A un paso del sobre veinticuatro',
       paragraphs: [
         'Mañana cerramos este calendario, pero hoy quería disfrutar la calma de saber que llegamos hasta aquí juntos, después de tantos mensajes, exámenes, abrazos y tardes compartidas.',
-        'Gracias por abrir cada cajita con ilusión. Mañana te espera la última sorpresa y un recuerdo bonito para guardar.',
+        'Gracias por abrir cada cajita con tanta ilusión. Mañana te espera la última sorpresa y un recuerdo bonito para guardar.',
       ],
-      postscript: 'P.D. Te amo muchísimo, nunca lo olvides.',
+      postscript: 'P.D. No sabes lo mucho que te amo, nunca lo olvides.',
       signature: 'Contando las horas para mañana,',
       photos: [
         {
@@ -776,11 +761,11 @@ export const ADVENT_DAYS: AdventDay[] = [
       greeting: 'Mi Niña Hermosa,',
       title: 'Feliz Nochebuena y gracias por ser mi persona favorita',
       paragraphs: [
-        'Llegamos al sobre veinticuatro, pero nuestra historia no se cierra en diciembre: apenas seguimos sumando capítulos juntos. Quise hacer este calendario pensando en cada cosa tuya que amo —tu risa, tu ternura, tus dibujos, tus libros, tus canciones y hasta nuestras diferencias más graciosas.',
-        'Gracias por tu paciencia, por acompañarme en los días buenos y en los complicados, por hacer que cada salida por un helado o cada llamada nocturna valga tanto para mí.',
-        'Te deseo una Navidad preciosa junto a tu familia, llena de paz y alegría. Te amo muchísimo, hoy y todos los días que nos quedan por vivir juntos.',
+        'Llegamos al sobre veinticuatro, pero esto no se acaba con diciembre. Quise hacer este calendario pensando en todo lo que amo de ti, tu risa, tu ternura, tus dibujos, tus libros, tus canciones y hasta nuestras diferencias más graciosas.',
+        'Gracias por tu paciencia, por acompañarme en los días buenos y en los complicados, y por hacer que cada salida por un helado o cada llamada en la noche valga tanto para mí.',
+        'Te deseo una Navidad preciosa junto a tu familia, llena de paz y alegría. Te amo muchísimo, hoy y siempre, mi niña hermosa.',
       ],
-      highlightQuote: 'Veinticuatro sobres después, sigues siendo el mejor regalo de mi vida.',
+      highlightQuote: 'Veinticuatro sobres después, sigues siendo lo mejor que me ha pasado.',
       postscript: 'P.D. Feliz Navidad, mi niña linda. Ahora ve por tu abrazo real.',
       signature: 'Con todo mi corazón, Santiago',
       photos: [

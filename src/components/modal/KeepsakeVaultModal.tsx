@@ -318,7 +318,7 @@ export const KeepsakeVaultModal: React.FC<KeepsakeVaultModalProps> = ({
                         Día {day.day} · {day.dateLabel}
                       </p>
                       <p className="font-serif text-base font-bold text-ink-primary truncate">
-                        {day.letter.song.title} — {day.letter.song.artist}
+                        {day.letter.song.title} · {day.letter.song.artist}
                       </p>
                       <p className="text-xs text-ink-secondary">{day.letter.song.note}</p>
                     </div>

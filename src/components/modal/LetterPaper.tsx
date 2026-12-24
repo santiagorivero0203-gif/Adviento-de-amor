@@ -312,7 +312,7 @@ export const LetterPaper: React.FC<LetterPaperProps> = ({
               </div>
             </div>
             <p className="font-serif text-base font-bold text-ink-primary">
-              {day.letter.song.title} —{' '}
+              {day.letter.song.title} ·{' '}
               <span className="font-sans font-semibold text-sm text-ink-secondary">
                 {day.letter.song.artist}
               </span>

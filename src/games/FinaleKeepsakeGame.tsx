@@ -162,7 +162,7 @@ function downloadKeepsakeCard(badgeTitle: string): void {
 
   ctx.fillStyle = '#3B2E38';
   ctx.font = 'italic 42px "Fraunces", Georgia, serif';
-  ctx.fillText(`— ${CALENDAR_CONFIG.senderName}`, 540, 1020);
+  ctx.fillText(`Con cariño, ${CALENDAR_CONFIG.senderName}`, 540, 1020);
 
   ctx.fillStyle = '#6E5B68';
   ctx.font = '500 23px "Plus Jakarta Sans", sans-serif';

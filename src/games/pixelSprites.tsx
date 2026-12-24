@@ -656,9 +656,9 @@ const SCENE_TO_PRIMARY_OBJECT: Record<
     reactionText: 'Sol, agua y risas esperando nuestra próxima escapada.',
   },
   'pet-duo': {
-    kind: 'pixel-cat',
-    label: 'Peluditos',
-    reactionText: 'Team gatitos dormidos y team perrito juguetón en armonía.',
+    kind: 'pixel-dog',
+    label: 'Mi perrita',
+    reactionText: 'Siempre lista para aparecer en tu chat con una foto nueva.',
   },
   'arcade-cube': {
     kind: 'pixel-controller',
@@ -713,16 +713,16 @@ export function getDayLetterObjects(day: AdventDay): LetterObjectProp[] {
   } else if (day.day === 18) {
     objects.push(
       {
-        id: `day-${day.day}-cat`,
-        kind: 'pixel-cat',
-        label: 'Gatitos',
-        reactionText: 'Tu debilidad favorita cada vez que aparece uno dormido.',
-      },
-      {
         id: `day-${day.day}-dog`,
         kind: 'pixel-dog',
-        label: 'Perrito',
-        reactionText: 'Mi sueño eterno de tener un perrito juguetón juntos.',
+        label: 'Mi perrita',
+        reactionText: 'Siempre te mando sus fotos porque sé que te encantan los perros.',
+      },
+      {
+        id: `day-${day.day}-cat`,
+        kind: 'pixel-cat',
+        label: 'Gatos',
+        reactionText: 'Sobreviviente oficial de aquel trabajo de mil composiciones de gatos.',
       }
     );
   } else if (day.day === 19 || day.miniGame.type === 'claw') {
